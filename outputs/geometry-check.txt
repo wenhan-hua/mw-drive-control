@@ -1,0 +1,46 @@
+Cs clock frequency      9.192631770 GHz
+wavelength              3.261 cm
+simulation distance     16.0 cm
+visual-intuition dist.  25.65 cm  (10.1 in)
+
+Far-field onset per horn (aperture D, Rayleigh distance 2 D^2 / lambda)
+horn                 G      aperture   D_diag    2D^2/l   at 16cm  at 10.1in
+----------------------------------------------------------------------------
+PE9856B/SF-10      10   1.6x1.3 in     5.2cm       17cm      NEAR        far *
+PEWAN090-15ELSF    15   2.5x1.8 in     7.8cm       38cm      NEAR       NEAR
+PEWAN090-20ELSF    20   4.4x3.3 in    14.0cm      120cm      NEAR       NEAR
+----------------------------------------------------------------------------
+* aperture assumed: the note gives only an overall length for the 10 dBi horn.
+NEAR = the array sits inside the Rayleigh distance, where the 1/r^2
+far-field pattern the simulation uses is not yet valid.
+
+Reactive-near-field boundary 0.62 sqrt(D^3 / lambda) (model fails outright inside)
+  PE9856B/SF-10         4.1 cm
+  PEWAN090-15ELSF       7.5 cm
+  PEWAN090-20ELSF      17.9 cm
+
+Mean Rabi rescaled from 16 cm to 10.1 in, assuming the note's own
+far-field scaling Omega ~ B ~ sqrt(S) ~ 1/r (optimistic here: see above)
+horn                  at 16 cm   at 10.1 in   ratio
+---------------------------------------------------
+PE9856B/SF-10          3.72 kHz      2.32 kHz   0.624
+PEWAN090-15ELSF        6.62 kHz      4.13 kHz   0.624
+PEWAN090-20ELSF       11.80 kHz      7.36 kHz   0.624
+---------------------------------------------------
+Pulse time for a pi rotation, 20 dBi at 10.1 in: 67.9 us
+
+Envelope check against the note's constraints (L<11, W<4, H<3.5 in)
+  PE1WAN090-20SF     20 dBi  L 12.74 W 4.724 H 4.724  exceeds L, W, H
+  PE9856B-20         20 dBi  L 10.06 W 4.940 H 3.740  exceeds W, H
+  PEWAN090-20ELSF    20 dBi  L 11.25 W 4.400 H 3.300  exceeds L, W
+  PEWAN090-15ELSF    15 dBi  L  5.20 W 2.500 H 1.800  PASS
+
+Is the gain-independent 20.9% RMS just the 1/r range effect?
+At 0 deg tilt every point of the travel is near the beam axis, so
+P_ang ~ 1 and the only variation left is geometric: Omega ~ 1/r with
+r = R +- 5.5 cm. That has no gain in it at all.
+  R = 16.00 cm  ->  RMS(Omega)/mean = 20.9%   (span 0.49x edge to edge)
+  R = 25.65 cm  ->  RMS(Omega)/mean = 12.6%   (span 0.65x edge to edge)
+The note's simulated 20.9% at 16 cm is this number, which is why it is
+identical for 10, 15 and 20 dBi. It is a property of the standoff
+distance, not of the horn.

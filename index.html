@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="#257de0,#f47230,#00b894">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microwave drive &amp; control — review</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-0:#fafafa; --surface-1:#ffffff; --surface-2:#f4f4f5;
+    --border:#e3e3e6; --border-strong:#cfcfd4;
+    --text-primary:#191919; --text-secondary:#666666; --text-tertiary:#8a8a90;
+    --series-1:#257de0; --series-2:#f47230; --series-3:#00b894;
+    --good:#008a17; --warning:#f2a600; --critical:#d4292a;
+    --grid:#ececef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --surface-0:#111113; --surface-1:#191919; --surface-2:#222225;
+      --border:#303034; --border-strong:#44444a;
+      --text-primary:#efefef; --text-secondary:#9c9c9c; --text-tertiary:#7a7a80;
+      --series-1:#338ced; --series-2:#e76624; --series-3:#00a888;
+      --good:#0aac23; --warning:#d28e05; --critical:#eb6263;
+      --grid:#2a2a2e;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-0:#111113; --surface-1:#191919; --surface-2:#222225;
+    --border:#303034; --border-strong:#44444a;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --text-tertiary:#7a7a80;
+    --series-1:#338ced; --series-2:#e76624; --series-3:#00a888;
+    --good:#0aac23; --warning:#d28e05; --critical:#eb6263;
+    --grid:#2a2a2e;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--surface-0); color:var(--text-primary);
+    font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:960px; margin:0 auto; padding:40px 28px 96px; }
+  header { border-bottom:1px solid var(--border); padding-bottom:22px; margin-bottom:34px; }
+  h1 { font-size:27px; letter-spacing:-.02em; margin:0 0 8px; font-weight:650; }
+  .sub { color:var(--text-secondary); margin:0 0 18px; max-width:62ch; }
+  h2 { font-size:19px; letter-spacing:-.01em; margin:44px 0 12px; font-weight:650;
+       padding-top:18px; border-top:1px solid var(--border); }
+  h3 { font-size:15.5px; margin:26px 0 8px; font-weight:650; }
+  p { margin:0 0 13px; max-width:68ch; }
+  a { color:var(--series-1); text-decoration:none; border-bottom:1px solid transparent; }
+  a:hover { border-bottom-color:currentColor; }
+  code { font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+         background:var(--surface-2); padding:1px 5px; border-radius:4px; }
+  .facts { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+  .fact { background:var(--surface-2); border:1px solid var(--border);
+          border-radius:7px; padding:7px 11px; font-size:12.5px; }
+  .fact b { font-weight:600; }
+  .fact span { color:var(--text-secondary); }
+  .status { display:inline-flex; align-items:center; gap:8px; font-size:13px;
+            color:var(--text-secondary); }
+  .status .dot { width:9px; height:9px; border-radius:50%; background:var(--warning); flex:none; }
+  .tools { display:flex; gap:8px; align-items:center; margin-top:14px; }
+  button.toggle { font:inherit; font-size:12.5px; background:var(--surface-1);
+    color:var(--text-secondary); border:1px solid var(--border-strong);
+    border-radius:7px; padding:5px 11px; cursor:pointer; }
+  button.toggle:hover { color:var(--text-primary); }
+  table { border-collapse:collapse; width:100%; margin:6px 0 18px; font-size:13.5px; }
+  caption { text-align:left; color:var(--text-secondary); font-size:12.5px;
+            padding-bottom:7px; }
+  th,td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  thead th { color:var(--text-secondary); font-weight:600; font-size:12.5px;
+             border-bottom:1px solid var(--border-strong); white-space:nowrap; }
+  tbody tr:hover { background:var(--surface-2); }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .yes { color:var(--good); font-weight:600; }
+  .no  { color:var(--critical); font-weight:600; }
+  .chart { background:var(--surface-1); border:1px solid var(--border);
+           border-radius:11px; padding:18px 18px 12px; margin:14px 0 20px; }
+  .chart h4 { margin:0 0 2px; font-size:14.5px; font-weight:650; }
+  .chart .note { margin:0 0 12px; font-size:12.5px; color:var(--text-secondary); max-width:68ch; }
+  .legend { display:flex; flex-wrap:wrap; gap:16px; margin:2px 0 10px; font-size:12.5px;
+            color:var(--text-secondary); }
+  .legend i { display:inline-block; width:11px; height:11px; border-radius:3px;
+              margin-right:6px; vertical-align:-1px; }
+  svg { display:block; width:100%; height:auto; overflow:visible; }
+  .ax { fill:var(--text-tertiary); font-size:11px; }
+  .axl { fill:var(--text-secondary); font-size:11.5px; }
+  .dl { fill:var(--text-primary); font-size:11.5px; font-weight:600;
+        font-variant-numeric:tabular-nums; }
+  .grid line { stroke:var(--grid); stroke-width:1; }
+  .base { stroke:var(--border-strong); stroke-width:1; }
+  details { margin:0 0 6px; }
+  summary { cursor:pointer; font-size:12.5px; color:var(--text-secondary); padding:4px 0; }
+  summary:hover { color:var(--text-primary); }
+  .tip { position:fixed; pointer-events:none; opacity:0; transition:opacity .09s;
+    background:var(--surface-1); color:var(--text-primary); border:1px solid var(--border-strong);
+    border-radius:8px; padding:7px 10px; font-size:12.5px; line-height:1.5;
+    box-shadow:0 4px 16px rgba(0,0,0,.14); z-index:50; max-width:260px; }
+  .tip b { font-weight:650; }
+  .tip .k { color:var(--text-secondary); }
+  .callout { border-left:3px solid var(--warning); background:var(--surface-2);
+    border-radius:0 8px 8px 0; padding:12px 16px; margin:16px 0; font-size:14px; }
+  .callout.bad { border-left-color:var(--critical); }
+  .callout p:last-child { margin-bottom:0; }
+  ol.q { padding-left:22px; }
+  ol.q li { margin-bottom:11px; max-width:68ch; }
+  footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--border);
+           font-size:12.5px; color:var(--text-tertiary); }
+  @media print {
+    body { background:#fff; } .tools { display:none; }
+    .chart { break-inside:avoid; } h2 { break-after:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Microwave drive &amp; control — review</h1>
+  <p class="sub">The transverse microwave gate for the dynamically transported Cs array:
+  the choice and placement of the MW horn, and the synthesizer / I/Q / amplifier chain
+  that drives it. Built from two lab-notebook pages (2026&#8209;06&#8209;09…23 and
+  2026&#8209;06&#8209;26, with additions through 07/02).</p>
+  <div class="facts">
+    <div class="fact"><span>Transition</span> <b>Cs clock |3,0⟩ ↔ |4,0⟩</b></div>
+    <div class="fact"><span>Frequency</span> <b>9.192631770 GHz</b> <span>(λ = 3.26 cm)</span></div>
+    <div class="fact"><span>Travel</span> <b>11 cm</b></div>
+    <div class="fact"><span>ROI</span> <b>11 cm × 1 mm</b></div>
+  </div>
+  <div class="status"><span class="dot"></span>
+    Design open — no required Rabi frequency, no power budget, and no horn that fits the stated envelope.</div>
+  <div class="tools">
+    <button class="toggle" id="theme">Dark mode</button>
+  </div>
+</header>
+
+<h2 style="border-top:none;padding-top:0;margin-top:0">The problem</h2>
+<p>The array is transported <b>11 cm</b> while a microwave gate is driven on it. Any
+variation in microwave field across that travel is a <b>systematic amplitude error</b>
+on the gate, so the whole design question reduces to one dimension: how flat is the
+field along an 11 cm line, and how strong is it. The region of interest is 11 cm of
+travel by 1 mm of array width, so the array width is negligible.</p>
+<p>Three placements were considered — propagation <b>along</b> the cell (0° tilt),
+<b>radial</b> side incidence (90°), and a <b>tilt</b> between them. The tilt scan
+contains the other two as its endpoints, so there is really one parameter pair,
+<b>(standoff distance, tilt angle)</b>, plus the choice of gain.</p>
+
+<h2>What the horn study found — and what it actually means</h2>
+<p>Gain scales the mean Rabi frequency (3.72 / 6.62 / 11.8 kHz for 10 / 15 / 20 dBi at
+16 cm) and leaves uniformity pinned at 20.9% RMS. The notes present the invariance as
+the headline finding. It is <b>true by construction</b>: at 0° tilt the entire travel
+sits near the beam axis, so the angular pattern is flat across it and the only
+variation left is Ω ∝ 1/r over 16 ± 5.5 cm. Evaluating that purely geometric model
+reproduces 20.9% to the digit — with no gain anywhere in it.</p>
+
+<div class="callout">
+  <p><b>The useful consequence, which the notes do not state:</b> the knob is the
+  <i>standoff</i>, not the horn. Backing off from 16 cm to 10.1 in (25.65 cm) cuts
+  along-cell non-uniformity from <b>20.9% to 12.6%</b> — nearly in half — at the cost
+  of 0.62× in Rabi frequency. That is cheaper than changing horns.</p>
+</div>
+
+<h2>The error budget, everything on one scale</h2>
+<p>A fractional Rabi error ε becomes a rotation-angle error of επ on a π pulse. Putting
+the field non-uniformity and the two proposed drive chains' phase noise on that single
+scale is what ranks the design problems.</p>
+
+<div class="chart">
+  <h4>Rotation-angle error on a π pulse, by source</h4>
+  <p class="note">Phase noise converted over a 1 kHz – 1 MHz band with L(f) filled flat at
+  its quoted value — deliberately an overestimate. Both phase-noise bars are drawn to
+  scale; they are hairlines because that is the finding.</p>
+  <div class="legend">
+    <span><i style="background:var(--series-1)"></i>Field non-uniformity</span>
+    <span><i style="background:var(--series-2)"></i>Drive phase noise</span>
+  </div>
+  <svg id="budget" viewBox="0 0 720 212" role="img"
+       aria-label="Rotation-angle error by source: field non-uniformity 0.657 and 0.396 radians, drive phase noise 0.026 and 0.005 radians">
+    <g class="grid" id="bgrid"></g>
+    <g id="bbars"></g>
+    <line class="base" x1="250" y1="6" x2="250" y2="170"></line>
+    <g id="bticks"></g>
+    <text class="axl" x="470" y="208" text-anchor="middle">rotation-angle error (rad)</text>
+  </svg>
+  <details>
+    <summary>Data table</summary>
+    <table>
+      <thead><tr><th>Source</th><th class="num">Angle error (rad)</th><th class="num">Relative</th></tr></thead>
+      <tbody>
+        <tr><td>Rabi RMS 20.9% — 20 dBi, 16 cm standoff</td><td class="num">0.657</td><td class="num">131×</td></tr>
+        <tr><td>Rabi RMS 12.6% — 0° tilt at 10.1 in</td><td class="num">0.396</td><td class="num">79×</td></tr>
+        <tr><td>Phase noise — Method B, SG386 + doubler (−94.7 dBc/Hz)</td><td class="num">0.0259</td><td class="num">5.2×</td></tr>
+        <tr><td>Phase noise — Method A, LMX2594 direct (−109 dBc/Hz)</td><td class="num">0.0050</td><td class="num">1×</td></tr>
+      </tbody>
+    </table>
+  </details>
+</div>
+
+<p>Two things follow. First, <b>the field non-uniformity dominates by 1–2 orders of
+magnitude</b>, so geometry and pulse correction are where the gate error lives. Second,
+<b>phase noise does not separate the two drive options</b> — Method B's 14 dB penalty is
+real and still far below the dominant term. The notes frame the choice as a phase-noise
+contest and then decide on phase noise; on this budget that is not the discriminator.</p>
+
+<h2>Where the notes land, and where this review lands</h2>
+<p>The notes conclude <b>20 dBi horn at ~30° tilt</b>, read off the 10.1 in column of the
+optimal-tilt scan. On review it is the least defensible of the three options.</p>
+
+<div class="chart">
+  <h4>Optimal tilt angle vs horn-to-array distance</h4>
+  <p class="note">0° is propagation along the glass cell, 90° is radial side incidence.
+  The 10 and 15 dBi curves coincide at 90° beyond 12 in — their beams (47° and 29° at
+  3 dB) are wide enough that the 11 cm travel never leaves the flat top, so only the
+  1/r range effect is left and the geometry minimizing it wins outright.</p>
+  <div class="legend">
+    <span><i style="background:var(--series-1);border-radius:50%"></i>10 dBi</span>
+    <span><i style="background:var(--series-2);border-radius:3px"></i>15 dBi</span>
+    <span><i style="background:var(--series-3);border-radius:50%"></i>20 dBi</span>
+  </div>
+  <svg id="tilt" viewBox="0 0 620 300" role="img"
+       aria-label="Optimal tilt versus distance: 10 dBi stays at 90 degrees; 15 dBi is 72 degrees at 10.1 inches then 90; 20 dBi rises from 30 degrees at 10.1 inches to 51 degrees at 20 inches">
+    <g class="grid" id="tgrid"></g>
+    <g id="tlines"></g>
+    <g id="tpts"></g>
+    <g id="tax"></g>
+    <text class="axl" x="310" y="296" text-anchor="middle">distance from centre of travel (in)</text>
+    <text class="axl" transform="rotate(-90 16 145)" x="16" y="145" text-anchor="middle">optimal tilt (deg)</text>
+  </svg>
+  <details>
+    <summary>Data table</summary>
+    <table>
+      <thead><tr><th>Horn</th><th class="num">10.1 in</th><th class="num">12 in</th><th class="num">14 in</th><th class="num">16 in</th><th class="num">18 in</th><th class="num">20 in</th></tr></thead>
+      <tbody>
+        <tr><td>10 dBi</td><td class="num">90°</td><td class="num">90°</td><td class="num">90°</td><td class="num">90°</td><td class="num">90°</td><td class="num">90°</td></tr>
+        <tr><td>15 dBi</td><td class="num">72°</td><td class="num">90°</td><td class="num">90°</td><td class="num">90°</td><td class="num">90°</td><td class="num">90°</td></tr>
+        <tr><td>20 dBi</td><td class="num">30°</td><td class="num">34°</td><td class="num">38°</td><td class="num">42°</td><td class="num">46°</td><td class="num">51°</td></tr>
+      </tbody>
+    </table>
+  </details>
+</div>
+
+<div class="callout bad">
+  <p><b>Two problems with 20 dBi at ~30°.</b></p>
+  <p><b>1. It breaks the mechanical envelope.</b> The limits are L &lt; 11 in (incl. SMA),
+  W &lt; 4 in, H &lt; 3.5 in. PEWAN090-20ELSF is L 11.25 and W 4.4 — it misses on two of
+  three. It is marked “this should work — most promising” in the candidate table and
+  “NEAR-MISS” in the simulation table a few sections later; those cells contradict each
+  other and the optimistic one is the wrong reading. <b>No 20 dBi horn in the list fits
+  the envelope</b>, so the conclusion currently has no part behind it.</p>
+  <p><b>2. It sits deepest inside its own near field.</b> The model is the far-field
+  pattern S = P<sub>acc</sub>·G·P<sub>ang</sub>(θ)/4πr², valid beyond the Rayleigh
+  distance 2D²/λ. For the 20 dBi horn that is <b>~120 cm</b>; its reactive near field
+  alone reaches 17.9 cm, past the 16 cm standoff the simulation assumed. The tilt table
+  is a far-field extrapolation roughly 7× outside its domain of validity, and the
+  configuration it is least able to defend is exactly the one being selected.</p>
+</div>
+
+<h2>Horn candidates against every constraint at once</h2>
+<table>
+  <caption>Rabi values at 10.1 in are the notes' 16 cm figures rescaled by the model's own Ω ∝ 1/r.</caption>
+  <thead><tr>
+    <th></th><th>10 dBi <code>PE9856B/SF-10</code></th>
+    <th>15 dBi <code>PEWAN090-15ELSF</code></th><th>20 dBi <code>PEWAN090-20ELSF</code></th>
+  </tr></thead>
+  <tbody>
+    <tr><td>Size L × W × H (in)</td><td>~2–3 overall</td><td>5.2 × 2.5 × 1.8</td><td>11.25 × 4.4 × 3.3</td></tr>
+    <tr><td>Fits L&lt;11, W&lt;4, H&lt;3.5</td><td class="yes">yes</td><td class="yes">yes</td><td class="no">no — L and W</td></tr>
+    <tr><td>3 dB beamwidth</td><td>47° × 48.5°</td><td>29.3° × 29°</td><td>16.5° × 16.5°</td></tr>
+    <tr><td>Far field begins</td><td>17 cm</td><td>38 cm</td><td class="no">120 cm</td></tr>
+    <tr><td>Ω/2π at 16 cm (notes)</td><td>3.72 kHz</td><td>6.62 kHz</td><td>11.8 kHz</td></tr>
+    <tr><td>Ω/2π at 10.1 in (rescaled)</td><td>2.32 kHz</td><td>4.13 kHz</td><td>7.36 kHz</td></tr>
+    <tr><td>π time at 10.1 in</td><td>215 µs</td><td>121 µs</td><td>68 µs</td></tr>
+    <tr><td>Optimal tilt at 10.1 in</td><td>90°</td><td>72°</td><td>30°</td></tr>
+    <tr><td>Optical-access cost</td><td>low</td><td>low</td><td>high</td></tr>
+  </tbody>
+</table>
+<p><b>PEWAN090-15ELSF is the one candidate that satisfies every stated constraint.</b> At
+10.1 in the model puts it at 4.1 kHz (121 µs π time) — slower, with the gate-error
+budget then carried by composite pulses rather than by geometry. That is a
+recommendation, not a conclusion: it turns on the power budget and on whether 20.9% /
+12.6% amplitude variation is in fact correctable, neither of which is settled.</p>
+
+<h2>The drive follows from the error budget</h2>
+<p>20.9% RMS is 0.66 rad of rotation error on a π pulse — a gate that does not close.
+Composite rotations (SCROFULOUS; Cummins, Llewellyn &amp; Jones, <i>Phys. Rev. A</i>
+<b>67</b>, 042308 (2003)) suppress exactly this class of systematic amplitude error, and
+they need arbitrary A(t) and φ(t) within a pulse. With an I/Q mixer fed from two AWG
+channels — I = A cos φ, Q = A sin φ — that comes out of the same two channels. So
+<b>“I/Q modulation (?)” in the notes resolves to: yes, required</b>, not as a
+convenience but because it is the only block in the chain that can absorb what the
+geometry cannot remove. This is the real link between the two notebook pages: the horn
+study is what makes I/Q non-optional.</p>
+
+<table>
+  <caption>The two proposed chains.</caption>
+  <thead><tr><th></th><th>Method A — LMX2594 direct</th><th>Method B — SG386 + doubler</th></tr></thead>
+  <tbody>
+    <tr><td>Generation</td><td>PLL synth directly at 9.0–9.2 GHz</td><td>SG386 at ~4.596 GHz, then ×2</td></tr>
+    <tr><td>I/Q</td><td>external mixer — Marki MMIQ-0218HXPC $2.1k / 12 wk, <b>or HASCO HMQ3531 $1.5k, in stock</b></td><td>SG386 built-in I/Q option + AWG</td></tr>
+    <tr><td>Reference</td><td>needs external clean 10/100 MHz; on-board ref <b>not</b> good enough (Z-Comm REF100ECA-O, DS Instruments FRXO100)</td><td>10 MHz reference</td></tr>
+    <tr><td>Phase noise near 9.2 GHz</td><td>~−109 dBc/Hz @ 10–100 kHz</td><td>~−94.7 dBc/Hz @ 20 kHz</td></tr>
+    <tr><td>Synth cost</td><td>eval board, ~$0.3k class</td><td><b>$9k</b> + doubler + filter</td></tr>
+    <tr><td>Reaches 9.1926 GHz unaided</td><td class="yes">yes</td><td class="no">no — 6.1 GHz bare, 8.1 GHz with the SRS doubler</td></tr>
+    <tr><td>Lab precedent</td><td class="yes">yes — the MOT repump EOM drive is this chain (LMX2592EVM + QPA2610 + ZJL-153+)</td><td>none</td></tr>
+    <tr><td>Main risk</td><td>clean reference and correct LO drive level into the mixer</td><td>doubler adds phase noise and spurs</td></tr>
+  </tbody>
+</table>
+
+<p>The phase-noise arithmetic in the notes checks out — −114 dBc/Hz at 1 GHz,
++20log₁₀(4.596) = +13.2 dB to carrier, +6.0 dB for the doubler → −94.7 dBc/Hz. Two
+refinements: the comparison is slightly off-offset (the SG386 figure is at 20 kHz, the
+LMX2594 figures at 10 and 100 kHz; since that plot is nearly flat across the decade,
+~−109 dBc/Hz is the fair 20 kHz number, so the 14 dB gap stands), and <b>20 kHz is the
+right offset to be looking at</b> — with π times of 68–120 µs the gate bandwidth is
+1/T ≈ 8–15 kHz, which the notes do not say but should.</p>
+
+<div class="callout">
+  <p><b>Recommendation: Method A with the HASCO HMQ3531.</b> Cheaper, cleaner, reaches
+  the frequency with no extra stage, in stock, and reuses the topology of a chain the
+  lab has already built. Its one genuine requirement is the external reference — a
+  ~$0.5k item with two candidates already identified. Method B's only real advantage was
+  integrated I/Q, which mattered against the Marki's 12-week lead time; the HASCO part
+  removes that argument.</p>
+</div>
+
+<h3>The amplifier cannot be chosen yet</h3>
+<p>Caltech used 10 W (Qubig “QDA” — not a part number on Qubig's site; QDB or QDX are
+likely, and a quote has gone out). QPA1013D is unavailable, DigiKey die only. A 12 W
+alternative exists. But <b>no required Rabi frequency has been stated and no power
+budget exists</b>, and the notes' own numbers straddle a 5× gap: the repump drive uses a
+2 W QPA2610 while the gate plan assumes 10 W. 5× in power is 2.2× in Rabi — the
+difference between a 68 µs and a 150 µs π pulse. This is the gating item for the whole BOM.</p>
+
+<h3>Chain blocks not yet in the notes</h3>
+<p>The block diagram lists filter, switch, attenuator, amplifier. Missing before
+ordering: the <b>SMA→WR-90 transition</b> and its loss; an <b>isolator</b> between PA
+and horn (a horn pointed into a metal-and-glass chamber reflects, and a 10 W PA does not
+want that back); a <b>directional coupler and power monitor</b> after the PA, which is
+how P<sub>acc</sub> stops being the unstated parameter in the whole field calculation;
+and a stated <b>clock-distribution scheme</b> for AWG, synth and sequencer — I/Q phase
+coherence across a composite pulse depends on it.</p>
+
+<h2>The two OP items on the same page</h2>
+<p>Separate from the gate, and in better shape. <b>OP AOM</b> (AA/Quanta-Tech MT250,
+250 MHz) is closed: the spare Timebase channel covers 10–400 MHz, so no mixer and no new
+RF drive. It must sit before the TA, and its non-standard base plate needs a custom
+adapter plate (tracked separately). The channel budget is now full — it takes the fifth
+and last Timebase channel. <b>OP EOM</b> (Qubig, 9.2 GHz) is planned as a copy of the
+repump drive, which is reasonable and uses known parts.</p>
+
+<div class="callout bad">
+  <p><b>One thing to check before building the EOM drive.</b> The repump EOM sideband at
+  “9.2 GHz” is the Cs ground-state hyperfine splitting — it is <b>the same frequency as
+  the qubit transition</b>, 9.192631770 GHz. A multi-watt amplifier and a transmission
+  line at exactly the qubit frequency, in the same chamber as a gate to be characterised
+  at the kHz level, is a coherent-crosstalk path: leakage can drive the clock transition
+  directly. Probably manageable — the EOM drive may be off during the gate, and a
+  fibre-coupled EOM is easier to shield than a horn — but it is addressed nowhere in the
+  notes, and planning shielding and sequencing now is cheaper than debugging an
+  unexplained background Rabi later.</p>
+</div>
+
+<h2>What to settle next</h2>
+<p><b>Blocking the BOM:</b></p>
+<ol class="q">
+  <li><b>State the required Rabi frequency and write the power budget.</b> Everything
+  downstream depends on P<sub>acc</sub>, which neither note gives, and Ω ∝ √P<sub>acc</sub>.
+  Target π time → required Ω → required B<sub>peak</sub> → required flux → P<sub>acc</sub>,
+  then back out cable, connector, transition and mismatch losses. This decides 2 W vs
+  10 W vs 12 W and makes the simulated Rabi table checkable.</li>
+  <li><b>Fix the standoff: 16 cm or 10.1 in?</b> The simulation assumes 16 cm; the
+  07/02/26 section assumes ~10.1 in from the shim-coil constraint and reads the final
+  answer off that column. The absolute Rabi numbers belong to the first. At 10.1 in they
+  are 0.62×, while 0° non-uniformity improves from 20.9% to 12.6%.</li>
+  <li><b>Decide whether the envelope or the 20 dBi horn gives way.</b> Either the limits
+  are softer than stated, or the answer is 15 dBi, or the fallback is an open-ended WR-90
+  guide — appendix 2 shows it behaves like the horn just outside the mouth.</li>
+</ol>
+<p><b>Changes the numbers:</b></p>
+<ol class="q" start="4">
+  <li><b>Re-do the field model in the near field, or bound the error.</b> Every candidate
+  is inside its own Rayleigh distance at these standoffs.</li>
+  <li><b>Put the polarization projection into the uniformity metric.</b> The clock
+  transition needs B<sub>mw</sub> ∥ B<sub>0</sub> (Δm<sub>F</sub> = 0). The tilt scan
+  minimizes RMS of |B|, but tilt is exactly what changes the projection across the
+  travel, so the intensity optimum need not be the gate optimum. Minimize the RMS of the
+  π-component. The notes raise this for radial incidence; it applies to the whole scan.</li>
+  <li><b>Quantify how much composite pulses can absorb</b>, at 12.6% vs 20.9%, and at
+  what cost in pulse length — composite sequences run 3–5× longer, against transport time
+  and coherence. If 20% is correctable the geometry constraint relaxes a long way.</li>
+  <li><b>Check the EOM/qubit frequency coincidence</b> (above).</li>
+  <li><b>Add the missing chain blocks</b> before ordering (above).</li>
+</ol>
+<p><b>Housekeeping:</b> reconcile the transposed L/W/H for PE1WAN090-20SF between the two
+pages; 25 dBi appears in the beamwidth table and the waveguide study but not in the
+candidate list or the simulation; export the ~20 Notion figures into the repo, since
+several arguments live entirely in them; and note that the glass cell and chamber are
+not in the model at all.</p>
+
+<footer>
+  Sources: Notion pages <i>06.26.26 | EM intensity simulation on various MW horn config</i>
+  and <i>06.09-23.26 | OP plan recap + drive</i>, retrieved 2026-12-22. Condensed
+  transcripts in <code>docs/source-notes/</code>; the derived numbers in this review come
+  from <code>scripts/geometry_check.py</code> and <code>scripts/error_budget.py</code>,
+  with captured output in <code>outputs/</code>.
+</footer>
+
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement, btn = document.getElementById('theme');
+  function dark(){ return root.getAttribute('data-theme') === 'dark' ||
+    (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches); }
+  function sync(){ btn.textContent = dark() ? 'Light mode' : 'Dark mode'; }
+  btn.onclick = function(){ root.setAttribute('data-theme', dark() ? 'light' : 'dark'); sync(); };
+  sync();
+
+  var tip = document.getElementById('tip');
+  function showTip(e, html){
+    tip.innerHTML = html; tip.style.opacity = 1;
+    var r = tip.getBoundingClientRect();
+    var x = Math.min(e.clientX + 14, innerWidth - r.width - 8);
+    var y = Math.max(e.clientY - r.height - 12, 8);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hideTip(){ tip.style.opacity = 0; }
+  function hoverable(el, html){
+    el.style.cursor = 'default';
+    el.addEventListener('mousemove', function(e){ showTip(e, html); });
+    el.addEventListener('mouseleave', hideTip);
+  }
+  var NS = 'http://www.w3.org/2000/svg';
+  function mk(tag, attrs){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  // ---- error-budget bars -------------------------------------------------
+  var BUD = [
+    {l:'Rabi RMS 20.9%', s:'20 dBi, 16 cm standoff', v:0.657, rel:'131×', g:1},
+    {l:'Rabi RMS 12.6%', s:'0° tilt at 10.1 in',     v:0.396, rel:'79×',  g:1},
+    {l:'Phase noise, Method B', s:'SG386 + doubler, −94.7 dBc/Hz', v:0.0259, rel:'5.2×', g:2},
+    {l:'Phase noise, Method A', s:'LMX2594 direct, −109 dBc/Hz',   v:0.0050, rel:'1×',   g:2}
+  ];
+  var BX = 250, BW = 430, BMAX = 0.70, BH = 24, BGAP = 14;
+  var bg = document.getElementById('bgrid'), bb = document.getElementById('bbars'),
+      bt = document.getElementById('bticks');
+  [0, 0.2, 0.4, 0.6].forEach(function(t){
+    var x = BX + t / BMAX * BW;
+    if (t > 0) bg.appendChild(mk('line', {x1:x, y1:6, x2:x, y2:170}));
+    var lab = mk('text', {x:x, y:186, 'text-anchor':'middle', class:'ax'});
+    lab.textContent = t.toFixed(1); bt.appendChild(lab);
+  });
+  BUD.forEach(function(d, i){
+    var y = 8 + i * (BH + BGAP);
+    var w = Math.max(d.v / BMAX * BW, 2.5), r = Math.min(4, w / 2);
+    var p = 'M' + BX + ',' + y + ' H' + (BX + w - r) +
+            ' Q' + (BX + w) + ',' + y + ' ' + (BX + w) + ',' + (y + r) +
+            ' V' + (y + BH - r) +
+            ' Q' + (BX + w) + ',' + (y + BH) + ' ' + (BX + w - r) + ',' + (y + BH) +
+            ' H' + BX + ' Z';
+    var bar = mk('path', {d:p, fill:'var(--series-' + d.g + ')'});
+    bb.appendChild(bar);
+    var t1 = mk('text', {x:BX - 12, y:y + 11, 'text-anchor':'end', class:'dl'});
+    t1.textContent = d.l; bb.appendChild(t1);
+    var t2 = mk('text', {x:BX - 12, y:y + 23, 'text-anchor':'end', class:'ax'});
+    t2.textContent = d.s; bb.appendChild(t2);
+    var t3 = mk('text', {x:BX + w + 9, y:y + BH / 2 + 4, class:'dl'});
+    t3.textContent = d.v.toFixed(d.v < 0.1 ? 4 : 3) + ' rad'; bb.appendChild(t3);
+    var html = '<b>' + d.l + '</b><br><span class="k">' + d.s + '</span><br>' +
+               d.v.toFixed(4) + ' rad &middot; ' + d.rel + ' Method A';
+    hoverable(bar, html); hoverable(t3, html);
+  });
+
+  // ---- optimal tilt vs distance -----------------------------------------
+  var DIST = [10.1, 12, 14, 16, 18, 20];
+  var SER = [
+    {n:'10 dBi', g:1, m:'circle',   v:[90, 90, 90, 90, 90, 90]},
+    {n:'15 dBi', g:2, m:'square',   v:[72, 90, 90, 90, 90, 90]},
+    {n:'20 dBi', g:3, m:'circle',   v:[30, 34, 38, 42, 46, 51]}
+  ];
+  var X0 = 54, X1 = 556, Y0 = 262, Y1 = 26;
+  function px(d){ return X0 + (d - 10) / 11 * (X1 - X0); }
+  function py(a){ return Y0 - a / 90 * (Y0 - Y1); }
+  var tg = document.getElementById('tgrid'), tl = document.getElementById('tlines'),
+      tp = document.getElementById('tpts'), ta = document.getElementById('tax');
+  [0, 30, 60, 90].forEach(function(a){
+    var y = py(a);
+    tg.appendChild(mk('line', {x1:X0, y1:y, x2:X1, y2:y}));
+    var t = mk('text', {x:X0 - 10, y:y + 4, 'text-anchor':'end', class:'ax'});
+    t.textContent = a + '°'; ta.appendChild(t);
+  });
+  tg.appendChild(mk('line', {x1:X0, y1:Y0, x2:X1, y2:Y0, stroke:'var(--border-strong)'}));
+  DIST.forEach(function(d){
+    var t = mk('text', {x:px(d), y:Y0 + 18, 'text-anchor':'middle', class:'ax'});
+    t.textContent = d; ta.appendChild(t);
+  });
+  SER.forEach(function(s){
+    var pts = s.v.map(function(a, i){ return px(DIST[i]) + ',' + py(a); }).join(' ');
+    // surface casing so the overlapping 90-degree lines stay legible
+    tl.appendChild(mk('polyline', {points:pts, fill:'none',
+      stroke:'var(--surface-1)', 'stroke-width':6, 'stroke-linecap':'round',
+      'stroke-linejoin':'round'}));
+    tl.appendChild(mk('polyline', {points:pts, fill:'none',
+      stroke:'var(--series-' + s.g + ')', 'stroke-width':2,
+      'stroke-linecap':'round', 'stroke-linejoin':'round'}));
+  });
+  // markers drawn back-to-front, so the coincident 10 dBi dots stay visible
+  // inside the 15 dBi squares rather than being hidden under them
+  SER.slice().reverse().forEach(function(s){
+    s.v.forEach(function(a, i){
+      var x = px(DIST[i]), y = py(a), m;
+      // the 15 dBi square is drawn oversized and behind, so where it coincides
+      // with 10 dBi at 90 deg both series read as present in one two-tone mark
+      if (s.m === 'square') m = mk('rect', {x:x - 7.5, y:y - 7.5, width:15, height:15, rx:3});
+      else m = mk('circle', {cx:x, cy:y, r:5});
+      m.setAttribute('fill', 'var(--series-' + s.g + ')');
+      m.setAttribute('stroke', 'var(--surface-1)');
+      m.setAttribute('stroke-width', 2);
+      tp.appendChild(m);
+      hoverable(m, '<b>' + s.n + '</b><br><span class="k">' + DIST[i] +
+        ' in from centre of travel</span><br>optimal tilt ' + a + '°');
+    });
+    var last = s.v[s.v.length - 1];
+    var lab = mk('text', {x:X1 + 10, y:py(last) + 4, class:'dl',
+      fill:'var(--text-primary)'});
+    lab.textContent = s.n + (s.n === '10 dBi' ? ' / 15 dBi' : '');
+    if (s.n !== '15 dBi') tp.appendChild(lab);
+  });
+})();
+</script>
+</body>
+</html>

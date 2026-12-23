@@ -1,0 +1,34 @@
+Method B phase noise scaled to 9.2 GHz (SG386 + external doubler)
+  SG386 at 1 GHz, 20 kHz offset          -114.0 dBc/Hz
+  scale 1 -> 4.596 GHz  (6 dB/octave)     +13.2 dB
+  external doubler 4.596 -> 9.192 GHz      +6.0 dB
+  estimate near 9.2 GHz                   -94.7 dBc/Hz
+
+RMS phase error, L(f) filled flat from 1 kHz to 1 MHz
+option                              L(f)     phi_rms    phi_rms
+---------------------------------------------------------------
+Method A  LMX2594 direct      -109.0 dBc     0.0050 rad     0.29 deg
+Method B  SG386 + doubler      -94.7 dBc     0.0259 rad     1.49 deg
+---------------------------------------------------------------
+ratio B/A in phase error: 5.2x
+
+The same error budget, as a pi-rotation angle error
+A fractional Rabi error eps gives a rotation error eps * pi on a pi pulse.
+source                                    angle error  vs Method A
+------------------------------------------------------------------
+Rabi RMS 20.9% (20 dBi, 16 cm standoff)    0.6566 rad       130.9x
+Rabi RMS 12.6% (0 deg tilt at 10.1 in)     0.3958 rad        78.9x
+phase noise, A                             0.0050 rad         1.0x
+phase noise, B                             0.0259 rad         5.2x
+------------------------------------------------------------------
+
+Reading: the field non-uniformity is the dominant term by 1-2 orders of
+magnitude in either option, and Method B's 14 dB phase-noise penalty
+stays far below it. Phase noise does not separate the two options;
+frequency coverage, cost and lead time do.
+
+Frequency coincidence check
+  Cs clock / qubit transition      9.192631770 GHz
+  Qubig repump EOM drive (note)    ~9.2 GHz  -- the repump sideband IS
+                                   the ground-state splitting, i.e. the
+                                   same frequency as the qubit drive.

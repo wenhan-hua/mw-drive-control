@@ -1,0 +1,108 @@
+# Microwave drive & control — review
+
+A review of the **transverse microwave gate** for the dynamically transported Cs
+array: the choice and placement of the MW horn, and the synthesizer / I/Q /
+amplifier chain that drives it. Built from two lab-notebook pages
+(2026-06-09…23 and 2026-06-26, with additions through 07/02) — condensed,
+cross-checked, and with the open items pulled to the front.
+
+**Transition:** Cs clock `|F=3,m_F=0⟩ ↔ |F=4,m_F=0⟩` at **9.192631770 GHz**
+(λ = 3.26 cm) · **Travel:** 11 cm · **ROI:** 11 cm × 1 mm
+**Status:** 🟡 design open — no required Rabi frequency, no power budget, and no horn that fits the stated envelope.
+
+📄 **[index.html](index.html)** — the same review as a single standalone web page.
+
+---
+
+## Start here
+
+| | |
+|---|---|
+| 🔴 **[docs/open-questions.md](docs/open-questions.md)** | **What to settle next**, ordered by how much it blocks. Three items gate the BOM |
+| ⭐ **[docs/horn-geometry.md](docs/horn-geometry.md)** | Horn choice and placement: what the simulation establishes, and the five places this review disagrees |
+| ⭐ **[docs/drive-chain.md](docs/drive-chain.md)** | Synthesizer / I/Q / amplifier: Method A vs Method B, and why phase noise does not decide it |
+| **[docs/source-notes/](docs/source-notes/)** | Condensed transcripts of the two Notion pages, every number carried over |
+
+## The review in one page
+
+**The problem.** The array is transported 11 cm while a microwave gate is driven
+on it. Field variation across the travel is a systematic amplitude error on the
+gate, so the design question is: how flat is the field along an 11 cm line, and
+how strong.
+
+**What the horn study found, and what it actually means.** Gain scales mean Rabi
+(3.72 / 6.62 / 11.8 kHz for 10 / 15 / 20 dBi at 16 cm) and leaves uniformity
+pinned at 20.9% RMS. That invariance is **true by construction**: at 0° tilt the
+whole travel sits on the beam axis, so the only variation left is 1/r over
+16 ± 5.5 cm — reproducing 20.9% exactly, with no gain in it. The useful
+consequence, which the notes do not state, is that the *standoff* is the knob:
+at 10.1 in the same geometry gives **12.6%**, nearly halving the non-uniformity
+for 0.62× the Rabi frequency.
+
+**Where the notes land, and where this review lands.** The notes conclude
+"20 dBi horn at ~30° tilt". On review that is the least defensible of the three
+options: it is the only candidate that **breaks the mechanical envelope** (L 11.25
+and W 4.4 against limits of 11 and 4), and at these standoffs it sits deepest
+**inside its own near field** — far field begins at ~120 cm, so the model that
+produced the tilt table is being extrapolated 7× past its domain. The 15 dBi
+PEWAN090-15ELSF is the one candidate that satisfies every stated constraint.
+
+**The drive follows from the error budget, not from phase noise.** 20.9% RMS is
+0.66 rad of rotation error on a π pulse — which is why I/Q modulation is not
+optional: composite rotations (SCROFULOUS) are the only block in the chain that
+can absorb it, and they need arbitrary A(t) and φ(t). Comparing the two proposed
+chains on the same scale, phase noise is **1–2 orders of magnitude below** the
+field non-uniformity in both, so it does not separate them. Frequency coverage,
+cost and precedent do: **Method A (LMX2594 + HASCO HMQ3531)** reaches 9.2 GHz
+directly, costs ~1/5 of the SG386 path, is in stock, and reuses the topology of
+the lab's existing repump EOM drive.
+
+### Error budget, everything on one scale
+
+| Source | rotation-angle error on a π pulse | relative |
+|---|---|---|
+| Rabi RMS 20.9% — 20 dBi, 16 cm standoff | **0.657 rad** | 131× |
+| Rabi RMS 12.6% — 0° tilt at 10.1 in | **0.396 rad** | 79× |
+| Phase noise — Method A, LMX2594 direct (~−109 dBc/Hz) | 0.0050 rad | 1× |
+| Phase noise — Method B, SG386 + doubler (~−94.7 dBc/Hz) | 0.0259 rad | 5.2× |
+
+### Horn candidates against every constraint at once
+
+| | 10 dBi `PE9856B/SF-10` | 15 dBi `PEWAN090-15ELSF` | 20 dBi `PEWAN090-20ELSF` |
+|---|---|---|---|
+| Size L × W × H (in) | ~2–3 overall | 5.2 × 2.5 × 1.8 | 11.25 × 4.4 × 3.3 |
+| Fits L<11, W<4, H<3.5 | yes | **yes** | **no — L and W** |
+| 3 dB beamwidth | 47° × 48.5° | 29.3° × 29° | 16.5° × 16.5° |
+| Far field begins | 17 cm | 38 cm | **120 cm** |
+| Ω/2π at 16 cm (note) | 3.72 kHz | 6.62 kHz | 11.8 kHz |
+| Ω/2π at 10.1 in (rescaled) | 2.32 kHz | 4.13 kHz | 7.36 kHz |
+| Optimal tilt at 10.1 in | 90° | 72° | 30° |
+| Optical-access cost | low | low | high |
+
+## Repository layout
+
+```
+README.md              this review
+index.html            the same review as a standalone web page
+docs/
+  open-questions.md     what to settle next, ordered by how much it blocks
+  horn-geometry.md      horn choice and placement, reviewed
+  drive-chain.md        synthesizer / I/Q / amplifier, reviewed
+  source-notes/         condensed transcripts of the two Notion pages
+scripts/
+  geometry_check.py     far-field onset, 1/r rescaling, envelope check
+  error_budget.py       phase noise vs field non-uniformity, on one scale
+outputs/                captured script output, cited as evidence from the docs
+```
+
+Both scripts are dependency-free: `python3 scripts/geometry_check.py`.
+
+## Scope note
+
+The two source pages also cover the **OP AOM** (AA/Quanta-Tech MT250, 250 MHz —
+resolved: the spare Timebase channel covers 10–400 MHz, no mixer needed) and the
+**OP EOM** (Qubig, a copy of the repump drive). Those are separate from the gate
+and are reviewed briefly at the end of
+[drive-chain.md](docs/drive-chain.md#the-two-op-items-on-the-same-page) — with one
+flag: the repump EOM sideband at "9.2 GHz" *is* the qubit frequency, which is a
+coherent-crosstalk path nobody has addressed.
