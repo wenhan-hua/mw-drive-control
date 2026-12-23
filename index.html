@@ -108,9 +108,20 @@
   footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--border);
            font-size:12.5px; color:var(--text-tertiary); }
   @media print {
-    body { background:#fff; } .tools { display:none; }
-    .chart { break-inside:avoid; } h2 { break-after:avoid; }
+    body { background:#fff; font-size:10.2pt; }
+    .wrap { max-width:none; padding:0; }
+    .tools { display:none; }
+    .chart { break-inside:avoid; border-color:#d8d8dc; }
+    h2 { break-after:avoid; } h3 { break-after:avoid; }
+    table { break-inside:auto; font-size:8.8pt; }
+    thead { display:table-header-group; } tr { break-inside:avoid; }
+    .callout { break-inside:avoid; }
+    details > summary { display:none; }
+    a { color:inherit; }
+    @page { size:A4; margin:15mm 14mm 17mm 14mm; }
   }
+  :root[data-print] details > summary { display:none; }
+  :root[data-print] .tools { display:none; }
 </style>
 </head>
 <body>
@@ -413,6 +424,11 @@ not in the model at all.</p>
 <script>
 (function(){
   var root = document.documentElement, btn = document.getElementById('theme');
+  if (/[?&]print/.test(location.search)) {
+    root.setAttribute('data-theme', 'light');
+    root.setAttribute('data-print', '1');
+    document.querySelectorAll('details').forEach(function(d){ d.open = true; });
+  }
   function dark(){ return root.getAttribute('data-theme') === 'dark' ||
     (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches); }
   function sync(){ btn.textContent = dark() ? 'Light mode' : 'Dark mode'; }
@@ -484,7 +500,9 @@ not in the model at all.</p>
     {n:'15 dBi', g:2, m:'square',   v:[72, 90, 90, 90, 90, 90]},
     {n:'20 dBi', g:3, m:'circle',   v:[30, 34, 38, 42, 46, 51]}
   ];
-  var X0 = 54, X1 = 556, Y0 = 262, Y1 = 26;
+  // X1 leaves room inside the 620-wide viewBox for the end labels; pushing the
+  // plot wider clips them against the page margin when printed
+  var X0 = 54, X1 = 496, Y0 = 262, Y1 = 26;
   function px(d){ return X0 + (d - 10) / 11 * (X1 - X0); }
   function py(a){ return Y0 - a / 90 * (Y0 - Y1); }
   var tg = document.getElementById('tgrid'), tl = document.getElementById('tlines'),
