@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="#257de0,#f47230,#00b894">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microwave drive &amp; control — visual summary</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-0:#fafafa; --surface-1:#ffffff; --surface-2:#f4f4f5;
+    --border:#e3e3e6; --border-strong:#cfcfd4;
+    --text-primary:#191919; --text-secondary:#666666; --text-tertiary:#8a8a90;
+    --series-1:#257de0; --series-2:#f47230; --series-3:#00b894;
+    --good:#008a17; --warning:#f2a600; --critical:#d4292a;
+    --grid:#ececef; --glass:#dbeaf6; --glass-edge:#8fb4cf; --metal:#c9ced4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --surface-0:#111113; --surface-1:#191919; --surface-2:#222225;
+      --border:#303034; --border-strong:#44444a;
+      --text-primary:#efefef; --text-secondary:#9c9c9c; --text-tertiary:#7a7a80;
+      --series-1:#338ced; --series-2:#e76624; --series-3:#00a888;
+      --good:#0aac23; --warning:#d28e05; --critical:#eb6263;
+      --grid:#2a2a2e; --glass:#1e3240; --glass-edge:#3f6d8c; --metal:#3a3f45;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-0:#111113; --surface-1:#191919; --surface-2:#222225;
+    --border:#303034; --border-strong:#44444a;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --text-tertiary:#7a7a80;
+    --series-1:#338ced; --series-2:#e76624; --series-3:#00a888;
+    --good:#0aac23; --warning:#d28e05; --critical:#eb6263;
+    --grid:#2a2a2e; --glass:#1e3240; --glass-edge:#3f6d8c; --metal:#3a3f45;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--surface-0); color:var(--text-primary);
+    font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:900px; margin:0 auto; padding:34px 24px 80px; }
+  h1 { font-size:24px; letter-spacing:-.02em; margin:0 0 6px; font-weight:650; }
+  .sub { color:var(--text-secondary); font-size:13.5px; margin:0 0 14px; max-width:70ch; }
+  .facts { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 10px; }
+  .fact { background:var(--surface-2); border:1px solid var(--border);
+          border-radius:6px; padding:5px 9px; font-size:12px; }
+  .fact span { color:var(--text-secondary); }
+  .tools { margin:12px 0 0; }
+  button.toggle { font:inherit; font-size:12px; background:var(--surface-1);
+    color:var(--text-secondary); border:1px solid var(--border-strong);
+    border-radius:6px; padding:4px 10px; cursor:pointer; }
+
+  figure { margin:0 0 18px; background:var(--surface-1); border:1px solid var(--border);
+           border-radius:11px; padding:16px 18px 13px; break-inside:avoid; }
+  figure h2 { font-size:14.5px; margin:0 0 3px; font-weight:650; letter-spacing:-.01em; }
+  figure h2 .n { color:var(--text-tertiary); font-weight:650; margin-right:7px;
+                 font-variant-numeric:tabular-nums; }
+  figcaption { font-size:12.3px; color:var(--text-secondary); margin:0 0 11px; max-width:76ch; }
+  .take { font-size:12.8px; margin:11px 0 0; padding-top:9px;
+          border-top:1px solid var(--border); color:var(--text-primary); }
+  .take b { font-weight:650; }
+  .take.warn b { color:var(--critical); }
+  .take.ok b { color:var(--good); }
+  svg { display:block; width:100%; height:auto; overflow:visible; }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; margin:0 0 9px; font-size:12px;
+            color:var(--text-secondary); }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px;
+              margin-right:5px; vertical-align:-1px; }
+  .ax { fill:var(--text-tertiary); font-size:10.5px; }
+  .axl { fill:var(--text-secondary); font-size:11px; }
+  .dl { fill:var(--text-primary); font-size:11px; font-weight:650;
+        font-variant-numeric:tabular-nums; }
+  .dlm { fill:var(--text-secondary); font-size:10.5px; }
+  .grid line { stroke:var(--grid); stroke-width:1; }
+  .tip { position:fixed; pointer-events:none; opacity:0; transition:opacity .09s;
+    background:var(--surface-1); color:var(--text-primary); border:1px solid var(--border-strong);
+    border-radius:7px; padding:6px 9px; font-size:12px; line-height:1.5;
+    box-shadow:0 4px 16px rgba(0,0,0,.14); z-index:50; max-width:250px; }
+  .tip .k { color:var(--text-secondary); }
+  footer { margin-top:30px; padding-top:14px; border-top:1px solid var(--border);
+           font-size:11.5px; color:var(--text-tertiary); }
+  @media print {
+    body { background:#fff; }
+    .wrap { max-width:none; padding:0; }
+    .tools { display:none; }
+    figure { break-inside:avoid; border-color:#d8d8dc; }
+    @page { size:A4; margin:13mm 12mm 15mm 12mm; }
+  }
+  :root[data-print] .tools { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Microwave drive &amp; control — visual summary</h1>
+<p class="sub">Transverse MW gate on the transported Cs array. Nine figures, in the order the
+argument runs: what the job is, what constrains it, what the notes concluded, and where that
+conclusion does not hold.</p>
+<div class="facts">
+  <div class="fact"><span>Cs clock</span> <b>9.192631770 GHz</b></div>
+  <div class="fact"><span>λ</span> <b>3.26 cm</b></div>
+  <div class="fact"><span>travel</span> <b>11 cm</b></div>
+  <div class="fact"><span>ROI</span> <b>11 cm × 1 mm</b></div>
+  <div class="fact"><span>horns</span> <b>WR-90, 8.2–12.4 GHz</b></div>
+</div>
+<div class="tools"><button class="toggle" id="theme">Dark mode</button></div>
+
+<!-- 1 ------------------------------------------------------------------ -->
+<figure>
+  <h2><span class="n">1</span>The geometry: three ways to point the horn</h2>
+  <figcaption>Plan view, each panel to scale. The array travels 11 cm along the cell;
+    the horn stands off 16 cm from the centre of travel. Tilt 0° = down the cell axis,
+    90° = in from the side.</figcaption>
+  <svg id="f-geom" viewBox="0 0 860 300" role="img"
+    aria-label="Three plan views: horn along the cell axis at 0 degrees, tilted 30 degrees, and radial at 90 degrees"></svg>
+  <p class="take">Tilt is one continuous knob, not three options — <b>0° and 90° are its endpoints</b>.
+    The real parameter pair is <b>(standoff, tilt)</b>, plus the choice of gain.</p>
+</figure>
+
+<!-- 2 ------------------------------------------------------------------ -->
+<figure>
+  <h2><span class="n">2</span>What fits: horn footprint vs the stated envelope</h2>
+  <figcaption>Plan footprint (length × width, inches), all drawn from the SMA end at a common
+    origin, against the dashed L &lt; 11 in / W &lt; 4 in limit. Height is separate: 1.8 / 3.3 in
+    pass the 3.5 in limit.</figcaption>
+  <div class="legend">
+    <span><i style="background:var(--series-1)"></i>10 dBi PE9856B/SF-10</span>
+    <span><i style="background:var(--series-2)"></i>15 dBi PEWAN090-15ELSF</span>
+    <span><i style="background:var(--series-3)"></i>20 dBi PEWAN090-20ELSF</span>
+  </div>
+  <svg id="f-env" viewBox="0 0 860 272" role="img"
+    aria-label="Horn footprints against the envelope: 10 and 15 dBi fit, the 20 dBi horn exceeds both length and width"></svg>
+  <p class="take warn">The 20 dBi horn <b>does not fit</b> — 11.25 in long and 4.4 in wide against
+    limits of 11 and 4. It is labelled both “most promising” and “NEAR-MISS” in the same note.
+    <b>No 20 dBi horn in the list fits.</b></p>
+</figure>
+
+<!-- 3 ------------------------------------------------------------------ -->
+<figure>
+  <h2><span class="n">3</span>Why the field is never flat: two effects pulling opposite ways</h2>
+  <figcaption>Left, along the cell: every point of the travel is on the beam axis, but the near
+    edge is much closer than the far edge. Right, from the side: every point is the same distance
+    away, but the travel is spread across the beam profile.</figcaption>
+  <svg id="f-mech" viewBox="0 0 860 300" role="img"
+    aria-label="Range effect versus beam-angle effect, drawn as two geometries"></svg>
+  <p class="take">Along the cell you pay in <b>range</b>; from the side you pay in <b>beam angle</b>.
+    A tilt in between can partly cancel the two — which is why the optimum is not at either end.</p>
+</figure>
+
+<!-- 4 ------------------------------------------------------------------ -->
+<figure>
+  <h2><span class="n">4</span>The 20.9% is the standoff, not the simulation</h2>
+  <figcaption>Rabi frequency across the 11 cm at 0° tilt, normalised to its own mean. Pure
+    geometry: Ω ∝ 1/r with r = R + x. No gain appears anywhere in it.</figcaption>
+  <div class="legend">
+    <span><i style="background:var(--series-2)"></i>R = 16 cm (the simulation's assumption)</span>
+    <span><i style="background:var(--series-1)"></i>R = 25.65 cm (= 10.1 in)</span>
+  </div>
+  <svg id="f-field" viewBox="0 0 860 320" role="img"
+    aria-label="Normalised field across the travel: at 16 cm it spans 0.71 to 1.46 of the mean, 20.9 percent RMS; at 25.65 cm it spans 0.81 to 1.25, 12.6 percent RMS"></svg>
+  <p class="take ok">This model reproduces the simulated 20.9% exactly, so the gain-independence is
+    <b>true by construction</b>, not a finding. The knob is the standoff:
+    <b>10.1 in gives 12.6%</b> — nearly half — for 0.62× the Rabi frequency.</p>
+</figure>
+
+<!-- 5 ------------------------------------------------------------------ -->
+<figure>
+  <h2><span class="n">5</span>Where the model stops being valid</h2>
+  <figcaption>The simulation uses a far-field 1/r² pattern, which needs distances beyond the
+    Rayleigh distance 2D²/λ. Bars show each horn's near field; the two dashed lines are the
+    standoffs actually under consideration.</figcaption>
+  <svg id="f-nf" viewBox="0 0 860 250" role="img"
+    aria-label="Near-field extent per horn against the 16 cm and 25.65 cm standoffs: all three candidates sit inside their own near field at 16 cm"></svg>
+  <p class="take warn">Every candidate sits <b>inside its own near field</b> at these distances, and
+    the 20 dBi horn — the one being selected — misses by <b>7×</b>. Its reactive near field alone
+    reaches 17.9 cm, past the 16 cm standoff the simulation assumed.</p>
+</figure>
+
+<!-- 6 ------------------------------------------------------------------ -->
+<figure>
+  <h2><span class="n">6</span>The notes' result: optimal tilt moves with distance</h2>
+  <figcaption>Tilt that minimises RMS field variation over the 11 cm. The 10 and 15 dBi curves
+    coincide at 90° beyond 12 in — their beams are wide enough that the travel never leaves the
+    flat top, so only the range effect is left.</figcaption>
+  <div class="legend">
+    <span><i style="background:var(--series-1);border-radius:50%"></i>10 dBi</span>
+    <span><i style="background:var(--series-2);border-radius:3px"></i>15 dBi</span>
+    <span><i style="background:var(--series-3);border-radius:50%"></i>20 dBi</span>
+  </div>
+  <svg id="f-tilt" viewBox="0 0 860 300" role="img"
+    aria-label="Optimal tilt versus distance: 10 dBi flat at 90 degrees, 15 dBi 72 degrees at 10.1 inches then 90, 20 dBi rising from 30 to 51 degrees"></svg>
+  <p class="take">Read at 10.1 in, this is where <b>“20 dBi at ~30°”</b> comes from. Figures 2 and 5
+    are the two reasons that answer does not survive.</p>
+</figure>
+
+<!-- 7 ------------------------------------------------------------------ -->
+<figure>
+  <h2><span class="n">7</span>What actually dominates the gate error</h2>
+  <figcaption>Everything converted to the same unit: rotation-angle error on a π pulse. A
+    fractional Rabi error ε costs επ. Phase noise is integrated over 1 kHz – 1 MHz with L(f) held
+    flat at its quoted value, which overestimates it.</figcaption>
+  <svg id="f-budget" viewBox="0 0 860 230" role="img"
+    aria-label="Error budget: field non-uniformity 0.657 and 0.396 radians versus phase noise 0.026 and 0.005 radians"></svg>
+  <p class="take">Field non-uniformity beats phase noise by <b>1–2 orders of magnitude</b>. The bars
+    for phase noise are hairlines because that is the result — <b>it does not pick between the two
+    drive options.</b></p>
+</figure>
+
+<!-- 8 ------------------------------------------------------------------ -->
+<figure>
+  <h2><span class="n">8</span>The two drive chains</h2>
+  <figcaption>Method A generates at the transition frequency. Method B generates at half and
+    doubles, because the SG386 cannot reach 9.19 GHz — 6.1 GHz bare, 8.1 GHz with its own doubler.</figcaption>
+  <svg id="f-chain" viewBox="0 0 860 312" role="img"
+    aria-label="Block diagrams of Method A, LMX2594 direct, and Method B, SG386 plus external doubler"></svg>
+  <p class="take ok">I/Q is <b>not optional</b> — it is the only block that can absorb the 0.66 rad
+    from figure 7, via composite pulses. On everything that does separate the two,
+    <b>Method A wins</b>: reaches the frequency directly, ~1/5 the cost, in stock, and already
+    proven as the repump EOM drive.</p>
+</figure>
+
+<!-- 9 ------------------------------------------------------------------ -->
+<figure>
+  <h2><span class="n">9</span>The three candidates, every constraint at once</h2>
+  <figcaption>Green passes, red fails, amber is the compromise. Rabi values at 10.1 in are the
+    notes' 16 cm figures rescaled by the model's own Ω ∝ 1/r.</figcaption>
+  <svg id="f-score" viewBox="0 0 860 330" role="img"
+    aria-label="Scorecard: 15 dBi is the only candidate passing every stated constraint"></svg>
+  <p class="take">The notes land on 20 dBi. <b>15 dBi PEWAN090-15ELSF is the only candidate that
+    passes every stated constraint</b> — slower, with the error budget then carried by composite
+    pulses rather than by geometry. It turns on the power budget, which does not exist yet.</p>
+</figure>
+
+<footer>
+  Single standalone file — the figure code is inline, nothing is fetched.
+  Every number is printed with its derivation by <code>scripts/figure_data.py</code>,
+  <code>geometry_check.py</code> and <code>error_budget.py</code>; captured output in
+  <code>outputs/</code>. Source notes condensed in
+  <code>docs/source-notes/</code>. Prose version: <code>README.md</code> / <code>index.html</code>.
+</footer>
+
+</div>
+<div class="tip" id="tip"></div>
+<script>
+/* Figures for visual-summary.html.
+   Every number here also appears in scripts/figure_data.py, which prints it with
+   its derivation; keep the two in step. Geometry panels are to scale within
+   each panel. */
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  function mk(tag, a, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in a) e.setAttribute(k, a[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function txt(parent, x, y, s, cls, anchor) {
+    var t = mk('text', { x: x, y: y, class: cls || 'ax' }, parent);
+    if (anchor) t.setAttribute('text-anchor', anchor);
+    t.textContent = s;
+    return t;
+  }
+  function S(id) { return document.getElementById(id); }
+
+  /* ---- tooltip ---- */
+  var tip = document.getElementById('tip');
+  function hover(el, html) {
+    el.addEventListener('mousemove', function (e) {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      var r = tip.getBoundingClientRect();
+      tip.style.left = Math.min(e.clientX + 14, innerWidth - r.width - 8) + 'px';
+      tip.style.top = Math.max(e.clientY - r.height - 12, 8) + 'px';
+    });
+    el.addEventListener('mouseleave', function () { tip.style.opacity = 0; });
+  }
+
+  /* ---- theme toggle ---- */
+  var root = document.documentElement, btn = document.getElementById('theme');
+  if (/[?&]print/.test(location.search)) {
+    root.setAttribute('data-theme', 'light');
+    root.setAttribute('data-print', '1');
+  }
+  function isDark() {
+    return root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  if (btn) {
+    btn.onclick = function () {
+      root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+      btn.textContent = isDark() ? 'Light mode' : 'Dark mode';
+    };
+    btn.textContent = isDark() ? 'Light mode' : 'Dark mode';
+  }
+
+  /* ================= 1. geometry ================= */
+  (function () {
+    var svg = S('f-geom'), PX = 7, STAND = 16 * PX, HALF = 5.5 * PX;
+    var panels = [
+      { cx: 140, deg: 0,  name: '0° — along the cell', note: 'blocks that optical axis' },
+      { cx: 430, deg: 30, name: '30° — tilted',        note: 'the notes\u2019 answer' },
+      { cx: 720, deg: 90, name: '90° — radial',        note: 'keeps optical access' }
+    ];
+    panels.forEach(function (p) {
+      var cy = 212, g = mk('g', {}, svg);
+      // glass cell
+      mk('rect', { x: p.cx - 88, y: cy - 16, width: 176, height: 32, rx: 16,
+                   fill: 'var(--glass)', stroke: 'var(--glass-edge)', 'stroke-width': 1.5 }, g);
+      // travel span
+      mk('line', { x1: p.cx - HALF, y1: cy, x2: p.cx + HALF, y2: cy,
+                   stroke: 'var(--text-primary)', 'stroke-width': 2.5,
+                   'stroke-linecap': 'round' }, g);
+      [-1, 0, 1].forEach(function (k) {
+        mk('circle', { cx: p.cx + k * HALF, cy: cy, r: 3,
+                       fill: 'var(--text-primary)' }, g);
+      });
+      txt(g, p.cx, cy + 30, '11 cm travel', 'ax', 'middle');
+      // horn
+      var th = p.deg * Math.PI / 180;
+      var hx = p.cx - STAND * Math.cos(th), hy = cy - STAND * Math.sin(th);
+      var dx = (p.cx - hx) / STAND, dy = (cy - hy) / STAND;
+      var px = -dy, py = dx, L = 26, MH = 15, TH = 5;
+      var pts = [
+        [hx + px * MH, hy + py * MH], [hx - px * MH, hy - py * MH],
+        [hx - dx * L - px * TH, hy - dy * L - py * TH],
+        [hx - dx * L + px * TH, hy - dy * L + py * TH]
+      ].map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ');
+      var horn = mk('polygon', { points: pts, fill: 'var(--metal)',
+        stroke: 'var(--text-secondary)', 'stroke-width': 1.2 }, g);
+      hover(horn, '<b>' + p.name + '</b><br><span class="k">16 cm from the centre of travel</span>');
+      // standoff line
+      mk('line', { x1: hx, y1: hy, x2: p.cx, y2: cy, stroke: 'var(--text-tertiary)',
+                   'stroke-width': 1, 'stroke-dasharray': '4 3' }, g);
+      txt(g, (hx + p.cx) / 2 + (p.deg === 0 ? 0 : 16),
+          p.deg === 0 ? cy - 26 : (hy + cy) / 2 - 7, '16 cm', 'dlm', 'middle');
+      // tilt arc, drawn from the cell axis
+      if (p.deg > 0) {
+        var R = 44, a = mk('path', { d: 'M ' + (p.cx - R) + ' ' + cy +
+          ' A ' + R + ' ' + R + ' 0 0 1 ' +
+          (p.cx - R * Math.cos(th)) + ' ' + (cy - R * Math.sin(th)),
+          fill: 'none', stroke: 'var(--series-2)', 'stroke-width': 1.6 }, g);
+        txt(g, p.cx - R - 6, cy - 12, p.deg + '°', 'dl', 'end')
+          .setAttribute('fill', 'var(--series-2)');
+      }
+      txt(g, p.cx, 282, p.name, 'dl', 'middle');
+      txt(g, p.cx, 296, p.note, 'ax', 'middle');
+    });
+  })();
+
+  /* ================= 2. envelope ================= */
+  (function () {
+    var svg = S('f-env'), K = 44, X = 88, Y = 38;
+    var box = { L: 11, W: 4 };
+    var horns = [
+      { g: 20, L: 11.25, W: 4.4,  c: 3, bad: true },
+      { g: 15, L: 5.2,   W: 2.5,  c: 2 },
+      { g: 10, L: 2.5,   W: 1.6,  c: 1 }
+    ];
+    // inch ruler
+    for (var i = 0; i <= 11; i++) {
+      mk('line', { x1: X + i * K, y1: Y - 7, x2: X + i * K, y2: Y - 2,
+                   stroke: 'var(--text-tertiary)', 'stroke-width': 1 }, svg);
+      if (i % 2 === 0) txt(svg, X + i * K, Y - 12, i, 'ax', 'middle');
+    }
+    txt(svg, X + box.L * K / 2, 18, 'length (in)', 'axl', 'middle');
+    horns.forEach(function (h) {
+      var r = mk('rect', { x: X, y: Y, width: h.L * K, height: h.W * K, rx: 3,
+        fill: 'var(--series-' + h.c + ')', 'fill-opacity': 0.17,
+        stroke: 'var(--series-' + h.c + ')', 'stroke-width': 2 }, svg);
+      hover(r, '<b>' + h.g + ' dBi</b><br><span class="k">' + h.L + ' × ' + h.W +
+        ' in footprint</span>');
+      txt(svg, X + Math.min(h.L, box.L) * K - 7,
+        Y + Math.min(h.W, box.W) * K - (h.bad ? 14 : 9),
+        h.g + ' dBi', 'dl', 'end')
+        .setAttribute('fill', 'var(--series-' + h.c + ')');
+    });
+    // the envelope on top, so the overflow reads as crossing a limit
+    mk('rect', { x: X, y: Y, width: box.L * K, height: box.W * K, rx: 3, fill: 'none',
+      stroke: 'var(--text-primary)', 'stroke-width': 2, 'stroke-dasharray': '7 4' }, svg);
+    txt(svg, X + 8, Y + 4.4 * K + 20, 'envelope: L < 11 in, W < 4 in', 'dl');
+    // the two slivers by which the 20 dBi horn leaves the envelope, to scale
+    var oL = X + 11.25 * K, oW = Y + 4.4 * K;
+    var over = [
+      { x: X + 11 * K, y: Y, w: oL - (X + 11 * K), h: 4.4 * K, lab: 'L  +0.25 in',
+        lx: oL + 10, ly: Y + 22 },
+      { x: X, y: Y + 4 * K, w: 11 * K, h: oW - (Y + 4 * K), lab: 'W  +0.4 in',
+        lx: oL + 10, ly: oW - 2 }
+    ];
+    over.forEach(function (o) {
+      var r = mk('rect', { x: o.x, y: o.y, width: o.w, height: o.h,
+        fill: 'var(--critical)', 'fill-opacity': 0.55 }, svg);
+      hover(r, '<b>outside the envelope</b><br><span class="k">' + o.lab + '</span>');
+      txt(svg, o.lx, o.ly, o.lab, 'dl').setAttribute('fill', 'var(--critical)');
+    });
+  })();
+
+  /* ================= 3. mechanism ================= */
+  (function () {
+    var svg = S('f-mech'), PX = 6.2, HALF = 5.5 * PX;
+    // --- panel A: range effect
+    var ax = 215, ay = 150, hx = ax - 16 * PX;
+    var gA = mk('g', {}, svg);
+    txt(gA, ax, 26, 'range effect — along the cell', 'dl', 'middle');
+    mk('line', { x1: ax - HALF, y1: ay, x2: ax + HALF, y2: ay,
+      stroke: 'var(--text-primary)', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, gA);
+    mk('polygon', { points: [hx, ay - 14, hx, ay + 14, hx - 24, ay + 5, hx - 24, ay - 5]
+        .join(' '), fill: 'var(--metal)', stroke: 'var(--text-secondary)',
+      'stroke-width': 1.2 }, gA);
+    [[10.5, 'near edge  10.5 cm', 1], [21.5, 'far edge  21.5 cm', -1]].forEach(function (d, i) {
+      var r = d[0] * PX;
+      mk('path', { d: 'M ' + (hx + r) + ' ' + (ay - 46) + ' A ' + r + ' ' + r +
+        ' 0 0 1 ' + (hx + r) + ' ' + (ay + 46), fill: 'none',
+        stroke: 'var(--series-2)', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, gA);
+      txt(gA, hx + r, ay + (i ? 68 : -54), d[1], 'dlm', 'middle');
+    });
+    txt(gA, ax, ay + 96, 'all on-axis, but 2.0× the distance', 'ax', 'middle');
+    txt(gA, ax, ay + 112, 'edge to edge → 1/r falloff', 'ax', 'middle');
+    // --- panel B: beam-angle effect
+    var bx = 645, by = 182, bh = by - 17 * PX;
+    var gB = mk('g', {}, svg);
+    txt(gB, bx, 26, 'beam-angle effect — from the side', 'dl', 'middle');
+    var spread = 24 * Math.PI / 180, reach = by - bh;   // ends exactly on the travel
+    mk('polygon', { points: [bx, bh,
+      bx - reach * Math.tan(spread), bh + reach,
+      bx + reach * Math.tan(spread), bh + reach].join(' '),
+      fill: 'var(--series-1)', 'fill-opacity': 0.13 }, gB);
+    mk('line', { x1: bx, y1: bh, x2: bx, y2: bh + reach, stroke: 'var(--series-1)',
+      'stroke-width': 1.2, 'stroke-dasharray': '5 4' }, gB);
+    mk('polygon', { points: [bx - 14, bh, bx + 14, bh, bx + 5, bh - 24, bx - 5, bh - 24]
+        .join(' '), fill: 'var(--metal)', stroke: 'var(--text-secondary)',
+      'stroke-width': 1.2 }, gB);
+    mk('line', { x1: bx - HALF, y1: by, x2: bx + HALF, y2: by,
+      stroke: 'var(--text-primary)', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, gB);
+    [-1, 1].forEach(function (k) {
+      mk('line', { x1: bx, y1: bh, x2: bx + k * HALF, y2: by,
+        stroke: 'var(--text-tertiary)', 'stroke-width': 1 }, gB);
+    });
+    txt(gB, bx, by + 24, 'same distance, different angle', 'ax', 'middle');
+    txt(gB, bx, by + 40, 'edges sit down the beam profile', 'ax', 'middle');
+    txt(gB, bx, by + 62, 'wide beam → flat; narrow beam → steep', 'ax', 'middle');
+    mk('line', { x1: 430, y1: 40, x2: 430, y2: 260, stroke: 'var(--border)',
+      'stroke-width': 1 }, svg);
+  })();
+
+  /* ================= 4. field along the travel ================= */
+  (function () {
+    var svg = S('f-field');
+    var X0 = 92, X1 = 690, Y0 = 258, Y1 = 42, YMIN = 0.65, YMAX = 1.50;
+    function px(x) { return X0 + (x + 5.5) / 11 * (X1 - X0); }
+    function py(v) { return Y0 - (v - YMIN) / (YMAX - YMIN) * (Y0 - Y1); }
+    var g = mk('g', { class: 'grid' }, svg);
+    [0.8, 1.0, 1.2, 1.4].forEach(function (v) {
+      mk('line', { x1: X0, y1: py(v), x2: X1, y2: py(v) }, g);
+      txt(svg, X0 - 10, py(v) + 4, v.toFixed(1) + '×', 'ax', 'end');
+    });
+    mk('line', { x1: X0, y1: py(1), x2: X1, y2: py(1), stroke: 'var(--text-tertiary)',
+      'stroke-width': 1.2, 'stroke-dasharray': '6 4' }, svg);
+    txt(svg, X1 + 8, py(1) + 4, 'mean', 'dlm');
+    [-5.5, -2.75, 0, 2.75, 5.5].forEach(function (x) {
+      txt(svg, px(x), Y0 + 20, (x > 0 ? '+' : '') + x, 'ax', 'middle');
+    });
+    txt(svg, (X0 + X1) / 2, Y0 + 40, 'position along the travel (cm from centre)', 'axl', 'middle');
+    txt(svg, 20, (Y0 + Y1) / 2, 'Ω / mean', 'axl', 'middle')
+      .setAttribute('transform', 'rotate(-90 20 ' + ((Y0 + Y1) / 2) + ')');
+    [{ R: 16, c: 2, lab: '16 cm', rms: '20.9% RMS' },
+     { R: 25.65, c: 1, lab: '25.65 cm', rms: '12.6% RMS' }].forEach(function (s) {
+      var n = 121, pts = [], sum = 0, vals = [];
+      for (var i = 0; i < n; i++) {
+        var x = -5.5 + 11 * i / (n - 1), v = 1 / (s.R + x);
+        vals.push([x, v]); sum += v;
+      }
+      var mean = sum / n;
+      vals.forEach(function (p) { pts.push(px(p[0]) + ',' + py(p[1] / mean)); });
+      mk('polyline', { points: pts.join(' '), fill: 'none', stroke: 'var(--surface-1)',
+        'stroke-width': 6, 'stroke-linejoin': 'round' }, svg);
+      mk('polyline', { points: pts.join(' '), fill: 'none',
+        stroke: 'var(--series-' + s.c + ')', 'stroke-width': 2.2,
+        'stroke-linejoin': 'round' }, svg);
+      var v0 = vals[0][1] / mean, v1 = vals[n - 1][1] / mean;
+      [[px(-5.5), py(v0), v0], [px(5.5), py(v1), v1]].forEach(function (q) {
+        var m = mk('circle', { cx: q[0], cy: q[1], r: 4.5,
+          fill: 'var(--series-' + s.c + ')', stroke: 'var(--surface-1)',
+          'stroke-width': 2 }, svg);
+        hover(m, '<b>R = ' + s.lab + '</b><br>' + q[2].toFixed(3) + '× the mean');
+        txt(svg, q[0] + (q[0] < 300 ? -10 : 10), q[1] - 9, q[2].toFixed(2) + '×', 'dl',
+          q[0] < 300 ? 'end' : 'start');
+      });
+      txt(svg, X1 + 8, py(v1) + (s.R === 16 ? 18 : 4), s.rms, 'dl')
+        .setAttribute('fill', 'var(--series-' + s.c + ')');
+    });
+    mk('line', { x1: X0, y1: Y0, x2: X1, y2: Y0, stroke: 'var(--border-strong)',
+      'stroke-width': 1 }, svg);
+  })();
+
+  /* ================= 5. near field ================= */
+  (function () {
+    var svg = S('f-nf'), X0 = 168, X1 = 786, DMAX = 132;
+    function px(d) { return X0 + d / DMAX * (X1 - X0); }
+    var rows = [
+      { g: 10, part: 'PE9856B/SF-10', ray: 17,  c: 1 },
+      { g: 15, part: 'PEWAN090-15ELSF', ray: 38,  c: 2 },
+      { g: 20, part: 'PEWAN090-20ELSF', ray: 120, c: 3 }
+    ];
+    [0, 20, 40, 60, 80, 100, 120].forEach(function (d) {
+      txt(svg, px(d), 208, d, 'ax', 'middle');
+      mk('line', { x1: px(d), y1: 36, x2: px(d), y2: 196, stroke: 'var(--grid)',
+        'stroke-width': 1 }, svg);
+    });
+    txt(svg, (X0 + X1) / 2, 228, 'distance from the horn mouth (cm)', 'axl', 'middle');
+    rows.forEach(function (r, i) {
+      var y = 52 + i * 48, h = 26;
+      txt(svg, X0 - 12, y + 13, r.g + ' dBi', 'dl', 'end');
+      txt(svg, X0 - 12, y + 25, r.part, 'ax', 'end');
+      mk('rect', { x: px(0), y: y, width: px(DMAX) - px(0), height: h, rx: 4,
+        fill: 'var(--surface-2)' }, svg);
+      var bar = mk('rect', { x: px(0), y: y, width: px(r.ray) - px(0), height: h, rx: 4,
+        fill: 'var(--series-' + r.c + ')', 'fill-opacity': 0.3,
+        stroke: 'var(--series-' + r.c + ')', 'stroke-width': 1.5 }, svg);
+      hover(bar, '<b>' + r.g + ' dBi</b><br><span class="k">far field starts at ' +
+        r.ray + ' cm (2D²/λ)</span>');
+      txt(svg, px(r.ray) + 8, y + 17, 'far field from ' + r.ray + ' cm', 'dlm');
+      if (r.ray > 25) txt(svg, px(0) + 9, y + 17, 'near field', 'dl')
+        .setAttribute('fill', 'var(--series-' + r.c + ')');
+    });
+    [{ d: 16, lab: '16 cm' }, { d: 25.65, lab: '10.1 in' }].forEach(function (m, i) {
+      mk('line', { x1: px(m.d), y1: 34, x2: px(m.d), y2: 196,
+        stroke: 'var(--critical)', 'stroke-width': 1.8, 'stroke-dasharray': '5 3' }, svg);
+      txt(svg, px(m.d) + (i ? 5 : -5), 28, m.lab, 'dl', i ? 'start' : 'end')
+        .setAttribute('fill', 'var(--critical)');
+    });
+    txt(svg, X0 - 12, 28, 'standoffs →', 'ax', 'end');
+  })();
+
+  /* ================= 6. optimal tilt ================= */
+  (function () {
+    var svg = S('f-tilt'), X0 = 112, X1 = 700, Y0 = 250, Y1 = 34;
+    var DIST = [10.1, 12, 14, 16, 18, 20];
+    var SER = [
+      { n: '10 dBi', c: 1, m: 'circle', v: [90, 90, 90, 90, 90, 90] },
+      { n: '15 dBi', c: 2, m: 'square', v: [72, 90, 90, 90, 90, 90] },
+      { n: '20 dBi', c: 3, m: 'circle', v: [30, 34, 38, 42, 46, 51] }
+    ];
+    function px(d) { return X0 + (d - 10) / 11 * (X1 - X0); }
+    function py(a) { return Y0 - a / 90 * (Y0 - Y1); }
+    var g = mk('g', { class: 'grid' }, svg);
+    [0, 30, 60, 90].forEach(function (a) {
+      mk('line', { x1: X0, y1: py(a), x2: X1, y2: py(a) }, g);
+      txt(svg, X0 - 10, py(a) + 4, a + '°', 'ax', 'end');
+    });
+    DIST.forEach(function (d) { txt(svg, px(d), Y0 + 20, d, 'ax', 'middle'); });
+    txt(svg, (X0 + X1) / 2, Y0 + 40, 'distance from centre of travel (in)', 'axl', 'middle');
+    txt(svg, 22, (Y0 + Y1) / 2, 'optimal tilt', 'axl', 'middle')
+      .setAttribute('transform', 'rotate(-90 22 ' + ((Y0 + Y1) / 2) + ')');
+    SER.forEach(function (s) {
+      var pts = s.v.map(function (a, i) { return px(DIST[i]) + ',' + py(a); }).join(' ');
+      mk('polyline', { points: pts, fill: 'none', stroke: 'var(--surface-1)',
+        'stroke-width': 6, 'stroke-linejoin': 'round' }, svg);
+      mk('polyline', { points: pts, fill: 'none', stroke: 'var(--series-' + s.c + ')',
+        'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
+    });
+    // back to front, so the coincident 10 dBi dots show inside the 15 dBi squares
+    SER.slice().reverse().forEach(function (s) {
+      s.v.forEach(function (a, i) {
+        var x = px(DIST[i]), y = py(a), m;
+        if (s.m === 'square') m = mk('rect', { x: x - 7.5, y: y - 7.5, width: 15,
+          height: 15, rx: 3 }, svg);
+        else m = mk('circle', { cx: x, cy: y, r: 5 }, svg);
+        m.setAttribute('fill', 'var(--series-' + s.c + ')');
+        m.setAttribute('stroke', 'var(--surface-1)');
+        m.setAttribute('stroke-width', 2);
+        hover(m, '<b>' + s.n + '</b><br><span class="k">' + DIST[i] +
+          ' in</span><br>optimal tilt ' + a + '°');
+      });
+      if (s.n !== '15 dBi') {
+        txt(svg, X1 + 10, py(s.v[s.v.length - 1]) + 4,
+          s.n + (s.n === '10 dBi' ? ' / 15 dBi' : ''), 'dl');
+      }
+    });
+    mk('line', { x1: px(10.1), y1: Y1 - 4, x2: px(10.1), y2: Y0,
+      stroke: 'var(--critical)', 'stroke-width': 1.5, 'stroke-dasharray': '5 3' }, svg);
+    txt(svg, px(10.1) + 6, Y1 - 8, 'the distance actually planned for', 'dl')
+      .setAttribute('fill', 'var(--critical)');
+  })();
+
+  /* ================= 7. error budget ================= */
+  (function () {
+    var svg = S('f-budget'), BX = 296, BW = 440, BMAX = 0.70, BH = 26, GAP = 14;
+    var rows = [
+      { l: 'Rabi RMS 20.9%', s: '20 dBi, 16 cm standoff', v: 0.657, rel: '131×', c: 1 },
+      { l: 'Rabi RMS 12.6%', s: '0° tilt at 10.1 in', v: 0.396, rel: '79×', c: 1 },
+      { l: 'Phase noise, Method B', s: 'SG386 + doubler', v: 0.0259, rel: '5.2×', c: 2 },
+      { l: 'Phase noise, Method A', s: 'LMX2594 direct', v: 0.0050, rel: '1×', c: 2 }
+    ];
+    [0, 0.2, 0.4, 0.6].forEach(function (t) {
+      var x = BX + t / BMAX * BW;
+      if (t > 0) mk('line', { x1: x, y1: 8, x2: x, y2: 172, stroke: 'var(--grid)',
+        'stroke-width': 1 }, svg);
+      txt(svg, x, 190, t.toFixed(1), 'ax', 'middle');
+    });
+    txt(svg, BX + BW / 2, 212, 'rotation-angle error on a π pulse (rad)', 'axl', 'middle');
+    rows.forEach(function (d, i) {
+      var y = 10 + i * (BH + GAP), w = Math.max(d.v / BMAX * BW, 3), r = Math.min(4, w / 2);
+      mk('path', { d: 'M' + BX + ',' + y + ' H' + (BX + w - r) + ' Q' + (BX + w) + ',' + y +
+        ' ' + (BX + w) + ',' + (y + r) + ' V' + (y + BH - r) + ' Q' + (BX + w) + ',' +
+        (y + BH) + ' ' + (BX + w - r) + ',' + (y + BH) + ' H' + BX + ' Z',
+        fill: 'var(--series-' + d.c + ')' }, svg);
+      txt(svg, BX - 12, y + 12, d.l, 'dl', 'end');
+      txt(svg, BX - 12, y + 24, d.s, 'ax', 'end');
+      var vl = txt(svg, BX + w + 9, y + BH / 2 + 4,
+        d.v.toFixed(d.v < 0.1 ? 4 : 3) + ' rad  ·  ' + d.rel, 'dl');
+      hover(vl, '<b>' + d.l + '</b><br><span class="k">' + d.s + '</span><br>' +
+        d.v.toFixed(4) + ' rad');
+    });
+    mk('line', { x1: BX, y1: 8, x2: BX, y2: 172, stroke: 'var(--border-strong)',
+      'stroke-width': 1 }, svg);
+  })();
+
+  /* ================= 8. drive chains ================= */
+  (function () {
+    var svg = S('f-chain'), W = 90, GAP = 16, X = 20, H = 42;
+    function centreOf(i) { return X + i * (W + GAP) + W / 2; }
+    function chain(yBlocks, yTitle, title, blocks, awgAt, yAwg, badge, badgeCol) {
+      var g = mk('g', {}, svg);
+      txt(g, X, yTitle, title, 'dl').setAttribute('font-size', '12.5');
+      blocks.forEach(function (b, i) {
+        var x = X + i * (W + GAP);
+        var flagged = !!b.flag;
+        mk('rect', { x: x, y: yBlocks, width: W, height: H, rx: 7,
+          fill: 'var(--surface-2)',
+          stroke: flagged ? 'var(--warning)' : 'var(--border-strong)',
+          'stroke-width': flagged ? 2.2 : 1.3 }, g);
+        var lines = b.t.split('|');
+        lines.forEach(function (ln, k) {
+          var t = txt(g, x + W / 2, yBlocks + (lines.length === 1 ? 26 : 19 + k * 13),
+            ln, k === 0 ? 'dl' : 'ax', 'middle');
+          t.setAttribute('font-size', k === 0 ? '10.5' : '9.5');
+        });
+        if (i < blocks.length - 1) {
+          var a0 = x + W, a1 = x + W + GAP, ym = yBlocks + H / 2;
+          mk('line', { x1: a0, y1: ym, x2: a1 - 4, y2: ym,
+            stroke: 'var(--text-tertiary)', 'stroke-width': 1.4 }, g);
+          mk('polygon', { points: [a1, ym, a1 - 6, ym - 3.5, a1 - 6, ym + 3.5].join(' '),
+            fill: 'var(--text-tertiary)' }, g);
+        }
+      });
+      // AWG sits above the stage it drives, so the space below stays free for notes
+      var cx = centreOf(awgAt);
+      mk('rect', { x: cx - 46, y: yAwg, width: 92, height: 26, rx: 6,
+        fill: 'var(--surface-1)', stroke: 'var(--series-1)', 'stroke-width': 1.5 }, g);
+      txt(g, cx, yAwg + 17, 'AWG  I / Q', 'dl', 'middle')
+        .setAttribute('fill', 'var(--series-1)');
+      mk('line', { x1: cx, y1: yAwg + 26, x2: cx, y2: yBlocks - 7,
+        stroke: 'var(--series-1)', 'stroke-width': 1.4 }, g);
+      mk('polygon', { points: [cx, yBlocks, cx - 3.5, yBlocks - 6, cx + 3.5, yBlocks - 6]
+        .join(' '), fill: 'var(--series-1)' }, g);
+      var endX = X + blocks.length * (W + GAP) - GAP + 10;
+      txt(g, endX, yBlocks + 18, badge, 'dl').setAttribute('fill', badgeCol);
+      txt(g, endX, yBlocks + 32, 'at 20 kHz offset', 'ax');
+    }
+    chain(78, 18, 'Method A — generate at the transition frequency', [
+      { t: 'ref|10/100 MHz' }, { t: 'LMX2594|9.0–9.2 GHz' },
+      { t: 'I/Q mixer|HASCO HMQ3531' }, { t: 'filter' },
+      { t: 'switch|attenuator' }, { t: 'PA' }, { t: 'horn' }
+    ], 2, 28, '−109 dBc/Hz', 'var(--good)');
+    chain(236, 176, 'Method B — generate at half, then double', [
+      { t: 'ref|10 MHz' }, { t: 'SG386|4.596 GHz + I/Q' },
+      { t: '×2 doubler|external', flag: true },
+      { t: 'filter|kill fundamental', flag: true }, { t: 'PA' }, { t: 'horn' }
+    ], 1, 186, '−94.7 dBc/Hz', 'var(--critical)');
+    txt(svg, X, 142, 'reaches 9.1926 GHz directly', 'dl')
+      .setAttribute('fill', 'var(--good)');
+    txt(svg, 196, 142, '·  ~$1.8k  ·  in stock  ·  same topology as the repump EOM drive', 'ax');
+    txt(svg, X, 300, 'SG386 tops out at 6.1 GHz bare, 8.1 GHz with its own doubler', 'dl')
+      .setAttribute('fill', 'var(--critical)');
+    txt(svg, 372, 300, '·  ~$9k + doubler + filter  ·  no precedent in the lab', 'ax');
+  })();
+
+  /* ================= 9. scorecard ================= */
+  (function () {
+    var svg = S('f-score');
+    var cols = [
+      { g: '10 dBi', part: 'PE9856B/SF-10', c: 1, x: 300 },
+      { g: '15 dBi', part: 'PEWAN090-15ELSF', c: 2, x: 490 },
+      { g: '20 dBi', part: 'PEWAN090-20ELSF', c: 3, x: 680 }
+    ];
+    var rows = [
+      { k: 'Fits L<11 / W<4 / H<3.5 in', v: ['pass|yes', 'pass|yes', 'fail|no — L and W'] },
+      { k: 'Far field at 10.1 in', v: ['pass|yes, 17 cm', 'fail|no, 38 cm', 'fail|no, 120 cm'] },
+      { k: 'Ω/2π at 10.1 in (model)', v: ['warn|2.32 kHz', 'warn|4.13 kHz', 'pass|7.36 kHz'] },
+      { k: 'π time', v: ['warn|215 µs', 'warn|121 µs', 'pass|68 µs'] },
+      { k: 'Optimal tilt at 10.1 in', v: ['none|90°', 'none|72°', 'none|30°'] },
+      { k: 'Keeps the optical axis', v: ['pass|yes', 'pass|yes', 'fail|no'] },
+      { k: 'Verdict', v: ['warn|weakest field', 'pass|only one that passes', 'fail|no part exists'] }
+    ];
+    var COL = { pass: 'var(--good)', fail: 'var(--critical)', warn: 'var(--warning)',
+                none: 'var(--text-secondary)' };
+    var MARK = { pass: '✓', fail: '✕', warn: '!', none: '·' };
+    cols.forEach(function (c) {
+      txt(svg, c.x, 22, c.g, 'dl', 'middle').setAttribute('fill', 'var(--series-' + c.c + ')');
+      txt(svg, c.x, 36, c.part, 'ax', 'middle');
+    });
+    rows.forEach(function (r, i) {
+      var y = 60 + i * 37;
+      if (i === rows.length - 1) {
+        mk('line', { x1: 20, y1: y - 12, x2: 790, y2: y - 12,
+          stroke: 'var(--border-strong)', 'stroke-width': 1 }, svg);
+      } else {
+        mk('line', { x1: 20, y1: y + 22, x2: 790, y2: y + 22, stroke: 'var(--border)',
+          'stroke-width': 1 }, svg);
+      }
+      txt(svg, 20, y + 5, r.k, i === rows.length - 1 ? 'dl' : 'axl');
+      r.v.forEach(function (cell, j) {
+        var parts = cell.split('|'), st = parts[0];
+        var cg = mk('g', {}, svg);
+        mk('circle', { cx: cols[j].x - 62, cy: y, r: 8, fill: COL[st],
+          'fill-opacity': st === 'none' ? 0.18 : 0.2, stroke: COL[st],
+          'stroke-width': 1.4 }, cg);
+        txt(cg, cols[j].x - 62, y + 4, MARK[st], 'dl', 'middle')
+          .setAttribute('fill', COL[st]);
+        txt(cg, cols[j].x - 48, y + 4, parts[1], 'dl').setAttribute('fill',
+          st === 'none' ? 'var(--text-primary)' : COL[st]);
+      });
+    });
+  })();
+})();
+</script>
+</body>
+</html>

@@ -160,13 +160,15 @@ def stamp(pdf_path: Path, name: str):
     doc.close()
 
 
-DEFAULTS = ["index.html", "docs/horn-geometry.md", "docs/drive-chain.md",
-            "docs/open-questions.md"]
+DEFAULTS = ["visual-summary.html", "index.html", "docs/horn-geometry.md",
+            "docs/drive-chain.md", "docs/open-questions.md"]
 
 if __name__ == "__main__":
     for t in sys.argv[1:] or DEFAULTS:
         src = ROOT / t
-        p = from_page(src, "review-summary") if src.suffix == ".html" else from_markdown(src)
+        name = {"index.html": "review-summary",
+                "visual-summary.html": "visual-summary"}.get(t, src.stem)
+        p = from_page(src, name) if src.suffix == ".html" else from_markdown(src)
         d = fitz.open(p)
         print(f"{p.relative_to(ROOT)}  —  {d.page_count} pages, "
               f"{p.stat().st_size // 1024} KB")

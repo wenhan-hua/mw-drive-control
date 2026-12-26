@@ -1,0 +1,24 @@
+lambda = 3.261 cm   travel = 11 cm
+
+Fig D -- normalised field along the travel, Omega ~ 1/(R + x)
+  standoff   near edge   far edge     RMS
+   16.00cm      1.462x     0.714x   20.9%
+   25.65cm      1.253x     0.811x   12.6%
+
+Fig C -- Rayleigh distance 2D^2/lambda (bars) vs the two standoffs
+  10 dBi  D=  5.2cm  2D^2/l=    17cm  reactive=  4.1cm
+  15 dBi  D=  7.8cm  2D^2/l=    38cm  reactive=  7.5cm
+  20 dBi  D= 14.0cm  2D^2/l=   120cm  reactive= 17.9cm
+
+Fig B -- plan footprint (L x W, in) against the L<11 / W<4 envelope
+  10 dBi   2.50 x 1.60 x 1.30   PASS
+  15 dBi   5.20 x 2.50 x 1.80   PASS
+  20 dBi  11.25 x 4.40 x 3.30   exceeds L+W
+  (the 10 dBi entry is the standard WR-90 10 dBi mouth: the note gives
+   only 'roughly 2-3 in length')
+
+Fig E -- error budget, rotation-angle error on a pi pulse (rad)
+  Rabi RMS 20.9%     0.6566
+  Rabi RMS 12.6%     0.3958
+  phase noise B      0.0259
+  phase noise A      0.0050
