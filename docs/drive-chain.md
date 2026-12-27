@@ -93,7 +93,7 @@ assumes **10 W** — a 5× power difference is 2.2× in Rabi frequency, which is
 difference between a 68 µs and a 150 µs π pulse. The decision needs: target π
 time → required Ω → required B field at the atoms → required flux → P_acc, then
 back out cable loss, connector loss and horn mismatch. That calculation does not
-exist in either note and it is the gating item for the whole BOM.
+exist in either note, and nothing can be ordered until it does.
 
 ### Chain items not yet in the notes
 

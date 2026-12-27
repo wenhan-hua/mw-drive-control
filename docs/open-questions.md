@@ -1,6 +1,7 @@
 # Open questions and next actions
 
-Ordered by how much they block. Items 1–3 gate the BOM; the rest change numbers
+Ordered by how much they block. Items 1–3 have to be answered before anything can
+be ordered; the rest change numbers
 but not decisions.
 
 ## Blocking

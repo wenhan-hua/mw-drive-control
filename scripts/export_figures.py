@@ -57,7 +57,9 @@ PROBE = """
 
 
 def slug(title):
-    t = re.sub(r'^\d+', '', title).strip()
+    # the section marker is a <span> glued to the heading text: "3What..." for a
+    # numbered figure, "AAppendix..." for a lettered one
+    t = re.sub(r'^(\d+|[A-Z](?=[A-Z]))', '', title).strip()
     t = re.split(r'[:,—]', t)[0].strip().lower()
     t = re.sub(r'^(the|where|what|which)\s+', '', t)
     t = re.sub(r'[^a-z0-9]+', '-', t).strip('-')

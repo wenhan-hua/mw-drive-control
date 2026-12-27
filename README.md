@@ -8,19 +8,22 @@ cross-checked, and with the open items pulled to the front.
 
 **Transition:** Cs clock `|F=3,m_F=0⟩ ↔ |F=4,m_F=0⟩` at **9.192631770 GHz**
 (λ = 3.26 cm) · **Travel:** 11 cm · **ROI:** 11 cm × 1 mm
-**Status:** 🟡 design open — no required Rabi frequency, no power budget, and no horn that fits the stated envelope.
+**Status:** 🟡 design open — no required Rabi frequency, no power budget, and no *single* horn
+that fits the stated envelope. An array of two smaller horns does; see
+[mw-horn-array](https://github.com/wenhan-hua/mw-horn-array).
 
-📊 **[visual-summary.html](visual-summary.html)** — the whole argument as **eight figures**,
-opening with a **big-picture page**: the end-to-end chain with every stage marked by how settled
-it is, and what the data has already ruled in and out. Text is cut to a caption and a one-line
-takeaway per figure. Start here.
+📊 **[visual-summary.html](visual-summary.html)** — the whole argument as **four figures and an
+appendix**: where it stands, what the one number everybody quotes actually means, what really
+costs the gate its fidelity, and the part of the design that has just reopened. Text is cut to a
+caption and a one-line takeaway per figure. Start here.
 📄 **[index.html](index.html)** — the same review as prose, on a single standalone web page.
-📋 **[notion-summary.md](notion-summary.md)** — paste-into-Notion version: same eight figures as
+📋 **[notion-summary.md](notion-summary.md)** — paste-into-Notion version: the same figures as
 hosted PNGs, with every caption, takeaway and table as real Markdown so they stay editable and
-searchable in Notion. Open it raw, select all, paste.
+searchable in Notion. Load it with `cat notion-summary.md | pbcopy` and press ⌘V in Notion — the
+clipboard has to hold plain text only, or Notion renders the whole thing as one code block.
 🖨️ **Print-ready PDFs** of the summary and the three review docs live in [pdf/](pdf/).
 Regenerate with `python scripts/make_pdf.py` (needs `markdown` + `pymupdf`; the LD
-protection-circuit project's `.venv` has both). `pdf/visual-summary.pdf` (5 pp) and
+protection-circuit project's `.venv` has both). `pdf/visual-summary.pdf` (3 pp) and
 `pdf/review-summary.pdf` (8 pp) are printed from the HTML pages, so the figures come through
 and the text stays selectable.
 
@@ -30,8 +33,9 @@ and the text stays selectable.
 
 | | |
 |---|---|
-| 📊 **[visual-summary.html](visual-summary.html)** | **The argument in eight figures**, opening with the big picture — what is settled, what is open, and the one missing number that gates the rest |
-| 🔴 **[docs/open-questions.md](docs/open-questions.md)** | **What to settle next**, ordered by how much it blocks. Three items gate the BOM |
+| 📊 **[visual-summary.html](visual-summary.html)** | **The argument in four figures**, opening with the big picture — what is settled, what is open, and the one missing number that gates the rest |
+| 🔴 **[docs/open-questions.md](docs/open-questions.md)** | **What to settle next**, ordered by how much it blocks. Three items have to be answered before anything can be ordered |
+| 📐 **[mw-horn-array](https://github.com/wenhan-hua/mw-horn-array)** | Sibling project: if one horn does not fit, use two. Angle scan, ring rule, and the polarization term the notes omit |
 | ⭐ **[docs/horn-geometry.md](docs/horn-geometry.md)** | Horn choice and placement: what the simulation establishes, and the five places this review disagrees |
 | ⭐ **[docs/drive-chain.md](docs/drive-chain.md)** | Synthesizer / I/Q / amplifier: Method A vs Method B, and why phase noise does not decide it |
 | **[docs/source-notes/](docs/source-notes/)** | Condensed transcripts of the two Notion pages, every number carried over |
@@ -57,8 +61,25 @@ for 0.62× the Rabi frequency.
 options: it is the only candidate that **breaks the mechanical envelope** (L 11.25
 and W 4.4 against limits of 11 and 4), and at these standoffs it sits deepest
 **inside its own near field** — far field begins at ~120 cm, so the model that
-produced the tilt table is being extrapolated 7× past its domain. The 15 dBi
-PEWAN090-15ELSF is the one candidate that satisfies every stated constraint.
+produced the tilt table is being extrapolated 7× past its domain. It is also the
+one horn that **cannot be angled**: a 16° beam runs off the ends of an 11 cm
+travel as soon as it is turned away from the axis.
+
+**And it need not be one horn at all.** Horns sharing one transverse plane sit at
+the same distance from every atom, so a single synthesizer drives them in phase
+and their fields add in amplitude. **Two 15 dBi horns, one either side of the cell
+at 18°, give 12.61 kHz at 14.8% RMS** against the single 20 dBi horn's 11.80 kHz
+at 20.9% — more field and less spread, out of parts that fit with room to spare,
+and 3 dB less amplifier. Worked out in
+[mw-horn-array](https://github.com/wenhan-hua/mw-horn-array).
+
+**One error term is missing from the notes entirely.** The clock transition
+couples to the component of `B_mw` along `B₀`, and `B_mw` is transverse to the
+propagation direction. If `B₀` lies along the transport, a horn on the cell axis
+drives the transition **not at all**, and at any workable angle the projection
+varies across the travel by more than the 1/r term the notes were optimising. The
+notes' metric is the RMS of `|B|`, which does not contain it. Which way `B₀`
+points is a bench measurement nobody has recorded.
 
 **The drive follows from the error budget, not from phase noise.** 20.9% RMS is
 0.66 rad of rotation error on a π pulse — which is why I/Q modulation is not
@@ -74,10 +95,15 @@ the lab's existing repump EOM drive.
 
 | Source | rotation-angle error on a π pulse | relative |
 |---|---|---|
-| Rabi RMS 20.9% — 20 dBi, 16 cm standoff | **0.657 rad** | 131× |
+| Polarization projection — if `B₀` lies along the transport (**never costed**) | **0.914 rad** | 183× |
+| Rabi RMS 20.9% — 1 × 20 dBi, 16 cm standoff (the notes' case) | **0.657 rad** | 131× |
+| Rabi RMS 14.8% — 2 × 15 dBi array at 18° | **0.465 rad** | 93× |
 | Rabi RMS 12.6% — 0° tilt at 10.1 in | **0.396 rad** | 79× |
-| Phase noise — Method A, LMX2594 direct (~−109 dBc/Hz) | 0.0050 rad | 1× |
 | Phase noise — Method B, SG386 + doubler (~−94.7 dBc/Hz) | 0.0259 rad | 5.2× |
+| Phase noise — Method A, LMX2594 direct (~−109 dBc/Hz) | 0.0050 rad | 1× |
+
+Everything above the rule is geometry; everything below it is the synthesizer.
+That gap, not the choice of synthesizer, is the gate's error budget.
 
 ### Horn candidates against every constraint at once
 
@@ -96,7 +122,7 @@ the lab's existing repump EOM drive.
 
 ```
 README.md              this review
-visual-summary.html   the argument in eight figures, big picture first (standalone)
+visual-summary.html   the argument in four figures + appendix, big picture first (standalone)
 notion-summary.md     the same, as Markdown + hosted PNGs, for pasting into Notion
 figures/              the diagrams as PNGs, regenerated by scripts/export_figures.py
 index.html            the same review as prose (standalone)
