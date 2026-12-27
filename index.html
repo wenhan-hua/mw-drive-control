@@ -117,10 +117,16 @@
     thead { display:table-header-group; } tr { break-inside:avoid; }
     .callout { break-inside:avoid; }
     details > summary { display:none; }
+    details.named > summary { display:list-item; }
     a { color:inherit; }
     @page { size:A4; margin:15mm 14mm 17mm 14mm; }
   }
   :root[data-print] details > summary { display:none; }
+  /* a details whose summary carries real content keeps it when printed */
+  :root[data-print] details.named > summary,
+  details.named > summary { display:list-item; }
+  :root[data-print] details.named > summary { color:var(--text-primary); font-weight:600;
+    font-size:14px; list-style:none; cursor:default; margin-top:4px; }
   :root[data-print] .tools { display:none; }
 </style>
 </head>
@@ -140,7 +146,9 @@
     <div class="fact"><span>ROI</span> <b>11 cm × 1 mm</b></div>
   </div>
   <div class="status"><span class="dot"></span>
-    Design open — no required Rabi frequency, no power budget, and no horn that fits the stated envelope.</div>
+    <span>Design open — no required π time, so the power budget is assumed rather than
+    required; and no <i>single</i> horn fits the stated envelope. Two smaller horns
+    do.</span></div>
   <div class="tools">
     <button class="toggle" id="theme">Dark mode</button>
   </div>
@@ -172,22 +180,23 @@ reproduces 20.9% to the digit — with no gain anywhere in it.</p>
   of 0.62× in Rabi frequency. That is cheaper than changing horns.</p>
 </div>
 
-<h2>The error budget, everything on one scale</h2>
+<h2>The three options, on one scale</h2>
 <p>A fractional Rabi error ε becomes a rotation-angle error of επ on a π pulse. Putting
-the field non-uniformity and the two proposed drive chains' phase noise on that single
-scale is what ranks the design problems.</p>
+every option on that single scale is what makes them comparable — and what shows that the
+thing the notes decide on, phase noise, is not the discriminator.</p>
 
 <div class="chart">
-  <h4>Rotation-angle error on a π pulse, by source</h4>
-  <p class="note">Phase noise converted over a 1 kHz – 1 MHz band with L(f) filled flat at
-  its quoted value — deliberately an overestimate. Both phase-noise bars are drawn to
-  scale; they are hairlines because that is the finding.</p>
+  <h4>Rotation-angle error left on a π pulse, by option</h4>
+  <p class="note">Lower is better. Phase noise is converted over a 1 kHz – 1 MHz band with
+  L(f) filled flat at its quoted value — deliberately an overestimate — and is drawn to
+  scale; it is a hairline because that is the finding. Option C's bar is an estimate, not
+  a simulated result.</p>
   <div class="legend">
-    <span><i style="background:var(--series-1)"></i>Field non-uniformity</span>
-    <span><i style="background:var(--series-2)"></i>Drive phase noise</span>
+    <span><i style="background:var(--series-1)"></i>Field spread across the travel (geometry)</span>
+    <span><i style="background:var(--series-2)"></i>Synthesizer phase noise</span>
   </div>
   <svg id="budget" viewBox="0 0 720 212" role="img"
-       aria-label="Rotation-angle error by source: field non-uniformity 0.657 and 0.396 radians, drive phase noise 0.026 and 0.005 radians">
+       aria-label="Rotation-angle error by option: the notes' single 20 dBi horn 0.657 radians, two 15 dBi horns 0.465, those plus composite pulses about 0.07, against phase noise of 0.005 radians in all three">
     <g class="grid" id="bgrid"></g>
     <g id="bbars"></g>
     <line class="base" x1="250" y1="6" x2="250" y2="170"></line>
@@ -197,22 +206,38 @@ scale is what ranks the design problems.</p>
   <details>
     <summary>Data table</summary>
     <table>
-      <thead><tr><th>Source</th><th class="num">Angle error (rad)</th><th class="num">Relative</th></tr></thead>
+      <thead><tr><th>Option</th><th class="num">Spread</th><th class="num">Angle error (rad)</th><th class="num">π time</th><th class="num">Power / horn</th><th>Fits</th></tr></thead>
       <tbody>
-        <tr><td>Rabi RMS 20.9% — 20 dBi, 16 cm standoff</td><td class="num">0.657</td><td class="num">131×</td></tr>
-        <tr><td>Rabi RMS 12.6% — 0° tilt at 10.1 in</td><td class="num">0.396</td><td class="num">79×</td></tr>
-        <tr><td>Phase noise — Method B, SG386 + doubler (−94.7 dBc/Hz)</td><td class="num">0.0259</td><td class="num">5.2×</td></tr>
-        <tr><td>Phase noise — Method A, LMX2594 direct (−109 dBc/Hz)</td><td class="num">0.0050</td><td class="num">1×</td></tr>
+        <tr><td><b>A</b> 1 × 20 dBi, on the cell axis — <i>the notes</i></td><td class="num">20.9%</td><td class="num">0.657</td><td class="num">42 µs</td><td class="num">~1.1 W</td><td class="no">no</td></tr>
+        <tr><td><b>B</b> 2 × 15 dBi, left + right at 18° — <i>this review</i></td><td class="num">14.8%</td><td class="num">0.465</td><td class="num">40 µs</td><td class="num">~1.0 W</td><td class="yes">yes</td></tr>
+        <tr><td><b>C</b> B, plus composite pulses</td><td class="num">—</td><td class="num">~0.07<sup>est</sup></td><td class="num">120–200 µs</td><td class="num">~1.0 W</td><td class="yes">yes</td></tr>
+        <tr><td>Phase noise — Method A, LMX2594 direct (−109 dBc/Hz), all three</td><td class="num">—</td><td class="num">0.0050</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
+        <tr><td>Phase noise — Method B, SG386 + doubler (−94.7 dBc/Hz), for comparison</td><td class="num">—</td><td class="num">0.0259</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
+        <tr><td>Polarization projection, <b>if B₀ lies along the transport</b> — never costed</td><td class="num">29.1%</td><td class="num">0.914</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
       </tbody>
     </table>
   </details>
 </div>
 
-<p>Two things follow. First, <b>the field non-uniformity dominates by 1–2 orders of
-magnitude</b>, so geometry and pulse correction are where the gate error lives. Second,
-<b>phase noise does not separate the two drive options</b> — Method B's 14 dB penalty is
-real and still far below the dominant term. The notes frame the choice as a phase-noise
-contest and then decide on phase noise; on this budget that is not the discriminator.</p>
+<p>Three things follow. First, <b>geometry dominates by two orders of magnitude</b>, so
+geometry and pulse correction are where the gate error lives. Second, <b>phase noise does
+not separate the drive options</b> — it is the same hairline in all three, and Method B's
+14 dB penalty is real but still far below the dominant term. The notes frame the choice as
+a phase-noise contest and then decide on phase noise; on this budget that is not the
+discriminator. Third, <b>B beats A on every column at the same cost</b>, so the only real
+question is whether C is needed, and that turns on the required π time.</p>
+
+<div class="callout bad">
+  <p><b>One term in that table has never been costed, and it is the largest.</b> The clock
+  transition is driven by the component of B<sub>mw</sub> along B<sub>0</sub>, and
+  B<sub>mw</sub> is transverse to the propagation direction. If B<sub>0</sub> lies along
+  the transport, a horn on the cell axis couples to the transition <b>not at all</b> — the
+  projection is exactly zero — and at any workable angle it varies across the travel by
+  more than the 1/r term the notes were optimising. Their metric is the RMS of |B|, which
+  does not contain it. Both notes place the horn on or near the axis, so B<sub>0</sub> is
+  presumably vertical; that is an inference from their figures, not something either note
+  states, and it is five minutes at the bench.</p>
+</div>
 
 <h2>Where the notes land, and where this review lands</h2>
 <p>The notes conclude <b>20 dBi horn at ~30° tilt</b>, read off the 10.1 in column of the
@@ -267,7 +292,104 @@ optimal-tilt scan. On review it is the least defensible of the three options.</p
   configuration it is least able to defend is exactly the one being selected.</p>
 </div>
 
-<h2>Horn candidates against every constraint at once</h2>
+<h2>The horn: two, left and right</h2>
+<p>Everything above this point asks which <i>single</i> horn to buy, because that is the
+question the source notes ask. It is the wrong question.</p>
+<p>A horn's distance to an atom depends only on where it sits along the cell axis and how
+far it stands off that axis. Two horns at the <b>same distance from every atom</b> are
+therefore driven in phase by one synthesizer, and their fields add in <b>amplitude</b>,
+not in power — so two horns give 2× the field where one horn at twice the power gives
+only 1.41×. That is 3 dB of amplifier for free, and at 9.2 GHz amplifier watts are the
+expensive axis.</p>
+<p>Only two mountings exist: <b>to the left and to the right of the travel</b>, in the
+horizontal plane. Above and below are not available, so the array stops at two. Both
+available positions happen to lie perpendicular to a vertical B₀, where the polarization
+projection is exactly 1 at every atom and contributes no non-uniformity at all.</p>
+
+<table>
+  <caption>The notes' choice against the arrangement that fits. Standoff 16 cm, 15% spread
+  ceiling.</caption>
+  <thead><tr><th></th><th>1 × 20 dBi, on axis</th><th>2 × 15 dBi, left + right at 18°</th></tr></thead>
+  <tbody>
+    <tr><td>Part</td><td><code>PEWAN090-20ELSF</code></td><td><code>PEWAN090-15ELSF</code> × 2</td></tr>
+    <tr><td>Field at the atoms</td><td>11.80 kHz</td><td class="yes"><b>12.61 kHz</b></td></tr>
+    <tr><td>Spread across the travel</td><td class="no">20.9%</td><td class="yes"><b>14.8%</b></td></tr>
+    <tr><td>π time</td><td>42 µs</td><td>40 µs</td></tr>
+    <tr><td>Size L × W × H (in)</td><td class="no">11.25 × 4.4 × 3.3</td><td class="yes">5.2 × 2.5 × 1.8</td></tr>
+    <tr><td>Fits L&lt;11, W&lt;4, H&lt;3.5</td><td class="no">no — L and W</td><td class="yes">yes, with room to spare</td></tr>
+    <tr><td>Accepted power per horn</td><td>~1.1 W</td><td class="yes"><b>0.99 W</b></td></tr>
+    <tr><td>Can be angled at all</td><td class="no">no — a 16.5° beam runs off the ends of an 11 cm travel</td><td class="yes">yes — 29° beam</td></tr>
+    <tr><td><b>A part exists and fits</b></td><td class="no"><b>no</b></td><td class="yes"><b>yes</b></td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <p><b>Two 15 dBi horns beat the single 20 dBi horn on field <i>and</i> on spread at the
+  same time</b>, out of parts that fit, on a quarter of the power each. The envelope
+  problem dissolves instead of being argued with.</p>
+</div>
+
+<h3>How the 18° was chosen</h3>
+<p>Minimising the spread on its own has a useless answer: aim the beam far enough off the
+atoms and they all sit in the same weak tail, which is perfectly uniform and a sixth of
+the field. The first version of this scan did exactly that. Posed properly — <b>the most
+field reachable at or under a spread ceiling</b> — one 15 dBi horn at 16 cm gives:</p>
+<table>
+  <thead><tr>
+    <th class="num">Spread ceiling</th><th class="num">Angle</th><th class="num">Aim</th>
+    <th class="num">Field</th>
+  </tr></thead>
+  <tbody>
+    <tr><td class="num">20%</td><td class="num">15.0°</td><td class="num">+1 cm</td><td class="num">6.49 kHz</td></tr>
+    <tr><td class="num"><b>15%</b></td><td class="num"><b>18.0°</b></td><td class="num"><b>−2 cm</b></td><td class="num"><b>6.31 kHz</b></td></tr>
+    <tr><td class="num">10%</td><td class="num">24.0°</td><td class="num">−3 cm</td><td class="num">6.00 kHz</td></tr>
+    <tr><td class="num">5%</td><td class="num">21.5°</td><td class="num">−14 cm</td><td class="num">5.13 kHz</td></tr>
+  </tbody>
+</table>
+<p>So 18° is not an optimum — it is <b>where a 15% ceiling lands</b>. Tightening to 10%
+costs only 5% of the field and is probably worth taking; 5% costs 19% and needs the beam
+aimed 14 cm off centre, which is where this model stops being trustworthy. A 20 dBi horn
+cannot reach 5% anywhere in the window.</p>
+<p><b>Both horns must sit in the same transverse plane.</b> Put them at opposite ends of
+the travel instead and the path difference sweeps 5.7 wavelengths across it — the spread
+goes to <b>45%</b>, and the two cannot be decorrelated without a frequency offset far
+larger than the Rabi frequency, i.e. without driving the qubit off resonance.</p>
+
+<h3>The power budget, worked backwards from the field</h3>
+<p>Neither note states the accepted power, which is the gap the rest of the chain hangs
+on. Working back from the field closes it:</p>
+<table>
+  <thead><tr>
+    <th></th><th class="num">Accepted at the horn</th>
+    <th class="num">At the amplifier, +3.7 dB losses</th><th class="num">With 3 dB headroom</th>
+  </tr></thead>
+  <tbody>
+    <tr><td>1 × 15 dBi alone</td><td class="num">3.94 W</td><td class="num">9.2 W</td><td class="num">18.5 W</td></tr>
+    <tr><td><b>2 × 15 dBi, each</b></td><td class="num"><b>0.99 W</b></td><td class="num"><b>2.3 W</b></td><td class="num"><b>4.6 W</b></td></tr>
+  </tbody>
+</table>
+<p><b>~4.6 W per channel.</b> That rules out the 2 W <code>QPA2610</code> and points at the
+10 W Qubig <code>QDA/QDB/QDX</code>. Two horns means either two chains or one amplifier and
+a splitter; the splitter costs 3 dB and the array gives 3 dB back, so it is a wash in power
+and a saving in parts.</p>
+<p><b>Why not buy the minimum.</b> Ω goes as √P, so every halving of the π time costs 4× the
+power — 0.25 W gives 79 µs, 0.99 W gives 40 µs, 3.94 W gives 20 µs. The gate has to finish
+inside the transport time <i>and</i> the coherence time, and option C multiplies whatever
+the bare π time is by 3–5. So the amplifier is not sized by "what reaches 12.61 kHz"; it is
+sized by what still works once a composite sequence has made the pulse five times longer.
+That is the argument for 10 W over 2 W, and it is an argument rather than a preference.</p>
+<p class="note">Sanity check: the notes' own 20 dBi / 16 cm / 11.80 kHz figure implies
+<b>1.09 W</b> accepted, which a 2 W amplifier would just cover. That is almost certainly
+what the simulation assumed — but it never says so, and nothing downstream of it was ever
+written down. Scripts: <code>horn-array/scripts/power_budget.py</code> and
+<code>horn-array/scripts/sweep.py</code>; output in
+<code>horn-array/outputs/power-budget.txt</code>.</p>
+
+<details class="named">
+  <summary>The three single horns the notes were choosing between</summary>
+  <p class="note">Kept because it is what the notes were working from, and because the
+  beamwidth and far-field columns are still the reason the 20 dBi horn cannot be angled.
+  It is no longer the decision.</p>
 <table>
   <caption>Rabi values at 10.1 in are the notes' 16 cm figures rescaled by the model's own Ω ∝ 1/r.</caption>
   <thead><tr>
@@ -286,31 +408,10 @@ optimal-tilt scan. On review it is the least defensible of the three options.</p
     <tr><td>Optical-access cost</td><td>low</td><td>low</td><td>high</td></tr>
   </tbody>
 </table>
-<p><b>PEWAN090-15ELSF is the one candidate that satisfies every stated constraint.</b> At
-10.1 in the model puts it at 4.1 kHz (121 µs π time) — slower, with the gate-error
-budget then carried by composite pulses rather than by geometry.</p>
-
-<h3>Superseded: it need not be one horn</h3>
-<p>Everything above this point asks which <i>single</i> horn to buy, which is the question
-the source notes ask. It is the wrong question. Two horns mounted at the same distance
-from every atom — one to the left of the travel and one to the right, which are the only
-two positions available — are driven in phase by one synthesizer, and their fields add in
-<b>amplitude</b>, not in power. So two horns give 2× the field where one horn at twice the
-power gives only 1.41×.</p>
-<p><b>Two 15 dBi PEWAN090-15ELSF at 18°, left and right, give 12.61 kHz at 14.8% RMS</b>
-against the single 20 dBi horn's 11.80 kHz at 20.9% — more field <i>and</i> less spread,
-out of parts that fit with room to spare, on 0.99 W accepted each instead of 3.94 W. That
-is the recommendation; the single-horn table above is kept because it is what the notes
-were working from, not because it is the answer.</p>
-<p>The angle scan behind the 18°, the power budget behind the 0.99 W, and what it costs to
-break the same-distance rule, are in <code>horn-array/</code> —
-<code>horn-array/outputs/sweep.txt</code> and
-<code>horn-array/outputs/power-budget.txt</code>. The figure-led version of this argument
-is <code>visual-summary.html</code>; the paste-into-Notion version is
-<code>notion-summary.md</code>.</p>
-<p>Still unsettled either way: the required π time, which sets the power budget, and which
-way B₀ points — if it lies along the transport, a horn on the cell axis couples to the
-clock transition not at all and a ~0.9 rad error term appears that no note has costed.</p>
+  <p class="note"><code>PEWAN090-15ELSF</code> was the one single horn satisfying every
+  stated constraint, and at 10.1 in it reaches only 4.1 kHz — a 121 µs π time. Two of them
+  reach 12.61 kHz at 16 cm, which is why the single-horn framing was dropped.</p>
+</details>
 
 <h2>The drive follows from the error budget</h2>
 <p>20.9% RMS is 0.66 rad of rotation error on a π pulse — a gate that does not close.
@@ -355,13 +456,17 @@ right offset to be looking at</b> — with π times of 68–120 µs the gate ban
   removes that argument.</p>
 </div>
 
-<h3>The amplifier cannot be chosen yet</h3>
-<p>Caltech used 10 W (Qubig “QDA” — not a part number on Qubig's site; QDB or QDX are
-likely, and a quote has gone out). QPA1013D is unavailable, DigiKey die only. A 12 W
-alternative exists. But <b>no required Rabi frequency has been stated and no power
-budget exists</b>, and the notes' own numbers straddle a 5× gap: the repump drive uses a
-2 W QPA2610 while the gate plan assumes 10 W. 5× in power is 2.2× in Rabi — the
-difference between a 68 µs and a 150 µs π pulse. Nothing can be ordered until it is written down.</p>
+<h3>The amplifier: 10 W, and now for a stated reason</h3>
+<p>The notes straddle a 5× gap without resolving it — the repump drive uses a 2 W
+<code>QPA2610</code> while the gate plan assumes 10 W, and 5× in power is 2.2× in Rabi.
+The power budget above settles it: option B needs <b>~4.6 W per channel</b> with headroom,
+which the 2 W part cannot give and the 10 W Qubig can. Caltech used 10 W (Qubig “QDA” —
+not a part number on Qubig's site; QDB or QDX are likely, and a quote has gone out);
+<code>QPA1013D</code> is unavailable, DigiKey die only; a 12 W alternative exists.</p>
+<p>What is still missing is not the budget but its <i>input</i>: no <b>required</b> π time
+has been stated anywhere, so 4.6 W is what the notes' own field implies rather than what
+the experiment demands. Stating the target π time turns this from a reconstruction into a
+specification.</p>
 
 <h3>Chain blocks not yet in the notes</h3>
 <p>The block diagram lists filter, switch, attenuator, amplifier. Missing before
@@ -395,30 +500,36 @@ repump drive, which is reasonable and uses known parts.</p>
 <h2>What to settle next</h2>
 <p><b>Before anything can be ordered:</b></p>
 <ol class="q">
-  <li><b>State the required Rabi frequency and write the power budget.</b> Everything
-  downstream depends on P<sub>acc</sub>, which neither note gives, and Ω ∝ √P<sub>acc</sub>.
-  Target π time → required Ω → required B<sub>peak</sub> → required flux → P<sub>acc</sub>,
-  then back out cable, connector, transition and mismatch losses. This decides 2 W vs
-  10 W vs 12 W and makes the simulated Rabi table checkable.</li>
+  <li><b>State the required π time.</b> The power budget is now written
+  (<code>horn-array/scripts/power_budget.py</code>) and parameterised on exactly this
+  number, so it is the one remaining input: target π time → required Ω → B<sub>peak</sub>
+  → flux → P<sub>acc</sub>, +3.7 dB of losses, +3 dB headroom. Until it is stated, 4.6 W
+  per channel is inferred from the notes' own field rather than required by the
+  experiment.</li>
   <li><b>Fix the standoff: 16 cm or 10.1 in?</b> The simulation assumes 16 cm; the
   07/02/26 section assumes ~10.1 in from the shim-coil constraint and reads the final
   answer off that column. The absolute Rabi numbers belong to the first. At 10.1 in they
   are 0.62×, while 0° non-uniformity improves from 20.9% to 12.6%.</li>
-  <li><b>Decide whether the envelope or the 20 dBi horn gives way.</b> Either the limits
-  are softer than stated, or the answer is 15 dBi, or the fallback is an open-ended WR-90
-  guide — appendix 2 shows it behaves like the horn just outside the mouth.</li>
+  <li><b>Confirm the two mounting positions and which way B₀ points.</b> The two-horn
+  answer assumes left and right in the horizontal plane with nothing above or below, and
+  it is clean only if B₀ is vertical — then the polarization projection is exactly 1 at
+  every atom. If B₀ lies along the transport instead, a horn on the cell axis couples to
+  the clock transition <i>not at all</i>, and a ~0.9 rad error term appears that no note
+  has costed. This is the single assumption the recommendation rests on.</li>
 </ol>
 <p><b>Changes the numbers:</b></p>
 <ol class="q" start="4">
   <li><b>Re-do the field model in the near field, or bound the error.</b> Every candidate
   is inside its own Rayleigh distance at these standoffs.</li>
-  <li><b>Put the polarization projection into the uniformity metric.</b> The clock
-  transition needs B<sub>mw</sub> ∥ B<sub>0</sub> (Δm<sub>F</sub> = 0). The tilt scan
-  minimizes RMS of |B|, but tilt is exactly what changes the projection across the
-  travel, so the intensity optimum need not be the gate optimum. Minimize the RMS of the
-  π-component. The notes raise this for radial incidence; it applies to the whole scan.</li>
-  <li><b>Quantify how much composite pulses can absorb</b>, at 12.6% vs 20.9%, and at
-  what cost in pulse length — composite sequences run 3–5× longer, against transport time
+  <li><b>Re-run the notes' own tilt scan on the π-component, not on |B|.</b> The tilt
+  scan minimizes RMS of |B|, but tilt is exactly what changes the projection across the
+  travel, so the intensity optimum need not be the gate optimum. The projection is now in
+  the model (<code>horn-array/scripts/array_model.py</code>) and it is what makes the
+  left/right pair clean; what has not been done is re-deriving the notes' own optimal-tilt
+  table with it. They raise the issue for radial incidence; it applies to the whole
+  scan.</li>
+  <li><b>Quantify how much composite pulses can absorb</b> — option C — at 14.8% vs
+  20.9%, and at what cost in pulse length — composite sequences run 3–5× longer, against transport time
   and coherence. If 20% is correctable the geometry constraint relaxes a long way.</li>
   <li><b>Check the EOM/qubit frequency coincidence</b> (above).</li>
   <li><b>Add the missing chain blocks</b> before ordering (above).</li>
@@ -433,8 +544,12 @@ not in the model at all.</p>
   Sources: Notion pages <i>06.26.26 | EM intensity simulation on various MW horn config</i>
   and <i>06.09-23.26 | OP plan recap + drive</i>, retrieved 2026-12-22. Condensed
   transcripts in <code>docs/source-notes/</code>; the derived numbers in this review come
-  from <code>scripts/geometry_check.py</code> and <code>scripts/error_budget.py</code>,
-  with captured output in <code>outputs/</code>.
+  from <code>scripts/geometry_check.py</code>, <code>scripts/error_budget.py</code> and
+  the <code>horn-array/</code> sub-project (<code>array_model.py</code>,
+  <code>sweep.py</code>, <code>power_budget.py</code>), with captured output in
+  <code>outputs/</code> and <code>horn-array/outputs/</code>. The figure-led version of
+  this review is <code>visual-summary.html</code>; the paste-into-Notion version is
+  <code>notion-summary.md</code>.
 </footer>
 
 </div>
@@ -478,10 +593,14 @@ not in the model at all.</p>
 
   // ---- error-budget bars -------------------------------------------------
   var BUD = [
-    {l:'Rabi RMS 20.9%', s:'20 dBi, 16 cm standoff', v:0.657, rel:'131×', g:1},
-    {l:'Rabi RMS 12.6%', s:'0° tilt at 10.1 in',     v:0.396, rel:'79×',  g:1},
-    {l:'Phase noise, Method B', s:'SG386 + doubler, −94.7 dBc/Hz', v:0.0259, rel:'5.2×', g:2},
-    {l:'Phase noise, Method A', s:'LMX2594 direct, −109 dBc/Hz',   v:0.0050, rel:'1×',   g:2}
+    {l:'A — 1 × 20 dBi, on the cell axis', s:'what the notes chose · spread 20.9%',
+     v:0.657, rel:'131×', g:1},
+    {l:'B — 2 × 15 dBi, left + right at 18°', s:'this review · spread 14.8%',
+     v:0.465, rel:'93×', g:1},
+    {l:'C — B, plus composite pulses', s:'estimate, O(ε²) · 3–5× the pulse length',
+     v:0.069, rel:'14×', g:1, est:true},
+    {l:'Phase noise, Method A', s:'−109 dBc/Hz · the same in all three',
+     v:0.0050, rel:'1×', g:2}
   ];
   var BX = 250, BW = 430, BMAX = 0.70, BH = 24, BGAP = 14;
   var bg = document.getElementById('bgrid'), bb = document.getElementById('bbars'),
@@ -500,7 +619,10 @@ not in the model at all.</p>
             ' V' + (y + BH - r) +
             ' Q' + (BX + w) + ',' + (y + BH) + ' ' + (BX + w - r) + ',' + (y + BH) +
             ' H' + BX + ' Z';
-    var bar = mk('path', {d:p, fill:'var(--series-' + d.g + ')'});
+    var bar = mk('path', d.est
+      ? {d:p, fill:'var(--series-' + d.g + ')', 'fill-opacity':0.45,
+         stroke:'var(--series-' + d.g + ')', 'stroke-width':1.5, 'stroke-dasharray':'5 3'}
+      : {d:p, fill:'var(--series-' + d.g + ')'});
     bb.appendChild(bar);
     var t1 = mk('text', {x:BX - 12, y:y + 11, 'text-anchor':'end', class:'dl'});
     t1.textContent = d.l; bb.appendChild(t1);
