@@ -1,0 +1,272 @@
+
+1. The baseline: reproducing what the source notes already have
+--------------------------------------------------------------------------
+One horn, boresight down the cell axis (theta = 0), metric |B|.
+     horn   standoff      mean     RMS  edge/edge   pi time
+    10 dBi     16.0cm     3.73k   20.9%      2.05x      134us
+    10 dBi     25.7cm     2.27k   12.6%      1.55x      220us
+    15 dBi     16.0cm     6.64k   20.9%      2.05x       75us
+    15 dBi     25.7cm     4.03k   12.6%      1.55x      124us
+    20 dBi     16.0cm    11.80k   20.9%      2.05x       42us
+    20 dBi     25.7cm     7.17k   12.6%      1.55x       70us
+
+The model is calibrated to the 20 dBi / 16 cm mean of 11.80 kHz, but the
+20.9% RMS is not fitted -- it comes out, and it comes out the same for all
+three gains, because at theta = 0 every atom is within a few degrees of
+boresight and the only variation left is 1/r.  That is the notes' number,
+and it is a property of the standoff, not of the horn.
+
+2. Which arrangements can share one synthesizer
+--------------------------------------------------------------------------
+A horn is fixed by its x-station s = R cos(theta) and its offset from the
+axis p = R sin(theta).  The distance to an atom at (x,0,0) is
+r(x) = sqrt((x-s)^2 + p^2), which depends on nothing else -- not on the
+horn's gain, and not on where it sits around the axis.  So horns sharing
+one x-station share r(x) exactly, and add in phase at every atom.
+
+                         arrangement                x-stations one source?
+                              1 horn                [12.26] cm         yes
+           2, above + below the cell                [12.26] cm         yes
+           3, spaced around the axis                [12.26] cm         yes
+           4, spaced around the axis                [12.26] cm         yes
+                2+2 at opposite ends        [-12.26, 12.26] cm          NO
+               2 at different angles         [10.28, 13.86] cm          NO
+
+The rule is a ring: any number of horns in one transverse plane, anywhere
+around the cell axis, is safe.  Putting horns at both ends is not.
+
+3. What it costs to break that rule
+--------------------------------------------------------------------------
+2+2 at opposite ends of the travel, 15 dBi, 16 cm, one synthesizer:
+  theta   15 deg   coherent RMS   41.5%  ( 13 interior extrema)   incoherent RMS   2.6%
+  theta   30 deg   coherent RMS   45.4%  ( 11 interior extrema)   incoherent RMS   3.9%
+  theta   45 deg   coherent RMS   43.7%  (  9 interior extrema)   incoherent RMS  10.3%
+  theta   60 deg   coherent RMS   56.1%  (  7 interior extrema)   incoherent RMS  15.0%
+
+  At theta = 30 deg the path difference between the two ends sweeps
+  -9.4 cm to +9.4 cm across the travel -- 5.7 wavelengths, so the two groups
+  run through full constructive and destructive cycles along the way.
+  Decorrelating them would need a frequency offset much larger than the
+  Rabi frequency, i.e. driving the qubit off resonance, so the incoherent
+  column is not available here.  Read the coherent one.
+
+4. Angle scan on |B| -- the notes' own metric
+--------------------------------------------------------------------------
+One x-station, boresight on the centre of travel.  On this metric adding
+horns to a ring multiplies the field by n and leaves the shape untouched,
+so RMS here is a property of (gain, theta, standoff) alone.  That stops
+being true once polarization is included and the ring members no longer
+couple alike -- see section 8.
+
+  standoff 16 cm        RMS of |B|
+    theta    10 dBi    15 dBi    20 dBi
+     15 deg     19.4%     18.2%     15.7%
+     20 deg     18.3%     16.6%     14.5%
+     25 deg     17.1%     15.1%     15.5%
+     30 deg     15.8%     13.8%     18.6%
+     35 deg     14.5%     13.1%     22.5%
+     40 deg     13.2%     12.9%     26.6%
+     45 deg     12.0%     13.2%     30.6%
+     50 deg     10.9%     13.9%     34.2%
+     55 deg     10.0%     14.8%     37.5%
+     60 deg      9.2%     15.7%     40.4%
+     65 deg      8.5%     16.6%     42.9%
+     70 deg      8.1%     17.3%     45.0%
+     75 deg      7.7%     17.9%     46.6%
+     80 deg      7.5%     18.4%     47.8%
+     85 deg      7.3%     18.7%     48.5%
+     90 deg      7.3%     18.8%     48.7%
+
+  standoff 10.1 in        RMS of |B|
+    theta    10 dBi    15 dBi    20 dBi
+     15 deg     12.0%     11.8%     11.1%
+     20 deg     11.6%     11.2%     10.3%
+     25 deg     11.0%     10.5%      9.8%
+     30 deg     10.4%      9.8%      9.8%
+     35 deg      9.7%      9.1%     10.3%
+     40 deg      9.0%      8.5%     11.4%
+     45 deg      8.2%      8.0%     12.9%
+     50 deg      7.4%      7.7%     14.5%
+     55 deg      6.7%      7.5%     16.1%
+     60 deg      5.9%      7.5%     17.6%
+     65 deg      5.2%      7.5%     18.9%
+     70 deg      4.5%      7.6%     20.1%
+     75 deg      3.9%      7.7%     21.0%
+     80 deg      3.4%      7.8%     21.7%
+     85 deg      3.1%      7.8%     22.1%
+     90 deg      3.0%      7.9%     22.2%
+
+On this metric the 10 dBi horn just keeps improving towards broadside,
+while the 20 dBi horn gets rapidly worse past ~20 deg: its 16 deg beam
+cannot cover 11 cm of travel from the side.
+
+5. Polarization: which way B_0 points decides where the horns go
+--------------------------------------------------------------------------
+The clock transition is driven by the component of B_mw along B_0.  B_mw
+is transverse to the propagation direction, so the best projection a horn
+can reach at the centre of travel is fixed by geometry alone:
+
+   theta   B_0 along transport     B_0 vertical,     B_0 vertical,
+                (any position)        horn above       horn beside
+     0 deg               0.000             1.000             1.000
+    15 deg               0.259             0.966             1.000
+    30 deg               0.500             0.866             1.000
+    45 deg               0.707             0.707             1.000
+    60 deg               0.866             0.500             1.000
+    75 deg               0.966             0.259             1.000
+    90 deg               1.000             0.000             1.000
+
+This is the one result here that can invert a decision.
+  - B_0 along the transport direction: coupling goes as sin(theta).  A horn
+    looking down the cell axis does not drive the transition at all -- the
+    top row is 0.000, not a small number -- and the arrangement wants to be
+    as close to broadside as the cell allows.  Position around the axis
+    makes no difference, by symmetry.
+  - B_0 vertical: a horn directly above or below the cell goes as
+    cos(theta) and wants the opposite, while a horn beside the cell in the
+    horizontal plane couples fully at every angle, and -- because k then
+    stays perpendicular to B_0 everywhere along the travel -- couples
+    uniformly as well, contributing no non-uniformity of its own.
+
+Neither source note states which way B_0 points.  Since both notes work
+from a horn on or near the cell axis, B_0 is presumably not along the
+transport, or the scheme as drawn would not drive the qubit at all.  That
+inference needs confirming at the bench; it is not in the notes.
+
+6. Angle scan on the coupled field -- the physical metric
+--------------------------------------------------------------------------
+Same geometry as section 4, scoring the component along B_0 instead of |B|.
+'axial' = B_0 along transport, horn anywhere.  'vertical' = B_0 vertical,
+horns beside the cell.  The |B| column is section 4, for comparison.
+
+  standoff 16 cm            RMS of the coupled field
+    theta   |B| only   B_0 axial  B_0 vertical
+     15 deg      18.2%       38.0%         18.2%
+     20 deg      16.6%       35.2%         16.6%
+     25 deg      15.1%       32.1%         15.1%
+     30 deg      13.8%       29.1%         13.8%
+     35 deg      13.1%       26.3%         13.1%
+     40 deg      12.9%       24.0%         12.9%
+     45 deg      13.2%       22.2%         13.2%
+     50 deg      13.9%       20.9%         13.9%
+     55 deg      14.8%       20.2%         14.8%
+     60 deg      15.7%       19.8%         15.7%
+     65 deg      16.6%       19.7%         16.6%
+     70 deg      17.3%       19.8%         17.3%
+     75 deg      17.9%       19.9%         17.9%
+     80 deg      18.4%       20.1%         18.4%
+     85 deg      18.7%       20.2%         18.7%
+     90 deg      18.8%       20.2%         18.8%
+
+  standoff 10.1 in            RMS of the coupled field
+    theta   |B| only   B_0 axial  B_0 vertical
+     15 deg      11.8%       23.9%         11.8%
+     20 deg      11.2%       22.8%         11.2%
+     25 deg      10.5%       21.6%         10.5%
+     30 deg       9.8%       20.2%          9.8%
+     35 deg       9.1%       18.7%          9.1%
+     40 deg       8.5%       17.2%          8.5%
+     45 deg       8.0%       15.7%          8.0%
+     50 deg       7.7%       14.3%          7.7%
+     55 deg       7.5%       13.0%          7.5%
+     60 deg       7.5%       11.8%          7.5%
+     65 deg       7.5%       10.8%          7.5%
+     70 deg       7.6%       10.0%          7.6%
+     75 deg       7.7%        9.3%          7.7%
+     80 deg       7.8%        8.9%          7.8%
+     85 deg       7.8%        8.6%          7.8%
+     90 deg       7.9%        8.5%          7.9%
+
+(15 dBi shown; the pattern is the same for the others.)
+
+With B_0 axial the projection varies across the travel -- the horn's roll
+can only be set once, at the centre -- and that variation is roughly twice
+the 1/r variation the notes were optimising.  It would be the dominant
+uniformity term, and it is absent from the notes' metric.  With B_0
+vertical and the horns beside the cell it vanishes exactly, and the notes'
+|B| metric is then the right one after all.
+
+7. How much field is available at a given uniformity
+--------------------------------------------------------------------------
+Minimising RMS on its own has a useless answer: aim the beam far enough off
+the atoms and every atom sits in the same weak tail, which is uniform and
+no use.  So the question is posed the other way round -- the most field
+reachable subject to an RMS ceiling -- which is the trade the experiment
+actually faces.  Scanned over theta in 15-60 deg and aim in +/-15 cm.
+
+  B_0 vertical (one horn, best position for that orientation), standoff 16 cm
+    ceiling     horn    theta     aim    RMS      mean   pi time
+       20%    10 dBi   15.0 deg   1.0cm  19.8%     3.69k      135us
+       20%    15 dBi   15.0 deg   1.0cm  19.3%     6.49k       77us
+       20%    20 dBi   15.0 deg   1.0cm  18.7%    11.10k       45us
+       15%    10 dBi   29.5 deg  -1.0cm  14.9%     3.57k      140us
+       15%    15 dBi   18.0 deg  -2.0cm  14.8%     6.31k       79us
+       15%    20 dBi   15.0 deg  -1.0cm  13.1%    10.88k       46us
+       10%    10 dBi   40.5 deg  -2.0cm  10.0%     3.44k      145us
+       10%    15 dBi   24.0 deg  -3.0cm  10.0%     6.00k       83us
+       10%    20 dBi   15.0 deg  -3.0cm   9.4%    10.46k       48us
+        5%    10 dBi   42.5 deg  -7.0cm   5.0%     3.14k      159us
+        5%    15 dBi   21.5 deg -14.0cm   5.0%     5.13k       98us
+        5%    20 dBi           -- not reachable in the window --
+
+  B_0 axial (one horn, best position for that orientation), standoff 16 cm
+    ceiling     horn    theta     aim    RMS      mean   pi time
+       20%    10 dBi   60.0 deg   1.0cm  20.0%     2.94k      170us
+       20%    15 dBi   60.0 deg   0.0cm  19.9%     4.67k      107us
+       20%    20 dBi   30.0 deg  -2.0cm  19.9%     4.41k      113us
+       15%    10 dBi   60.0 deg  -1.0cm  14.6%     2.89k      173us
+       15%    15 dBi   50.5 deg  -2.0cm  15.0%     4.03k      124us
+       15%    20 dBi   23.5 deg  -4.0cm  14.8%     3.51k      142us
+       10%    10 dBi   60.0 deg  -4.0cm   9.2%     2.69k      186us
+       10%    15 dBi   33.0 deg -10.0cm   9.9%     2.40k      208us
+       10%    20 dBi   17.0 deg -15.0cm   9.9%     2.10k      238us
+        5%    10 dBi           -- not reachable in the window --
+        5%    15 dBi           -- not reachable in the window --
+        5%    20 dBi           -- not reachable in the window --
+
+8. Two horns, left and right -- the only mounting that exists
+--------------------------------------------------------------------------
+MECHANICAL CONSTRAINT: the horns go to the left and to the right of the
+travel, in the horizontal plane.  Above and below are not available, so
+the array is at most 2 horns.  Both available positions are in the
+plane perpendicular to a vertical B_0, so both couple fully and uniformly.
+
+Each horn at the same power as the note's baseline, at the angle section 7
+found for a 15% RMS ceiling.
+
+           configuration    theta     mean    RMS  pi time  vs 11.8k         L/W/H, in     fits
+  1 x 10 dBi, one side only   29.5 deg    3.57k  14.9%     140us     0.30x    2.50/1.60/1.30      yes
+  2 x 10 dBi, left + right   29.5 deg    7.15k  14.9%      70us     0.61x    2.50/1.60/1.30      yes
+  1 x 15 dBi, one side only   18.0 deg    6.31k  14.8%      79us     0.53x    5.20/2.50/1.80      yes
+  2 x 15 dBi, left + right   18.0 deg   12.61k  14.8%      40us     1.07x    5.20/2.50/1.80      yes
+  1 x 20 dBi, one side only   15.0 deg   10.88k  13.1%      46us     0.92x   11.25/4.40/3.30  no: L+W
+  2 x 20 dBi, left + right   15.0 deg   21.76k  13.1%      23us     1.84x   11.25/4.40/3.30  no: L+W
+
+What the constraint costs: if above and below were available too, a
+four-horn ring would reach
+  24.50 kHz at 13.7% instead of 12.61 kHz at 14.8% -- 1.94x the field.
+  Not available, so not designed around.  Recorded only so the cost of the
+  constraint is on the page.
+
+9. Why n horns beat one horn of n times the power
+--------------------------------------------------------------------------
+Horns on a common x-station add in amplitude, not in power, so the array
+is worth 10 log10(n) dB of amplifier -- and amplifier power at 9.2 GHz is
+the expensive axis.
+  n horns at P     field    1 horn at nP   array gain
+           1 x     1.00x          1.00x       0.0 dB
+           2 x     2.00x          1.41x       3.0 dB
+(Stops at two: only the left and right mountings exist.  Three and four
+ would be 4.8 and 6.0 dB, which is what the constraint costs.)
+
+10. Headline
+--------------------------------------------------------------------------
+Standoff 16 cm, 15% RMS ceiling, B_0 vertical, horns left and right.
+                         configuration     mean     RMS  pi time      fits
+     1 x 20 dBi, theta = 0 (the notes)   11.80k   20.9%      42us   no: L+W
+    2 x 15 dBi, left + right at 18 deg   12.61k   14.8%      40us       yes
+    2 x 10 dBi, left + right at 30 deg    7.15k   14.9%      70us       yes
+
+Two 15 dBi horns, one either side of the travel, reach more field than the
+single 20 dBi horn with a third less spread, out of parts 5.2 x 2.5 x 1.8 in
+against limits of 11 x 4 x 3.5.  Power per horn is in power_budget.py.

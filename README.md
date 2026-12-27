@@ -8,24 +8,37 @@ cross-checked, and with the open items pulled to the front.
 
 **Transition:** Cs clock `|F=3,m_F=0⟩ ↔ |F=4,m_F=0⟩` at **9.192631770 GHz**
 (λ = 3.26 cm) · **Travel:** 11 cm · **ROI:** 11 cm × 1 mm
-**Status:** 🟡 design open — no required Rabi frequency, no power budget, and no *single* horn
-that fits the stated envelope. An array of two smaller horns does; see
-[mw-horn-array](https://github.com/wenhan-hua/mw-horn-array).
+**Status:** 🟡 design open — no required π time, so the power budget is assumed rather than
+required, and no *single* horn fits the stated envelope. Two smaller horns do; see
+[horn-array/](horn-array/).
 
-📊 **[visual-summary.html](visual-summary.html)** — the whole argument as **four figures and an
-appendix**: where it stands, what the one number everybody quotes actually means, what really
-costs the gate its fidelity, and the part of the design that has just reopened. Text is cut to a
-caption and a one-line takeaway per figure. Start here.
+📊 **[visual-summary.html](visual-summary.html)** — the argument as **three figures**: where it
+stands, how the three options compare, and the horn arrangement this review recommends. Start here.
 📄 **[index.html](index.html)** — the same review as prose, on a single standalone web page.
-📋 **[notion-summary.md](notion-summary.md)** — paste-into-Notion version: the same figures as
-hosted PNGs, with every caption, takeaway and table as real Markdown so they stay editable and
-searchable in Notion. Load it with `cat notion-summary.md | pbcopy` and press ⌘V in Notion — the
-clipboard has to hold plain text only, or Notion renders the whole thing as one code block.
-🖨️ **Print-ready PDFs** of the summary and the three review docs live in [pdf/](pdf/).
-Regenerate with `python scripts/make_pdf.py` (needs `markdown` + `pymupdf`; the LD
-protection-circuit project's `.venv` has both). `pdf/visual-summary.pdf` (3 pp) and
-`pdf/review-summary.pdf` (8 pp) are printed from the HTML pages, so the figures come through
-and the text stays selectable.
+📋 **[notion-summary.md](notion-summary.md)** — paste-into-Notion version. Detail lives in
+collapsible sections, so the visible body is about half the length. See
+[pasting it into Notion](#pasting-it-into-notion).
+📐 **[horn-array/](horn-array/)** — sub-project: where the horns go, what angle, and what power.
+🖨️ **Print-ready PDFs** in [pdf/](pdf/). Regenerate with `python scripts/make_pdf.py`
+(needs `markdown` + `pymupdf`; the LD protection-circuit project's `.venv` has both).
+
+## Pasting it into Notion
+
+Notion does **not** make toggles from pasted Markdown — a `>` line becomes a quote block and
+`<details>` HTML is stripped. So the detail sections are `###` headings, which you convert in one
+click each:
+
+```bash
+cat notion-summary.md | pbcopy      # plain text only; a copy from GitHub's raw
+                                    # view carries HTML and Notion code-blocks the lot
+```
+
+Then in Notion: click into an empty page and press **⌘V** (not ⌘⇧V, which skips the Markdown
+parser). Afterwards, for each `###` heading you want folded, click its **⠿** handle →
+**Turn into** → **Toggle heading 3**. The content below it becomes the toggle's children.
+There are six: *Where the "20.9%" comes from*, *How each number was arrived at*,
+*How the 18° was chosen*, *How much power each horn needs*, *Generating the source*, and
+*Parts list*.
 
 ---
 
@@ -33,9 +46,9 @@ and the text stays selectable.
 
 | | |
 |---|---|
-| 📊 **[visual-summary.html](visual-summary.html)** | **The argument in four figures**, opening with the big picture — what is settled, what is open, and the one missing number that gates the rest |
-| 🔴 **[docs/open-questions.md](docs/open-questions.md)** | **What to settle next**, ordered by how much it blocks. Three items have to be answered before anything can be ordered |
-| 📐 **[mw-horn-array](https://github.com/wenhan-hua/mw-horn-array)** | Sibling project: if one horn does not fit, use two. Angle scan, ring rule, and the polarization term the notes omit |
+| 📊 **[visual-summary.html](visual-summary.html)** | **The argument in three figures** — where it stands, how the options compare, which horn arrangement |
+| 📐 **[horn-array/](horn-array/)** | **Sub-project**: two horns left and right, how the 18° was chosen, and the power budget |
+| 🔴 **[docs/open-questions.md](docs/open-questions.md)** | **What to settle next**, ordered by how much it blocks |
 | ⭐ **[docs/horn-geometry.md](docs/horn-geometry.md)** | Horn choice and placement: what the simulation establishes, and the five places this review disagrees |
 | ⭐ **[docs/drive-chain.md](docs/drive-chain.md)** | Synthesizer / I/Q / amplifier: Method A vs Method B, and why phase noise does not decide it |
 | **[docs/source-notes/](docs/source-notes/)** | Condensed transcripts of the two Notion pages, every number carried over |
@@ -67,11 +80,12 @@ travel as soon as it is turned away from the axis.
 
 **And it need not be one horn at all.** Horns sharing one transverse plane sit at
 the same distance from every atom, so a single synthesizer drives them in phase
-and their fields add in amplitude. **Two 15 dBi horns, one either side of the cell
-at 18°, give 12.61 kHz at 14.8% RMS** against the single 20 dBi horn's 11.80 kHz
-at 20.9% — more field and less spread, out of parts that fit with room to spare,
-and 3 dB less amplifier. Worked out in
-[mw-horn-array](https://github.com/wenhan-hua/mw-horn-array).
+and their fields add in amplitude. **Two 15 dBi horns, one either side of the
+travel at 18°, give 12.61 kHz at 14.8% RMS** against the single 20 dBi horn's
+11.80 kHz at 20.9% — more field and less spread, out of parts that fit with room
+to spare, on **0.99 W each instead of 3.94 W**. Only two mountings exist, left
+and right of the travel, so the array stops at two. Worked out in
+[horn-array/](horn-array/).
 
 **One error term is missing from the notes entirely.** The clock transition
 couples to the component of `B_mw` along `B₀`, and `B_mw` is transverse to the
@@ -122,7 +136,7 @@ That gap, not the choice of synthesizer, is the gate's error budget.
 
 ```
 README.md              this review
-visual-summary.html   the argument in four figures + appendix, big picture first (standalone)
+visual-summary.html   the argument in three figures + appendix (standalone)
 notion-summary.md     the same, as Markdown + hosted PNGs, for pasting into Notion
 figures/              the diagrams as PNGs, regenerated by scripts/export_figures.py
 index.html            the same review as prose (standalone)
@@ -132,6 +146,12 @@ docs/
   horn-geometry.md      horn choice and placement, reviewed
   drive-chain.md        synthesizer / I/Q / amplifier, reviewed
   source-notes/         condensed transcripts of the two Notion pages
+horn-array/             sub-project: where the horns go and what power they need
+  scripts/array_model.py    geometry, pattern, phase, polarization
+  scripts/sweep.py          angle scan, the ring rule, the comparison
+  scripts/power_budget.py   field -> watts -> which amplifier
+  outputs/                  every number, with its configuration
+  docs/findings.md          the reasoning in order
 scripts/
   geometry_check.py     far-field onset, 1/r rescaling, envelope check
   error_budget.py       phase noise vs field non-uniformity, on one scale

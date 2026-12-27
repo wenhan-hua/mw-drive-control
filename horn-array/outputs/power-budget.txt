@@ -1,0 +1,81 @@
+Power budget for the transverse MW gate -- estimated, not from the notes
+------------------------------------------------------------------------
+coupling               6.998 GHz/T  =  6.998 kHz/uT
+so for 10 kHz          B_peak = 1.43 uT
+
+1. What field the gate needs
+------------------------------------------------------------------------
+   pi time   Omega/2pi    B_peak   flux at atoms
+      20 us     25.00 k     3.57 u      1522.34 W/m2
+      40 us     12.50 k     1.79 u       380.59 W/m2
+      68 us      7.35 k     1.05 u       131.69 W/m2
+     100 us      5.00 k     0.71 u        60.89 W/m2
+     200 us      2.50 k     0.36 u        15.22 W/m2
+A 40 us pi pulse is the working target below: it is what the notes' own
+20 dBi configuration would give, so it keeps the comparison honest.
+
+2. Accepted power per horn to reach 12.61 kHz at 16 cm
+------------------------------------------------------------------------
+12.61 kHz is what two 15 dBi horns give in the array study, and 40 us is
+its pi time.  Projection is taken as 1: B_0 vertical, horns beside the
+cell, where the coupling is full and uniform along the travel.
+     horn      1 horn   2 horns, each   2 horns, total
+    10 dBi     12.46 W          3.11 W           6.23 W
+    15 dBi      3.94 W          0.99 W           1.97 W
+    20 dBi      1.25 W          0.31 W           0.62 W
+
+The array needs a quarter of the power per horn and half of it in total,
+because the fields add in amplitude.  That is the 3 dB, in watts.
+
+Sanity check on the note: its own 20 dBi / 16 cm / 11.80 kHz figure
+implies 1.09 W accepted, which a 2 W amplifier would just cover.
+That is almost certainly the power the simulation assumed, but the note
+does not say so, and nothing downstream of it was ever written down.
+
+3. What the amplifier has to deliver, after losses
+------------------------------------------------------------------------
+  coax, 2 m of LMR-240 at 9.2 GHz               1.6 dB
+  connectors and adapters, 4 at 0.15 dB         0.6 dB
+  SMA to WR-90 transition                       0.5 dB
+  isolator                                      0.5 dB
+  directional coupler, through path             0.3 dB
+  mismatch, VSWR 1.5 at the horn                0.2 dB
+  total, amplifier output to horn aperture      3.7 dB
+
+  accepted at each 15 dBi horn                 0.99 W
+  required at each amplifier output            2.31 W
+  with 3 dB of headroom                        4.62 W
+
+4. Which amplifier that picks
+------------------------------------------------------------------------
+  QPA2610                     2.0 W   NOT enough 2 W GaN MMIC
+  Qubig QDA / QDB / QDX      10.0 W   enough     10 W, lab has the family
+  12 W class                 12.0 W   enough     the note's upper option
+
+  Needed per channel, with headroom: 4.6 W.
+  Two horns means two chains or one amplifier plus a splitter; a splitter
+  costs 3 dB and gives the 3 dB back as array gain, so it is a wash in
+  power and a saving in parts.
+
+5. Why more power is still worth having
+------------------------------------------------------------------------
+Power buys pi time, and pi time is the only term that trades against
+everything else in the experiment:
+  power per horn   Omega/2pi   pi time  vs 40 us
+          0.25 W      6.30 k      79 us     1.98x
+          0.49 W      8.92 k      56 us     1.40x
+          0.99 W     12.61 k      40 us     0.99x
+          1.97 W     17.83 k      28 us     0.70x
+          3.94 W     25.22 k      20 us     0.50x
+          7.88 W     35.67 k      14 us     0.35x
+
+Omega goes as the square root of power, so each halving of the pi time
+costs four times the power.  Shorter pulses matter because:
+  - the gate has to finish inside the transport time and the coherence time
+  - composite pulses, which are the only way to absorb the field spread,
+    run 3-5x longer than a bare pi pulse, and that multiplier applies to
+    whatever the bare pi time is
+  - every microsecond of gate is a microsecond of dephasing
+So the amplifier is not sized by 'what reaches 12.61 kHz'; it is sized by
+'what reaches 12.61 kHz after a composite sequence has multiplied the
+time by 3-5'.  That is the argument for 10 W over 2 W.
