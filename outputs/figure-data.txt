@@ -23,7 +23,9 @@ Error budget as first drafted -- rotation-angle error on a pi pulse (rad)
   phase noise B      0.0259
   phase noise A      0.0050
 
-Fig 2 -- what the 20.9% means: rotation angle and flip probability
+Where the 20.9% comes from -- backs the prose section of that name.
+(This was figure 2 until 2026-12-26; it read as confusing twice, so it is
+ now four sentences of prose in a collapsible section instead.)
   standoff 16 cm: near edge 10.5 cm, far edge 21.5 cm, ratio 2.05x
   RMS of Omega about its mean: 20.9%   (the notes' 20.9%)
         atom   Omega/mean   rotation    flips
@@ -33,21 +35,26 @@ Fig 2 -- what the 20.9% means: rotation angle and flip probability
   A pulse timed for the mean leaves the ends short and long by these
   factors; the flip probability of a rotation by angle T is sin^2(T/2).
 
-Fig 3 -- error budget, every term as a pi-rotation angle error
-                                            term     RMS      rad
-  polarization projection, B_0 axial, 15 dBi at 30 deg   29.1%    0.914
-   field spread, 1 x 20 dBi at 16 cm (the notes)   20.9%    0.657
-        field spread, 2 x 15 dBi array at 18 deg   14.8%    0.465
-             field spread, 1 x 20 dBi at 10.1 in   12.6%    0.396
-         phase noise, Method B (SG386 + doubler)           0.0259
-          phase noise, Method A (LMX2594 direct)           0.0050
-  The polarization and array rows come from the sibling project
-  mw-horn-array (scripts/sweep.py, sections 6 and 8); the phase-noise
-  rows from error_budget.py in this one.
+Fig 2 -- the three options, each as a pi-rotation angle error
+                                        option   spread      rad
+    A  1 x 20 dBi on the cell axis (the notes)    20.9%    0.657
+         B  2 x 15 dBi, left + right at 18 deg    14.8%    0.465
+  C  B plus composite pulses, O(eps^2) estimate             0.069
+     phase noise, Method A (all three options)            0.0050
+         phase noise, Method B, for comparison            0.0259
+  Option C cancels the first-order amplitude error, so the leading
+  residual goes as eps^2 -- an estimate, not a simulated result.
+  Uncosted, and absent from the figure's bars: if B_0 lies along the
+  transport the polarization projection adds 0.914 rad, larger than
+  any bar shown.  See horn-array/outputs/sweep.txt, sections 5 and 6.
+  Spread figures: horn-array/outputs/sweep.txt, sections 7 and 8.
+  Phase noise: error_budget.py in this project.
 
-Fig 4 -- one 20 dBi horn against a ring of two 15 dBi horns, 16 cm
+Fig 3 -- one 20 dBi horn against two 15 dBi horns, left and right, 16 cm
                        configuration      mean     RMS   pi time     fits
                1 x 20 dBi, theta = 0    11.80k   20.9%       42us  no: L+W
    2 x 15 dBi, either side at 18 deg    12.61k   14.8%       40us      yes
-  Ring of n horns on one x-station: field x n, i.e. 10 log10(n) dB of
-  amplifier saved -- 3.0 dB for two, 6.0 dB for four.
+  Horns on one x-station add in amplitude: n horns give field x n, worth
+  10 log10(n) dB of amplifier -- 3.0 dB for the two that fit.  Only the
+  left and right mountings exist, so the array stops at two.
+  Power per horn: horn-array/outputs/power-budget.txt.

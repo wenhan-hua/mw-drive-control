@@ -288,9 +288,29 @@ optimal-tilt scan. On review it is the least defensible of the three options.</p
 </table>
 <p><b>PEWAN090-15ELSF is the one candidate that satisfies every stated constraint.</b> At
 10.1 in the model puts it at 4.1 kHz (121 µs π time) — slower, with the gate-error
-budget then carried by composite pulses rather than by geometry. That is a
-recommendation, not a conclusion: it turns on the power budget and on whether 20.9% /
-12.6% amplitude variation is in fact correctable, neither of which is settled.</p>
+budget then carried by composite pulses rather than by geometry.</p>
+
+<h3>Superseded: it need not be one horn</h3>
+<p>Everything above this point asks which <i>single</i> horn to buy, which is the question
+the source notes ask. It is the wrong question. Two horns mounted at the same distance
+from every atom — one to the left of the travel and one to the right, which are the only
+two positions available — are driven in phase by one synthesizer, and their fields add in
+<b>amplitude</b>, not in power. So two horns give 2× the field where one horn at twice the
+power gives only 1.41×.</p>
+<p><b>Two 15 dBi PEWAN090-15ELSF at 18°, left and right, give 12.61 kHz at 14.8% RMS</b>
+against the single 20 dBi horn's 11.80 kHz at 20.9% — more field <i>and</i> less spread,
+out of parts that fit with room to spare, on 0.99 W accepted each instead of 3.94 W. That
+is the recommendation; the single-horn table above is kept because it is what the notes
+were working from, not because it is the answer.</p>
+<p>The angle scan behind the 18°, the power budget behind the 0.99 W, and what it costs to
+break the same-distance rule, are in <code>horn-array/</code> —
+<code>horn-array/outputs/sweep.txt</code> and
+<code>horn-array/outputs/power-budget.txt</code>. The figure-led version of this argument
+is <code>visual-summary.html</code>; the paste-into-Notion version is
+<code>notion-summary.md</code>.</p>
+<p>Still unsettled either way: the required π time, which sets the power budget, and which
+way B₀ points — if it lies along the transport, a horn on the cell axis couples to the
+clock transition not at all and a ~0.9 rad error term appears that no note has costed.</p>
 
 <h2>The drive follows from the error budget</h2>
 <p>20.9% RMS is 0.66 rad of rotation error on a π pulse — a gate that does not close.
