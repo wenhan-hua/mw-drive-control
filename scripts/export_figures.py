@@ -60,10 +60,15 @@ def slug(title):
     # the section marker is a <span> glued to the heading text: "3What..." for a
     # numbered figure, "AAppendix..." for a lettered one
     t = re.sub(r'^(\d+|[A-Z](?=[A-Z]))', '', title).strip()
+    # "Appendix - the coil configuration" says nothing on its own, and two
+    # appendices would collide: take what comes after the dash instead
+    if t.lower().startswith('appendix') and '—' in t:
+        t = t.split('—', 1)[1]
     t = re.split(r'[:,—]', t)[0].strip().lower()
     t = re.sub(r'^(the|where|what|which)\s+', '', t)
     t = re.sub(r'[^a-z0-9]+', '-', t).strip('-')
-    return t[:30]
+    # four words is enough to name a figure; more just trails filler
+    return '-'.join(t.split('-')[:4])[:34].rstrip('-')
 
 
 def chrome(args, tmp):

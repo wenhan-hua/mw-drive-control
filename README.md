@@ -36,9 +36,10 @@ cat notion-summary.md | pbcopy      # plain text only; a copy from GitHub's raw
 Then in Notion: click into an empty page and press **⌘V** (not ⌘⇧V, which skips the Markdown
 parser). Afterwards, for each `###` heading you want folded, click its **⠿** handle →
 **Turn into** → **Toggle heading 3**. The content below it becomes the toggle's children.
-There are six: *Where the "20.9%" comes from*, *How each number was arrived at*,
-*How the 18° was chosen*, *How much power each horn needs*, *Generating the source*, and
-*Parts list*.
+There are seven: *Where the "20.9%" comes from*, *How the 18° was chosen*, *How much power
+each horn needs*, *Parts list*, *What time-optimal I/Q modulation is for*, *The coil
+configuration*, and *Generating the source — the drive chain*. Collapsed, the body is about
+7 kB of the 16 kB file.
 
 ---
 
@@ -46,7 +47,7 @@ There are six: *Where the "20.9%" comes from*, *How each number was arrived at*,
 
 | | |
 |---|---|
-| 📊 **[visual-summary.html](visual-summary.html)** | **The argument in three figures** — where it stands, how the options compare, which horn arrangement |
+| 📊 **[visual-summary.html](visual-summary.html)** | **The argument in five figures** — where it stands, the three options drawn, the two-horn arrangement, the error budget, and what I/Q control costs |
 | 📐 **[horn-array/](horn-array/)** | **Sub-project**: two horns left and right, how the 18° was chosen, and the power budget |
 | 🔴 **[docs/open-questions.md](docs/open-questions.md)** | **What to settle next**, ordered by how much it blocks |
 | ⭐ **[docs/horn-geometry.md](docs/horn-geometry.md)** | Horn choice and placement: what the simulation establishes, and the five places this review disagrees |
@@ -105,19 +106,28 @@ cost and precedent do: **Method A (LMX2594 + HASCO HMQ3531)** reaches 9.2 GHz
 directly, costs ~1/5 of the SG386 path, is in stock, and reuses the topology of
 the lab's existing repump EOM drive.
 
-### Error budget, everything on one scale
+### Error budget — phase error against Rabi intensity error
 
-| Source | rotation-angle error on a π pulse | relative |
+Every channel as the rotation-angle error it leaves on a π pulse, before and after
+I/Q modulation is used to correct it. 0.0633 rad is 99.9% fidelity.
+
+| Channel | bare π pulse | under I/Q control |
 |---|---|---|
-| Polarization projection — if `B₀` lies along the transport (**never costed**) | **0.914 rad** | 183× |
-| Rabi RMS 20.9% — 1 × 20 dBi, 16 cm standoff (the notes' case) | **0.657 rad** | 131× |
-| Rabi RMS 14.8% — 2 × 15 dBi array at 18° | **0.465 rad** | 93× |
-| Rabi RMS 12.6% — 0° tilt at 10.1 in | **0.396 rad** | 79× |
-| Phase noise — Method B, SG386 + doubler (~−94.7 dBc/Hz) | 0.0259 rad | 5.2× |
-| Phase noise — Method A, LMX2594 direct (~−109 dBc/Hz) | 0.0050 rad | 1× |
+| **Rabi intensity** — field spread, 2 × 15 dBi at 18° | **0.4650 rad** | **0.0688 rad** |
+| Rabi intensity — the notes' 1 × 20 dBi on the axis | 0.6566 rad | 0.1372 rad |
+| **Drive phase** — Method A, LMX2594 direct | 0.0050 rad | 0.0087 rad |
+| Drive phase — Method B, SG386 + doubler | 0.0259 rad | 0.0449 rad |
+| **B₀ detuning** — 1 mG drift at 1 G, 2nd-order Zeeman | 0.00014 rad | cancelled by any echo |
+| *Polarization projection — only if `B₀` is axial* | *0.9142 rad* | *0.9142 rad* |
 
-Everything above the rule is geometry; everything below it is the synthesizer.
-That gap, not the choice of synthesizer, is the gate's error budget.
+**The gate is amplitude-limited in every regime** — intensity error is 93× the phase
+error on a bare pulse and still 8× it after correction, so phase noise never becomes
+the discriminator. A static phase offset costs *nothing* on a bare π pulse (a π rotation
+about any equatorial axis still flips the qubit); it only bites where relative phases
+matter, inside a composite sequence, which is why the phase row goes *up* as the
+intensity row comes down. And **dynamical decoupling buys nothing on the magnetic
+channel**: the clock transition is first-order field insensitive, putting B₀ drift 3400×
+below the intensity term before any correction at all. Script: `scripts/gate_errors.py`.
 
 ### Horn candidates against every constraint at once
 

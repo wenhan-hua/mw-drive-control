@@ -208,9 +208,9 @@ thing the notes decide on, phase noise, is not the discriminator.</p>
     <table>
       <thead><tr><th>Option</th><th class="num">Spread</th><th class="num">Angle error (rad)</th><th class="num">π time</th><th class="num">Power / horn</th><th>Fits</th></tr></thead>
       <tbody>
-        <tr><td><b>A</b> 1 × 20 dBi, on the cell axis — <i>the notes</i></td><td class="num">20.9%</td><td class="num">0.657</td><td class="num">42 µs</td><td class="num">~1.1 W</td><td class="no">no</td></tr>
-        <tr><td><b>B</b> 2 × 15 dBi, left + right at 18° — <i>this review</i></td><td class="num">14.8%</td><td class="num">0.465</td><td class="num">40 µs</td><td class="num">~1.0 W</td><td class="yes">yes</td></tr>
-        <tr><td><b>C</b> B, plus composite pulses</td><td class="num">—</td><td class="num">~0.07<sup>est</sup></td><td class="num">120–200 µs</td><td class="num">~1.0 W</td><td class="yes">yes</td></tr>
+        <tr><td><b>A</b> one 20 dBi, facing down the travel — <i>the notes</i></td><td class="num">20.9%</td><td class="num">0.657</td><td class="num">42 µs</td><td class="num">~1.1 W</td><td class="no">no</td></tr>
+        <tr><td><b>B</b> two 15 dBi, left + right at 18° — <i>this review</i></td><td class="num">14.8%</td><td class="num">0.465</td><td class="num">40 µs</td><td class="num">~1.0 W</td><td class="yes">yes</td></tr>
+        <tr><td><b>C</b> the same two horns, composite pulse</td><td class="num">—</td><td class="num">0.069<sup>est</sup></td><td class="num">119–198 µs</td><td class="num">~1.0 W</td><td class="yes">yes</td></tr>
         <tr><td>Phase noise — Method A, LMX2594 direct (−109 dBc/Hz), all three</td><td class="num">—</td><td class="num">0.0050</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
         <tr><td>Phase noise — Method B, SG386 + doubler (−94.7 dBc/Hz), for comparison</td><td class="num">—</td><td class="num">0.0259</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
         <tr><td>Polarization projection, <b>if B₀ lies along the transport</b> — never costed</td><td class="num">29.1%</td><td class="num">0.914</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
@@ -226,6 +226,52 @@ not separate the drive options</b> — it is the same hairline in all three, and
 a phase-noise contest and then decide on phase noise; on this budget that is not the
 discriminator. Third, <b>B beats A on every column at the same cost</b>, so the only real
 question is whether C is needed, and that turns on the required π time.</p>
+
+<h3>Every channel, before and after I/Q control</h3>
+<p>The table above compares <i>options</i>. The question underneath it is which <i>error
+channel</i> the gate is actually limited by, and whether that ordering survives once I/Q
+modulation is used to correct the dominant one. Three channels reach the gate — the field
+is not the same at every atom (intensity), the synthesizer's phase is not perfect (phase),
+and the drive is not exactly on resonance (detuning) — so put all three on the same
+rotation-angle scale:</p>
+<table>
+  <caption>0.0633 rad is the error that costs 10<sup>−3</sup> in fidelity, so that is the
+  line worth measuring against. Option B throughout.</caption>
+  <thead><tr><th>Channel</th><th class="num">Bare π pulse</th><th class="num">Under I/Q control</th><th class="num">vs 99.9% line</th></tr></thead>
+  <tbody>
+    <tr><td><b>Rabi intensity</b> — field spread across the travel</td><td class="num no">0.4650</td><td class="num yes">0.0688</td><td class="num">7.4× → 1.09×</td></tr>
+    <tr><td><b>Drive phase</b> — synthesizer phase noise, Method A</td><td class="num">0.0050</td><td class="num">0.0087</td><td class="num">0.08× → 0.14×</td></tr>
+    <tr><td><b>B₀ detuning</b> — 1 mG drift at 1 G, second-order Zeeman</td><td class="num">0.00014</td><td class="num">cancelled by any echo</td><td class="num">0.002×</td></tr>
+    <tr><td><i>Polarization projection — only if B₀ is axial</i></td><td class="num no">0.9142</td><td class="num no">0.9142</td><td class="num">14.4×, uncorrectable</td></tr>
+  </tbody>
+</table>
+<p><b>The gate is amplitude-limited in every regime.</b> The intensity error is 93× the
+phase error on a bare pulse and still 8× it after correction, so phase noise never becomes
+the discriminator — which is the sharper form of the point above: the notes rank the two
+drive options on the one axis that cannot decide between them.</p>
+<p>Two things are only visible once the channels sit side by side. <b>A static phase offset
+costs nothing at all on a bare π pulse</b> — a π rotation about <i>any</i> equatorial axis
+still takes |0⟩ to |1⟩, so the error lands in the output phase, not the population. It
+becomes a population error exactly where relative phases matter, inside a composite
+sequence, which is why the phase row goes <i>up</i> as the intensity row comes down (√3
+over three segments). And <b>dynamical decoupling buys nothing on the magnetic channel</b>:
+the clock transition is first-order field insensitive, so 1 mG of drift is 0.85 Hz of
+detuning, 3400× below the intensity term before any correction at all. Even 10 mG at 3 G
+stays 100× below it.</p>
+<p>The term that <i>could</i> justify decoupling is not magnetic — it is whatever the
+transport itself does to the qubit: trap light shift along the travel, motional heating,
+the ramp. No note quantifies it, and nothing in this review can. It has to be measured.
+Script: <code>scripts/gate_errors.py</code> → <code>outputs/gate-errors.txt</code>.</p>
+
+<h3>What the correction costs, and what time-optimal control is for</h3>
+<p>Option C is not free. A SCROFULOUS-type sequence cancels the amplitude error to first
+order by splitting the pulse into segments, leaving O(ε²) — 0.465 rad becomes 0.069, which
+lands on 99.9%. The price is <b>3–5× the pulse length: 119–198 µs against a 40 µs bare
+pulse</b>. That length has to fit under two ceilings, <b>neither of which is written down
+anywhere</b>: the transport time and the coherence time. <b>Time-optimal modulation is how
+that length is paid down</b> while the suppression is kept — and it is the one thing here
+that cannot yet be computed, because it needs the required π time and a measured coherence
+time first.</p>
 
 <div class="callout bad">
   <p><b>One term in that table has never been costed, and it is the largest.</b> The clock
@@ -510,6 +556,10 @@ repump drive, which is reasonable and uses known parts.</p>
   07/02/26 section assumes ~10.1 in from the shim-coil constraint and reads the final
   answer off that column. The absolute Rabi numbers belong to the first. At 10.1 in they
   are 0.62×, while 0° non-uniformity improves from 20.9% to 12.6%.</li>
+  <li><b>Measure the coherence time across the transport.</b> It is the second ceiling on
+  pulse length, alongside the transport time, and the only thing that can say whether
+  option C is affordable or whether decoupling is needed at all. The magnetic dephasing
+  term is already negligible; what is not known is what the transport itself does.</li>
   <li><b>Confirm the two mounting positions and which way B₀ points.</b> The two-horn
   answer assumes left and right in the horizontal plane with nothing above or below, and
   it is clean only if B₀ is vertical — then the polarization projection is exactly 1 at

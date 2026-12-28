@@ -1,0 +1,94 @@
+Gate error channels on one scale
+Option B: Omega/2pi = 12.61 kHz, pi time = 39.7 us,
+field spread across the 11 cm travel = 14.8% RMS
+
+1. Rabi intensity error -- the field is not the same at every atom
+                                       eps    angle err   infidelity
+--------------------------------------------------------------------------
+A  1 x 20 dBi, on the cell axis      0.209   0.6566 rad     1.04e-01
+B  2 x 15 dBi, left + right          0.148   0.4650 rad     5.31e-02
+--------------------------------------------------------------------------
+after SCROFULOUS (first order in eps cancelled, residual ~ eps^2 * pi)
+A, corrected                                 0.1372 rad     4.70e-03
+B, corrected                                 0.0688 rad     1.18e-03
+  suppression on B: 6.8x, at 3-5x the pulse length (119-198 us)
+
+2. Drive phase error -- synthesizer phase noise
+A static phase offset on a pi pulse driven from a pole costs NO
+population error: a pi rotation about any equatorial axis still takes
+|0> to |1>.  It appears in the phase of the output state, so it only
+becomes a population error where relative phases matter -- which is
+exactly what a composite sequence relies on.
+
+                                   phi_rms      bare pi  in a 3-segment
+--------------------------------------------------------------------------
+Method A  LMX2594 direct            0.0050~0 (axis only)      0.0087 rad
+Method B  SG386 + doubler           0.0259~0 (axis only)      0.0449 rad
+--------------------------------------------------------------------------
+  assumes the noise is correlated inside a segment and independent
+  between them: the band that dominates the integral is flat out to
+  1 MHz, period 1 us against a 13 us segment.
+
+3. Detuning error -- B_0 drift, through the second-order Zeeman shift
+  clock shift                      427.45 Hz/G^2 (second order)
+  d(nu)/dB at B_0 = 1.0 G          854.9 Hz/G
+  drift 1 mG                        0.855 Hz detuning
+  delta / Omega                    6.78e-05
+  equivalent angle error           1.36e-04 rad
+  infidelity                       4.60e-09
+
+  This is the finding, not a rounding error: the clock transition is
+  first-order field insensitive, so B_0 stability does not enter the
+  gate budget at any plausible drift.  Scaling is linear in B_0 and in
+  the drift, so even 10 mG at 3 G is
+  25.6 Hz -> 4.07e-03 rad, still far below the intensity term.
+
+4. Polarization projection -- a coil question, not a control one
+  The clock transition is driven by the component of B_mw along B_0.
+  With B_0 vertical and the horns beside the cell, k stays perpendicular
+  to B_0 and the projection is exactly 1 at every atom: it contributes
+  nothing.  With B_0 along the transport it is sin(theta), and across
+  the travel it varies by 29.1% RMS:
+  equivalent angle error           0.9142 rad   <- larger than every
+                                              other term combined
+  No composite sequence removes this; it is set by where the coils put
+  B_0.  That is why the coil configuration is a gate question.
+
+==========================================================================
+The budget, before and after amplitude-correcting composite pulses
+channel                              bare pi pulse    with composite
+--------------------------------------------------------------------------
+Rabi intensity (option B)              0.46496 rad       0.06881 rad
+Rabi intensity (option A)              0.65659 rad       0.13723 rad
+Drive phase, Method A                  0.00502 rad       0.00869 rad
+Drive phase, Method B                  0.02590 rad       0.04486 rad
+B_0 detuning, 1 mG at 1 G              0.00014 rad       0.00000 rad
+--------------------------------------------------------------------------
+Polarization, if B_0 is axial          0.91420 rad       0.91420 rad
+--------------------------------------------------------------------------
+
+A rotation error of 0.0633 rad costs 1e-3 in fidelity, so that is the
+line worth drawing.  Against it:
+  Rabi intensity (option B)      bare     7.4x the line   corrected    1.09x
+  Drive phase, Method A          bare     0.1x the line   corrected    0.14x
+
+Reading
+  * The intensity error is 93x the phase error on a bare pulse and 8x
+    it even after correction.  The gate is amplitude-limited in every
+    regime, so phase noise never becomes the discriminator -- which
+    means the notes rank the two drive options on the one axis that
+    does not decide between them.
+  * Dynamical decoupling targets the detuning channel, and that channel
+    is already 3000x below the intensity term because the clock
+    transition is field insensitive.  DD on the magnetic term buys
+    nothing here.  What I/Q buys is amplitude correction, which is a
+    different family of sequence, and it is paid for in pulse length.
+  * The one dephasing term that could justify DD is not magnetic: it is
+    whatever the transport itself does to the qubit -- trap light shift
+    along the travel, motional heating, the ramp.  No note quantifies
+    it, and nothing here can: it has to be measured.
+  * Time-optimal modulation matters for exactly one reason: the
+    correction costs 3-5x in pulse length (119-198 us against a 40 us
+    bare pulse), and that length has to fit inside the transport and
+    the coherence time.  Shaping the pulse is how the suppression is
+    kept while the length is not.

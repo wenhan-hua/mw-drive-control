@@ -9,7 +9,9 @@ footprint rectangles). Run it if a figure looks wrong.
 The first four blocks predate the 2026-12-26 restructure: the near-field and
 envelope figures were cut from the summary, but the numbers are still cited from
 docs/horn-geometry.md, so they are kept here rather than deleted. The blocks
-labelled "Fig 2" onwards match the figures the summary now carries.
+labelled "Fig 2" onwards match the figures the summary now carries. Figures 4
+and 5 -- the error budget and what the correction costs -- come from
+gate_errors.py instead.
 """
 import math
 
