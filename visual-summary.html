@@ -108,127 +108,131 @@ options compare, and the horn arrangement this review recommends.</p>
 <figure>
   <h2><span class="n">1</span>Big picture — the chain, ending in the arrangement that works</h2>
   <figcaption>Reference to atoms, each stage marked by how settled it is. The right-hand end is
-    drawn <b>looking along the travel</b>, so left and right on the page are left and right of
-    the transport. B₀ points up, out of the horizontal plane both horns sit in.</figcaption>
+    the <b>side view</b>: the travel runs left–right, up is up, and both horns mount above it at
+    the upper corners. <b>B₀ points out of this page</b> — horizontal, across the travel, 5 G.</figcaption>
   <div class="legend">
     <span><i style="background:var(--good)"></i>decided</span>
     <span><i style="background:var(--warning)"></i>identified, not chosen</span>
     <span><i style="background:var(--critical)"></i>open</span>
   </div>
-  <svg id="f-big" viewBox="0 0 860 248" role="img"
-    aria-label="Chain from reference through synthesizer, I/Q mixer, amplifier and a splitter to two 15 dBi horns, one to the left and one to the right of the travel, radiating onto the Cs array; everything is settled except the amplifier size, which waits on the required pi time"></svg>
-  <p class="take ok">The horn question is answered: <b>two 15 dBi horns, one either side of the
-    travel, 18° in</b>. What is still open is one number — <b>the required π time</b> — and it is
-    the only input the power budget is missing.</p>
+  <svg id="f-big" viewBox="0 0 860 246" role="img"
+    aria-label="Chain from reference through synthesizer, I/Q mixer, amplifier and a switch to two 15 dBi horns mounted above the travel at its upper left and upper right corners, radiating down onto the Cs array; B-zero points out of the page at 5 gauss"></svg>
+  <p class="take warn">The horns are settled: <b>two 15 dBi, upper corners, fired one at a time</b>.
+    What is not settled is <b>how fast the gate has to be</b> — and at this geometry that question
+    now decides the amplifier, because 1.1 W buys a 77 µs π pulse and 40 µs needs 20 W.</p>
 </figure>
 
 <!-- 2 · comparing the options ----------------------------------------- -->
 <figure>
   <h2><span class="n">2</span>The three options, drawn and on one scale</h2>
-  <figcaption>Each option is sketched as it would be built, in plan view, looking down. Every
-    error is then converted to the same unit — the rotation-angle error it leaves on a π pulse,
-    where a fractional Rabi error ε costs ε·π radians. Lower is better.</figcaption>
+  <figcaption>Each option sketched as it would be built, in side view. The bar is the
+    rotation-angle error left on a π pulse at the <i>worst atom in the array</i>, which is the
+    number the gate actually has to survive. Lower is better.</figcaption>
   <div class="legend">
-    <span><i style="background:var(--series-1)"></i>field spread across the travel (geometry)</span>
+    <span><i style="background:var(--series-1)"></i>Rabi intensity error (worst atom)</span>
     <span><i style="background:var(--series-2)"></i>synthesizer phase noise</span>
   </div>
   <svg id="f-opts" viewBox="0 0 860 318" role="img"
-    aria-label="Three options with their geometry drawn: one 20 dBi horn down the cell axis leaves 0.657 radians and does not fit; two 15 dBi horns either side leave 0.465 radians and fit; the same two horns with composite pulses leave about 0.069 radians at three to five times the pulse length"></svg>
-  <p class="take">A and B differ in <b>where the horns go</b>; B and C differ in <b>how the pulse is
-    shaped</b>, not in hardware. Phase noise is the same hairline in all three, so it does not
-    choose between them — geometry does. <b>B is strictly better than the notes' A at the same
-    cost</b>; C buys another order of magnitude, paid in pulse length.</p>
+    aria-label="Three options with their geometry drawn: the notes' single 20 dBi horn facing down the travel leaves 0.657 radians and does not fit the envelope; two 15 dBi horns at the upper corners fired one at a time leave 0.593 radians at 7.9 percent spread; the same two with a SCROFULOUS composite pulse leave 0.150 radians at three times the pulse length"></svg>
+  <p class="take">A and B differ in <b>where the horns go</b>; B and C differ in <b>how the pulse
+    is shaped</b> — same hardware. B is not faster than A, and on the worst atom it is barely
+    better; <b>what B fixes is that A has no part that fits, and that B halves the spread a
+    composite pulse then has to clean up</b>. Phase noise is a hairline in all three.</p>
 </figure>
 
-<!-- 3 · the arrangement, in both views --------------------------------- -->
+<!-- 3 · the arrangement ------------------------------------------------ -->
 <figure>
-  <h2><span class="n">3</span>Two horns — one to the <i>left</i>, one to the <i>right</i></h2>
-  <figcaption>The same arrangement from two directions, because one view alone is ambiguous.
-    <b>Left:</b> looking along the travel — the two horns are left and right of it, in the
-    horizontal plane; nothing is mounted above or below. <b>Right:</b> looking down from above —
-    the view that shows the 18°, and that both horns stand the same distance from every atom.</figcaption>
-  <svg id="f-array" viewBox="0 0 860 352" role="img"
-    aria-label="The two-horn arrangement seen end-on and in plan: 15 dBi horns left and right of the travel, 18 degrees in, both equidistant from every atom, reaching 12.6 kHz at 14.8 percent spread against the single 20 dBi horn's 11.8 kHz at 20.9 percent"></svg>
-  <p class="take ok">Same distance from every atom means <b>one synthesizer drives both in phase,
-    and the fields add in amplitude, not in power</b> — 2× the field where one horn at twice the
-    power would give 1.41×. That is 3 dB of amplifier for free, and it is why two small horns beat
-    one large one on field <i>and</i> on uniformity at once.</p>
+  <h2><span class="n">3</span>Two horns above the travel — and how they are driven</h2>
+  <figcaption><b>Side view.</b> Both horns sit above the travel, separated along it, so they are
+    never the same distance from a given atom. That makes <i>how</i> they are driven a bigger
+    question than where they sit: the same two horns give 48% spread or 7.9% depending only on
+    whether they radiate together or one at a time.</figcaption>
+  <svg id="f-array" viewBox="0 0 860 404" role="img"
+    aria-label="Side view of two horns above the travel at station 12 cm and height 8 cm, with the Rabi profile across the travel plotted three ways: one horn alone 14.3 percent spread, the pair driven coherently 48.3 percent with interference fringes, and the pair fired one at a time 7.9 percent"></svg>
+  <p class="take ok">Driven from one source the two horns <b>interfere</b> — their path difference
+    sweeps 5.3 wavelengths across the travel, writing fringes that <i>are</i> the spread.
+    <b>Fired one at a time the rotation angles simply add</b>, the profiles average, and the
+    spread halves against a single horn at no cost in power or parts: the switch is already in
+    the chain.</p>
 </figure>
 
 <!-- 4 · the error budget ----------------------------------------------- -->
 <figure>
-  <h2><span class="n">4</span>Error budget — phase error against Rabi intensity error</h2>
-  <figcaption>Every channel converted to the rotation-angle error it leaves on a π pulse, so they
-    can be compared directly. <b>Hollow</b> marks are a bare π pulse; <b>filled</b> marks are the
-    same channel once I/Q modulation is used to correct it. The axis is logarithmic — the channels
-    are four decades apart, which is itself the finding.</figcaption>
+  <h2><span class="n">4</span>Error budget — intensity against phase against detuning</h2>
+  <figcaption>Every channel as the rotation-angle error it leaves on a π pulse at the worst atom,
+    on one logarithmic axis. Hollow marks are the bare pulse; filled marks are the same channel
+    after the composite sequence of figure 5. The line at 0.063 rad is 99.9% fidelity.</figcaption>
   <div class="legend">
-    <span><i style="background:var(--series-1)"></i>Rabi intensity (amplitude)</span>
+    <span><i style="background:var(--series-1)"></i>Rabi intensity</span>
     <span><i style="background:var(--series-2)"></i>drive phase</span>
-    <span><i style="background:var(--series-3)"></i>detuning / B₀</span>
-    <span><i style="background:var(--critical)"></i>if B₀ is wrong</span>
+    <span><i style="background:var(--series-3)"></i>B₀ detuning</span>
   </div>
-  <svg id="f-budget" viewBox="0 0 860 318" role="img"
-    aria-label="Error channels on a logarithmic scale: Rabi intensity error 0.465 radians falling to 0.069 with composite pulses; drive phase error 0.005 radians rising to 0.009 inside a three-segment sequence; B-zero detuning 0.00014 radians; and 0.914 radians if B-zero lies along the transport. A line at 0.063 radians marks 99.9 percent fidelity."></svg>
-  <p class="take warn">Two readings. <b>The gate is amplitude-limited in every regime</b> — the
-    intensity error is 93× the phase error on a bare pulse and still 8× it after correction, so
-    phase noise never becomes the discriminator, and the notes rank the drive options on the one
-    axis that does not decide between them. And <b>dynamical decoupling buys nothing on the
-    magnetic channel</b>: the clock transition is first-order field insensitive, which puts B₀
-    drift 3400× below the intensity term before any correction at all.</p>
+  <svg id="f-budget" viewBox="0 0 860 300" role="img"
+    aria-label="Error channels on a logarithmic scale: Rabi intensity 0.593 radians falling to 0.150 under SCROFULOUS and 0.040 under BB1; drive phase 0.005 radians rising to 0.009 inside a three-segment sequence; B-zero detuning 0.0013 radians at 1 milligauss rising to 0.13 at 100 milligauss"></svg>
+  <p class="take warn"><b>The gate is intensity-limited, and only intensity is worth correcting</b>
+    — phase noise is 100× below it and stays there. But at 5 G the detuning channel is no longer
+    negligible: <b>100 mG of coil drift is 0.13 rad</b>, the same size as what the composite pulse
+    leaves, so it would undo the correction. <b>Everything here assumes the drive is exactly on
+    resonance</b>, and that assumption is doing more work than any other in this document.</p>
 </figure>
 
-<!-- 5 · what I/Q modulation actually buys ------------------------------ -->
+<!-- 5 · the composite pulse -------------------------------------------- -->
 <figure>
-  <h2><span class="n">5</span>What time-optimal I/Q modulation is for</h2>
-  <figcaption>The correction in figure 4 is not free: a composite sequence cancels the amplitude
-    error to first order by splitting the pulse into segments, and the pulse gets longer. This is
-    the whole trade.</figcaption>
-  <svg id="f-cost" viewBox="0 0 860 296" role="img"
-    aria-label="The trade: a bare 40 microsecond pulse leaves 0.465 radians; a three-segment composite sequence of 119 to 198 microseconds leaves 0.069 radians; time-optimal shaping aims for the same suppression at a shorter length, which has not yet been computed for this geometry"></svg>
-  <p class="take">A bare pulse is 40 µs and misses by 7×. A naive composite sequence lands on
-    99.9% but costs <b>119–198 µs</b>, which has to fit inside the transport <i>and</i> the
-    coherence time. <b>Time-optimal modulation is how that length is paid down</b> while keeping
-    the suppression — and it is the one thing here that has not been computed, because it needs
-    the required π time and a measured coherence time first.</p>
+  <h2><span class="n">5</span>The composite pulse — how it works, and what it is worth</h2>
+  <figcaption>The intensity error is <i>systematic and static</i>: each atom's error is set by
+    where it sits and does not change during the pulse. That is the error class composite
+    sequences were built for. <b>SCROFULOUS</b> is three π pulses whose drive phases are tipped
+    so that their first-order sensitivities cancel; <b>BB1</b> does the same to second order in
+    five. Simulated here with explicit propagators, not quoted.</figcaption>
+  <svg id="f-comp" viewBox="0 0 860 386" role="img"
+    aria-label="The SCROFULOUS sequence drawn as three pi pulses at drive phases 60, 300 and 60 degrees, with a simulated log-log plot of infidelity against fractional amplitude error showing a bare pulse scaling as epsilon squared, SCROFULOUS as epsilon to the fourth on the gate measure, and BB1 as epsilon to the sixth"></svg>
+  <p class="take">Both sequences cancel the first-order amplitude error, so the <b>gate</b>
+    infidelity goes from ε² to ε⁴ (SCROFULOUS) and ε⁶ (BB1). The <i>population</i> measure looks
+    two orders better still, because a π pulse driven from a pole is blind to part of what is
+    left — <b>which number is right depends on whether the π pulse stands alone or sits inside a
+    longer sequence</b>. The price is length: <b>77 → 230 → 383 µs</b>, against a transport time
+    and a coherence time that are written down nowhere.</p>
 </figure>
 
-<!-- A · appendix, the coil configuration -------------------------------- -->
+<!-- A · appendix, the source ------------------------------------------- -->
 <figure>
-  <h2><span class="n">A</span>Appendix — the coil configuration, and why it is a gate question</h2>
-  <figcaption>The clock transition is driven only by the component of B<sub>mw</sub> along B₀, and
-    B<sub>mw</sub> is transverse to the propagation direction. So where the coils put B₀ decides
-    how much of the field the atoms actually see — the red bar in figure 4.</figcaption>
-  <svg id="f-coil" viewBox="0 0 860 252" role="img"
-    aria-label="Two coil configurations seen end-on: with B-zero vertical and the horns beside the cell the microwave field is parallel to B-zero at every atom and the projection is exactly 1; with B-zero along the transport and a horn on the axis the field is perpendicular to B-zero and the projection is exactly 0"></svg>
-  <p class="take ok"><b>B₀ vertical is the configuration the recommendation assumes</b>, and it is
-    the lucky one: with the horns beside the cell, k stays perpendicular to B₀ at every atom, so
-    the projection is exactly 1.000 everywhere and contributes no non-uniformity at all. If B₀
-    instead lies along the transport, a horn on the cell axis couples <b>not at all</b>, and at any
-    workable angle the projection varies more across the travel than the 1/r term the notes were
-    optimising. <b>Five minutes at the bench settles which it is.</b></p>
-</figure>
-
-<!-- B · appendix, the drive chains ------------------------------------- -->
-<figure>
-  <h2><span class="n">B</span>Appendix — generating the source, the two drive chains</h2>
-  <figcaption>How the 9.1926 GHz gets generated. Method A generates at the transition frequency;
-    Method B generates at half and doubles, because the SG386 cannot reach 9.19 GHz — 6.1 GHz bare,
-    8.1 GHz with its own doubler.</figcaption>
+  <h2><span class="n">A</span>Appendix — generating the source, the two drive chains</h2>
+  <figcaption>First the source, then the field it makes. Method A generates at the transition
+    frequency; Method B generates at half and doubles, because the SG386 cannot reach 9.19 GHz —
+    6.1 GHz bare, 8.1 GHz with its own doubler.</figcaption>
   <svg id="f-chain" viewBox="0 0 860 312" role="img"
     aria-label="Block diagrams of Method A, LMX2594 direct, and Method B, SG386 plus external doubler"></svg>
-  <p class="take ok">I/Q is <b>not optional</b> — it is the only block that can absorb the
-    0.465 rad from figure 4, and figure 5 is what it costs. On everything that separates the two
-    chains, <b>Method A wins</b>: reaches the frequency directly, ~1/5 the cost, in stock, and
-    already proven in the lab as the repump EOM drive.</p>
+  <p class="take ok">I/Q is <b>not optional</b> — it is the only block that can produce the phase
+    steps figure 5 needs. On everything that separates the two chains, <b>Method A wins</b>:
+    reaches the frequency directly, ~1/5 the cost, in stock, and already proven in the lab as the
+    repump EOM drive. <b>The synthesizer must be programmed to 9.192642456 GHz</b>, not to the
+    bare transition — see appendix B.</p>
+</figure>
+
+<!-- B · appendix, the coils -------------------------------------------- -->
+<figure>
+  <h2><span class="n">B</span>Appendix — the coil configuration, and what 5 G decides</h2>
+  <figcaption>B₀ is horizontal, perpendicular to the side view, at 5 G. Four things follow
+    from that one sentence: polarization stops being a question at all (left), and three
+    consequences for the drive (right). Only two of the four are free wins.</figcaption>
+  <svg id="f-coil" viewBox="0 0 860 324" role="img"
+    aria-label="B-zero points out of the side-view plane, so every propagation vector lies in the plane and rolling each horn puts its microwave field exactly along B-zero; and a table of what 5 gauss decides: a 10.69 kHz second-order Zeeman shift in the drive frequency, 4.27 kHz per gauss of drift sensitivity, and the m_F equals plus or minus one lines 3.5 MHz away"></svg>
+  <p class="take ok"><b>Polarization stops being a question.</b> Every horn and every atom lie in
+    the side-view plane, so every propagation direction does too; B₀ is perpendicular to that
+    plane; a horn's microwave B field is perpendicular to its propagation direction. Roll each
+    horn so that field points out of the page and it lies <b>exactly along B₀, at every atom, at
+    every angle</b> — projection 1.000, with no position dependence to contribute any spread.
+    For WR-90 that means <b>the broad wall of the guide stands vertical</b> in this view.</p>
 </figure>
 
 <footer>
   Single standalone file — the figure code is inline, nothing is fetched.
   Every number is printed with its derivation by <code>scripts/figure_data.py</code>,
   <code>geometry_check.py</code>, <code>error_budget.py</code> and
-  <code>gate_errors.py</code>; captured output in <code>outputs/</code>. The geometry and
-  power numbers come from the <code>horn-array/</code> sub-project. Source notes condensed in <code>docs/source-notes/</code>.
+  <code>composite_pulse.py</code>; captured output in <code>outputs/</code>. The geometry,
+  the drive-scheme comparison and the power numbers come from
+  <code>horn-array/scripts/side_view.py</code>. The Ω(x) curves in figure 3 are generated
+  from that model, not drawn by hand. Source notes condensed in <code>docs/source-notes/</code>.
   Prose version: <code>README.md</code> / <code>index.html</code>.
 </footer>
 
@@ -361,128 +365,136 @@ options compare, and the horn arrangement this review recommends.</p>
     return g;
   }
 
+  /* Omega/2pi in kHz across the travel, 2 x 15 dBi at station 12 cm,
+     height 8 cm.  Generated by horn-array/scripts/side_view.py -- do
+     not hand-edit; regenerate if the geometry changes. */
+  var CX_CM = [-5.5, -5.421, -5.343, -5.264, -5.186, -5.107, -5.029, -4.95, -4.871, -4.793, -4.714, -4.636, -4.557, -4.479, -4.4, -4.321, -4.243, -4.164, -4.086, -4.007, -3.929, -3.85, -3.771, -3.693, -3.614, -3.536, -3.457, -3.379, -3.3, -3.221, -3.143, -3.064, -2.986, -2.907, -2.829, -2.75, -2.671, -2.593, -2.514, -2.436, -2.357, -2.279, -2.2, -2.121, -2.043, -1.964, -1.886, -1.807, -1.729, -1.65, -1.571, -1.493, -1.414, -1.336, -1.257, -1.179, -1.1, -1.021, -0.943, -0.864, -0.786, -0.707, -0.629, -0.55, -0.471, -0.393, -0.314, -0.236, -0.157, -0.079, 0.0, 0.079, 0.157, 0.236, 0.314, 0.393, 0.471, 0.55, 0.629, 0.707, 0.786, 0.864, 0.943, 1.021, 1.1, 1.179, 1.257, 1.336, 1.414, 1.493, 1.571, 1.65, 1.729, 1.807, 1.886, 1.964, 2.043, 2.121, 2.2, 2.279, 2.357, 2.436, 2.514, 2.593, 2.671, 2.75, 2.829, 2.907, 2.986, 3.064, 3.143, 3.221, 3.3, 3.379, 3.457, 3.536, 3.614, 3.693, 3.771, 3.85, 3.929, 4.007, 4.086, 4.164, 4.243, 4.321, 4.4, 4.479, 4.557, 4.636, 4.714, 4.793, 4.871, 4.95, 5.029, 5.107, 5.186, 5.264, 5.343, 5.421, 5.5];
+  var C_ONE = [4.6, 4.631, 4.662, 4.693, 4.725, 4.757, 4.789, 4.821, 4.853, 4.886, 4.919, 4.952, 4.985, 5.018, 5.052, 5.086, 5.12, 5.154, 5.188, 5.223, 5.258, 5.293, 5.328, 5.363, 5.398, 5.434, 5.47, 5.506, 5.542, 5.578, 5.614, 5.65, 5.687, 5.724, 5.76, 5.797, 5.834, 5.871, 5.908, 5.946, 5.983, 6.02, 6.057, 6.095, 6.132, 6.169, 6.207, 6.244, 6.281, 6.319, 6.356, 6.393, 6.43, 6.467, 6.504, 6.541, 6.577, 6.613, 6.65, 6.686, 6.721, 6.757, 6.792, 6.827, 6.862, 6.896, 6.93, 6.963, 6.997, 7.029, 7.062, 7.093, 7.125, 7.155, 7.185, 7.215, 7.244, 7.272, 7.3, 7.326, 7.352, 7.377, 7.402, 7.425, 7.448, 7.469, 7.49, 7.51, 7.528, 7.546, 7.562, 7.577, 7.591, 7.603, 7.614, 7.624, 7.633, 7.64, 7.645, 7.649, 7.651, 7.652, 7.651, 7.648, 7.643, 7.637, 7.629, 7.619, 7.606, 7.592, 7.576, 7.558, 7.537, 7.515, 7.49, 7.463, 7.434, 7.402, 7.368, 7.332, 7.293, 7.252, 7.208, 7.162, 7.113, 7.062, 7.008, 6.952, 6.893, 6.832, 6.768, 6.702, 6.633, 6.561, 6.488, 6.411, 6.333, 6.251, 6.168, 6.082, 5.994];
+  var C_SEQ = [5.297, 5.356, 5.415, 5.472, 5.529, 5.584, 5.638, 5.691, 5.743, 5.794, 5.843, 5.892, 5.939, 5.985, 6.03, 6.074, 6.116, 6.158, 6.198, 6.237, 6.275, 6.312, 6.348, 6.382, 6.416, 6.448, 6.48, 6.51, 6.539, 6.568, 6.595, 6.621, 6.647, 6.671, 6.695, 6.717, 6.739, 6.76, 6.78, 6.799, 6.817, 6.834, 6.851, 6.867, 6.882, 6.897, 6.911, 6.924, 6.936, 6.948, 6.959, 6.969, 6.979, 6.988, 6.997, 7.005, 7.012, 7.019, 7.026, 7.032, 7.037, 7.042, 7.046, 7.05, 7.053, 7.055, 7.058, 7.059, 7.061, 7.061, 7.062, 7.061, 7.061, 7.059, 7.058, 7.055, 7.053, 7.05, 7.046, 7.042, 7.037, 7.032, 7.026, 7.019, 7.012, 7.005, 6.997, 6.988, 6.979, 6.969, 6.959, 6.948, 6.936, 6.924, 6.911, 6.897, 6.882, 6.867, 6.851, 6.834, 6.817, 6.799, 6.78, 6.76, 6.739, 6.717, 6.695, 6.671, 6.647, 6.621, 6.595, 6.568, 6.539, 6.51, 6.48, 6.448, 6.416, 6.382, 6.348, 6.312, 6.275, 6.237, 6.198, 6.158, 6.116, 6.074, 6.03, 5.985, 5.939, 5.892, 5.843, 5.794, 5.743, 5.691, 5.638, 5.584, 5.529, 5.472, 5.415, 5.356, 5.297];
+  var C_COH = [7.311, 6.467, 5.526, 4.51, 3.46, 2.463, 1.781, 1.912, 2.778, 3.915, 5.125, 6.33, 7.491, 8.577, 9.567, 10.44, 11.179, 11.768, 12.196, 12.452, 12.529, 12.423, 12.133, 11.66, 11.011, 10.194, 9.221, 8.107, 6.876, 5.555, 4.194, 2.898, 1.996, 2.18, 3.286, 4.677, 6.118, 7.522, 8.846, 10.056, 11.128, 12.041, 12.776, 13.32, 13.662, 13.794, 13.712, 13.415, 12.908, 12.197, 11.292, 10.206, 8.957, 7.565, 6.053, 4.45, 2.796, 1.223, 1.132, 2.689, 4.359, 5.991, 7.539, 8.974, 10.27, 11.406, 12.362, 13.123, 13.676, 14.011, 14.123, 14.011, 13.676, 13.123, 12.362, 11.406, 10.27, 8.974, 7.539, 5.991, 4.359, 2.689, 1.132, 1.223, 2.796, 4.45, 6.053, 7.565, 8.957, 10.206, 11.292, 12.197, 12.908, 13.415, 13.712, 13.794, 13.662, 13.32, 12.776, 12.041, 11.128, 10.056, 8.846, 7.522, 6.118, 4.677, 3.286, 2.18, 1.996, 2.898, 4.194, 5.555, 6.876, 8.107, 9.221, 10.194, 11.011, 11.66, 12.133, 12.423, 12.529, 12.452, 12.196, 11.768, 11.179, 10.44, 9.567, 8.577, 7.491, 6.33, 5.125, 3.915, 2.778, 1.912, 1.781, 2.463, 3.46, 4.51, 5.526, 6.467, 7.311];
+
+  /* ---- the side view: travel, atoms, two horns above at the corners ---- */
+  function sideScene(parent, o) {
+    var g = mk('g', {}, parent);
+    var cx = o.cx, cy = o.cy, w = o.w, col = o.col || 'var(--good)';
+    var sc = w / 11;                               // px per cm of travel
+    // the travel itself, with the array on it
+    mk('rect', { x: cx - w / 2 - 10, y: cy - 9, width: w + 20, height: 18, rx: 9,
+      fill: 'var(--glass)', stroke: 'var(--glass-edge)', 'stroke-width': 1.4 }, g);
+    for (var k = 0; k < 9; k++) {
+      mk('circle', { cx: cx - w / 2 + k * w / 8, cy: cy, r: 2.6,
+        fill: 'var(--text-primary)' }, g);
+    }
+    // the two horns, above, at +-station, aiming at the centre of travel
+    (o.horns || [1, -1]).forEach(function (sgn) {
+      var hx = cx + sgn * o.station * sc, hy = cy - o.height * sc;
+      var deg = Math.atan2(cy - hy, cx - hx) * 180 / Math.PI;
+      mk('line', { x1: hx, y1: hy, x2: cx, y2: cy, stroke: col,
+        'stroke-width': 1.3, 'stroke-dasharray': '5 4' }, g);
+      hornAt(g, hx, hy, deg, o.len || 52, o.mouth || 34, 12, col);
+      if (o.tag) {
+        // below the horn: above runs into the panel title, and beside it
+        // runs off the left edge of the panel
+        txt(g, hx, hy + (o.mouth || 34) / 2 + 18,
+          sgn > 0 ? 'upper right' : 'upper left', 'dl', 'middle')
+          .setAttribute('fill', col);
+      }
+    });
+    if (o.b0) {
+      // B_0 out of the page, drawn at the array as a circled dot
+      mk('circle', { cx: cx, cy: cy + 34, r: 9, fill: 'var(--surface-1)',
+        stroke: 'var(--series-3)', 'stroke-width': 1.8 }, g);
+      mk('circle', { cx: cx, cy: cy + 34, r: 2.4, fill: 'var(--series-3)' }, g);
+      txt(g, cx + 14, cy + 38, 'B₀  5 G, out of the page', 'dl')
+        .setAttribute('fill', 'var(--series-3)');
+    }
+    return g;
+  }
+
   /* ================= 1. big picture ================= */
   (function () {
     var svg = S('f-big');
     var ST = { ok: 'var(--good)', warn: 'var(--warning)', open: 'var(--critical)' };
     var MARK = { ok: '✓', warn: '!', open: '✕' };
-    var W = 70, G = 9, X = 10, Y = 62, H = 48, CY = Y + H / 2;
+    var W = 68, G = 9, X = 10, Y = 66, H = 46, CY = Y + H / 2;
     var nodes = [
       { t: 'reference|10 / 100 MHz', st: 'warn', note: 'external ref|still needed' },
-      { t: 'LMX2594|9.1926 GHz', st: 'ok', note: 'Method A,|direct' },
-      { t: 'I/Q mixer|HMQ3531', st: 'ok', note: '$1.5k, in stock|mandatory' },
-      { t: 'amplifier|~4.6 W / ch', st: 'warn', note: '10 W Qubig;|π time?' }
+      { t: 'LMX2594|9.192642 GHz', st: 'ok', note: '+10.69 kHz for|the 5 G shift' },
+      { t: 'I/Q mixer|HMQ3531', st: 'ok', note: 'phase steps for|the composite' },
+      { t: 'amplifier|2 W? 10 W? 20 W?', st: 'open', note: 'π time|decides it' },
+      { t: 'switch|L / R', st: 'ok', note: 'one horn|at a time' }
     ];
     nodes.forEach(function (n, i) {
       var x = X + i * (W + G);
       mk('rect', { x: x, y: Y, width: W, height: H, rx: 8, fill: 'var(--surface-2)',
         stroke: ST[n.st], 'stroke-width': n.st === 'ok' ? 1.6 : 2.2 }, svg);
       var ls = n.t.split('|');
-      txt(svg, x + W / 2, Y + 20, ls[0], 'dl', 'middle').setAttribute('font-size', '10.5');
-      txt(svg, x + W / 2, Y + 34, ls[1], 'ax', 'middle').setAttribute('font-size', '9');
-      mk('circle', { cx: x + W / 2, cy: 188, r: 8.5, fill: ST[n.st],
+      txt(svg, x + W / 2, Y + 19, ls[0], 'dl', 'middle').setAttribute('font-size', '10.5');
+      txt(svg, x + W / 2, Y + 33, ls[1], 'ax', 'middle').setAttribute('font-size', '8.5');
+      mk('circle', { cx: x + W / 2, cy: 186, r: 8.5, fill: ST[n.st],
         'fill-opacity': 0.2, stroke: ST[n.st], 'stroke-width': 1.5 }, svg);
-      txt(svg, x + W / 2, 192, MARK[n.st], 'dl', 'middle').setAttribute('fill', ST[n.st]);
+      txt(svg, x + W / 2, 190, MARK[n.st], 'dl', 'middle').setAttribute('fill', ST[n.st]);
       n.note.split('|').forEach(function (ln, k) {
-        txt(svg, x + W / 2, 210 + k * 12, ln, 'ax', 'middle')
+        txt(svg, x + W / 2, 208 + k * 12, ln, 'ax', 'middle')
           .setAttribute('fill', n.st === 'ok' ? 'var(--text-secondary)' : ST[n.st]);
       });
-      if (i < nodes.length - 1) {
-        arrow(svg, x + W, CY, x + W + G, CY, 'var(--text-tertiary)');
-      }
+      if (i < nodes.length - 1) arrow(svg, x + W, CY, x + W + G, CY, 'var(--text-tertiary)');
     });
+    var endX = X + 5 * (W + G) - G;
+    mk('line', { x1: endX, y1: CY, x2: endX + 16, y2: CY, stroke: ST.ok,
+      'stroke-width': 1.5 }, svg);
 
-    // the splitter: one chain feeding both horns, or the choice not to
-    var SX = X + 4 * (W + G) + 4, SW = 52;
-    arrow(svg, SX - 13, CY, SX, CY, 'var(--text-tertiary)');
-    mk('rect', { x: SX, y: Y, width: SW, height: H, rx: 8, fill: 'var(--surface-2)',
-      stroke: ST.ok, 'stroke-width': 1.6 }, svg);
-    txt(svg, SX + SW / 2, Y + 20, 'splitter', 'dl', 'middle').setAttribute('font-size', '10.5');
-    txt(svg, SX + SW / 2, Y + 34, '−3 dB', 'ax', 'middle').setAttribute('font-size', '9');
-    mk('circle', { cx: SX + SW / 2, cy: 188, r: 8.5, fill: ST.ok, 'fill-opacity': 0.2,
+    // the side view: both horns above the travel, at the upper corners
+    sideScene(svg, { cx: 660, cy: 120, w: 150, station: 12, height: 8,
+      len: 50, mouth: 32, col: ST.ok, tag: true, b0: true });
+    // feeds from the switch up to each horn throat
+    txt(svg, 556, 158, '11 cm of transport', 'ax', 'end');
+    mk('circle', { cx: 660, cy: 186, r: 8.5, fill: ST.ok, 'fill-opacity': 0.2,
       stroke: ST.ok, 'stroke-width': 1.5 }, svg);
-    txt(svg, SX + SW / 2, 192, MARK.ok, 'dl', 'middle').setAttribute('fill', ST.ok);
-    txt(svg, SX + SW / 2, 210, 'or two chains —', 'ax', 'middle');
-    txt(svg, SX + SW / 2, 222, 'a wash in power', 'ax', 'middle');
-
-    /* ---- the business end, drawn looking ALONG the travel ---- */
-    var CX = 648, R = 34, HL = 64, MOUTH = 46, OFF = 68;
-    var LMX = CX - OFF, RMX = CX + OFF;                 // horn mouths
-    var LBACK = LMX - HL, RBACK = RMX + HL;             // horn throats
-    // feed to the left horn, straight on
-    mk('line', { x1: SX + SW, y1: CY, x2: LBACK, y2: CY,
-      stroke: ST.ok, 'stroke-width': 1.5 }, svg);
-    // feed to the right horn, routed under so it does not cross the cell
-    [[SX + SW + 18, CY, SX + SW + 18, 152], [SX + SW + 18, 152, RBACK, 152],
-     [RBACK, 152, RBACK, CY]].forEach(function (c) {
-      mk('line', { x1: c[0], y1: c[1], x2: c[2], y2: c[3], stroke: ST.ok,
-        'stroke-width': 1.5 }, svg);
-    });
-    mk('circle', { cx: SX + SW + 18, cy: CY, r: 3, fill: ST.ok }, svg);
-
-    hornAt(svg, LMX, CY, 0, HL, MOUTH, 13, ST.ok);
-    hornAt(svg, RMX, CY, 180, HL, MOUTH, 13, ST.ok);
-    cellEnd(svg, CX, CY, R);
-    // the microwave crossing the gap
-    [[LMX, 1], [RMX, -1]].forEach(function (e) {
-      arrow(svg, e[0] + e[1] * 3, CY, CX - e[1] * (R + 6), CY, ST.ok, '5 4', 1.3);
-    });
-    // B_0, vertical, out of the plane the horns sit in
-    arrow(svg, CX, CY - R - 6, CX, 24, 'var(--series-3)', null, 1.6);
-    txt(svg, CX, 18, 'B₀', 'dl', 'middle').setAttribute('fill', 'var(--series-3)');
-    txt(svg, CX + 14, 32, 'vertical', 'ax').setAttribute('fill', 'var(--series-3)');
-    // which side is which, said out loud
-    txt(svg, LMX - HL / 2, 136, 'left of travel', 'dl', 'middle').setAttribute('fill', ST.ok);
-    txt(svg, RMX + HL / 2, 136, 'right of travel', 'dl', 'middle').setAttribute('fill', ST.ok);
-    txt(svg, CX, 136, 'travel ⊗', 'ax', 'middle');
-    txt(svg, CX, 148, 'into page', 'ax', 'middle');
-    mk('circle', { cx: CX, cy: 188, r: 8.5, fill: ST.ok, 'fill-opacity': 0.2,
-      stroke: ST.ok, 'stroke-width': 1.5 }, svg);
-    txt(svg, CX, 192, MARK.ok, 'dl', 'middle').setAttribute('fill', ST.ok);
-    txt(svg, CX, 210, '2 × 15 dBi PEWAN090-15ELSF', 'ax', 'middle')
+    txt(svg, 660, 190, MARK.ok, 'dl', 'middle').setAttribute('fill', ST.ok);
+    txt(svg, 660, 208, '2 × 15 dBi PEWAN090-15ELSF', 'ax', 'middle')
       .setAttribute('fill', 'var(--text-secondary)');
-    txt(svg, CX, 222, 'left + right, 18° in, 16 cm', 'ax', 'middle')
+    txt(svg, 660, 220, 'station ±12 cm, height 8 cm', 'ax', 'middle')
       .setAttribute('fill', 'var(--text-secondary)');
+    txt(svg, 660, 232, '6.5 kHz · 7.9% spread · 77 µs at 1.1 W', 'ax', 'middle')
+      .setAttribute('fill', 'var(--text-secondary)');
+    txt(svg, 540, 36, 'side view — travel left to right, up is up', 'ax');
   })();
 
-  /* ================= 2. the three options, each drawn ================= */
+  /* ================= 2. the three options ================= */
   (function () {
     var svg = S('f-opts');
-    var TBX = 34, TBW = 100, TBH = 52;                   // thumbnail box
-    var BX = 360, BW = 176, BMAX = 0.70, BH = 28;
-    var TOP = 58, PITCH = 72;
-    var COLS = [{ x: 634, t: 'π time' }, { x: 724, t: 'power / horn' },
-                { x: 812, t: 'fits?' }];
+    var TBX = 32, TBW = 104, TBH = 56;
+    var BX = 352, BW = 182, BMAX = 0.70, BH = 28;
+    var TOP = 58, PITCH = 74;
+    var COLS = [{ x: 626, t: 'π time' }, { x: 716, t: 'spread' },
+                { x: 808, t: 'fits?' }];
 
-    /* the geometry, small enough to sit beside the bar and still be read */
     function thumb(x, y, kind, col) {
-      var g = mk('g', {}, svg), cy = y + TBH / 2;
-      var cx0 = x + 30, cw = 58;
-      mk('rect', { x: cx0, y: cy - 8, width: cw, height: 16, rx: 8,
-        fill: 'var(--glass)', stroke: 'var(--glass-edge)', 'stroke-width': 1.1 }, g);
+      var g = mk('g', {}, svg), cy = y + TBH / 2 + 6, w = 52, cx = x + 56;
+      mk('rect', { x: cx - w / 2 - 4, y: cy - 6, width: w + 8, height: 12, rx: 6,
+        fill: 'var(--glass)', stroke: 'var(--glass-edge)', 'stroke-width': 1 }, g);
       for (var k = 0; k < 5; k++) {
-        mk('circle', { cx: cx0 + 8 + k * (cw - 16) / 4, cy: cy, r: 1.8,
+        mk('circle', { cx: cx - w / 2 + k * w / 4, cy: cy, r: 1.6,
           fill: 'var(--text-primary)' }, g);
       }
-      if (kind === 'axis') {
-        hornAt(g, x + 26, cy, 0, 22, 15, 5, col);
-        mk('line', { x1: x + 27, y1: cy, x2: cx0 + cw - 4, y2: cy, stroke: col,
-          'stroke-width': 1, 'stroke-dasharray': '3 3' }, g);
-      } else {
-        var MX = x + 80, DY = 17;
-        [[-1, 'L'], [1, 'R']].forEach(function (e) {
-          hornAt(g, MX, cy + e[0] * DY, e[0] < 0 ? 180 - 18 : 180 + 18, 22, 15, 5, col);
-          mk('line', { x1: MX, y1: cy + e[0] * DY, x2: cx0 + cw / 2, y2: cy,
-            stroke: col, 'stroke-width': 1, 'stroke-dasharray': '3 3' }, g);
-          txt(g, MX + 15, cy + e[0] * DY + 3.5, e[1], 'ax', 'middle')
-            .setAttribute('fill', col);
+      if (kind === 'axis') {                    // one horn, facing down the travel
+        hornAt(g, cx - w / 2 - 12, cy, 0, 20, 14, 5, col);
+      } else {                                  // two horns, upper corners
+        [1, -1].forEach(function (sg) {
+          var hx = cx + sg * 26, hy = cy - 22;
+          mk('line', { x1: hx, y1: hy, x2: cx, y2: cy, stroke: col,
+            'stroke-width': 0.9, 'stroke-dasharray': '3 3' }, g);
+          hornAt(g, hx, hy, Math.atan2(cy - hy, cx - hx) * 180 / Math.PI,
+            20, 14, 5, col);
         });
-      }
-      if (kind === 'comp') {       // a shaped, segmented pulse, left of the cell
-        [[0, 8], [5, 14], [10, 8]].forEach(function (p) {
-          mk('rect', { x: x + 2 + p[0] * 1.4, y: cy + 7 - p[1], width: 5.2,
-            height: p[1], rx: 1.2, fill: 'var(--series-1)', 'fill-opacity': 0.8 }, g);
-        });
+        if (kind === 'comp') {                  // ... plus a 3-segment pulse
+          [[0, 9, '60'], [7, 9, '300'], [14, 9, '60']].forEach(function (pp, i) {
+            mk('rect', { x: x + 2 + pp[0] * 1.5, y: cy + 10, width: 7,
+              height: pp[1], rx: 1.2, fill: 'var(--series-1)',
+              'fill-opacity': i === 1 ? 0.45 : 0.85 }, g);
+          });
+        }
       }
       return g;
     }
@@ -490,22 +502,22 @@ options compare, and the horn arrangement this review recommends.</p>
     var rows = [
       { tag: 'A', name: 'One 20 dBi, facing down the travel',
         sub: 'what the notes chose', kind: 'axis', col: 'var(--critical)',
-        geo: 0.657, pn: 0.0050, pi: '42 µs', pw: '~1.1 W', fit: 'fail|no',
-        note: 'spread 20.9%' },
-      { tag: 'B', name: 'Two 15 dBi, left and right, 18° in',
-        sub: 'this review — better on both, same cost', kind: 'pair',
-        col: 'var(--good)', geo: 0.465, pn: 0.0050, pi: '40 µs', pw: '~1.0 W',
-        fit: 'pass|yes', note: 'spread 14.8%' },
-      { tag: 'C', name: 'Same two horns, composite pulse',
-        sub: 'no new hardware, a longer pulse', kind: 'comp',
-        col: 'var(--good)', geo: 0.069, pn: 0.0087, pi: '119–198 µs', pw: '~1.0 W',
-        fit: 'pass|yes', note: 'estimate, O(ε²)', est: true }
+        geo: 0.657, pn: 0.0050, pi: '42 µs', sp: '20.9%', fit: 'fail|no',
+        note: 'but no part fits' },
+      { tag: 'B', name: 'Two 15 dBi above, fired one at a time',
+        sub: 'this review — station ±12 cm, height 8 cm', kind: 'pair',
+        col: 'var(--good)', geo: 0.593, pn: 0.0050, pi: '77 µs', sp: '7.9%',
+        fit: 'pass|yes', note: 'worst atom' },
+      { tag: 'C', name: 'The same two, SCROFULOUS pulse',
+        sub: 'no new hardware — three phase steps', kind: 'comp',
+        col: 'var(--good)', geo: 0.150, pn: 0.0087, pi: '230 µs', sp: '7.9%',
+        fit: 'pass|yes', note: 'simulated, gate measure' }
     ];
     var ST = { pass: 'var(--good)', fail: 'var(--critical)' };
     var MARK = { pass: '✓', fail: '✕' };
-    var BOT = TOP + 2 * PITCH + BH + 6;
+    var BOT = TOP + 2 * PITCH + BH + 10;
 
-    txt(svg, BX, 32, 'rotation-angle error left on a π pulse (rad)', 'ax');
+    txt(svg, BX, 32, 'rotation-angle error at the worst atom (rad)', 'ax');
     COLS.forEach(function (c) { txt(svg, c.x, 32, c.t, 'ax', 'middle'); });
     [0, 0.2, 0.4, 0.6].forEach(function (t) {
       var x = BX + t / BMAX * BW;
@@ -513,37 +525,31 @@ options compare, and the horn arrangement this review recommends.</p>
         stroke: 'var(--grid)', 'stroke-width': 1 }, svg);
       txt(svg, x, BOT + 18, t.toFixed(1), 'ax', 'middle');
     });
-
     rows.forEach(function (d, i) {
       var y = TOP + i * PITCH, cy = y + TBH / 2;
-      mk('circle', { cx: 20, cy: cy, r: 11, fill: d.col, 'fill-opacity': 0.14,
+      mk('circle', { cx: 18, cy: cy, r: 11, fill: d.col, 'fill-opacity': 0.14,
         stroke: d.col, 'stroke-width': 1.3 }, svg);
-      txt(svg, 20, cy + 4, d.tag, 'dl', 'middle').setAttribute('fill', d.col);
+      txt(svg, 18, cy + 4, d.tag, 'dl', 'middle').setAttribute('fill', d.col);
       thumb(TBX, y, d.kind, d.col);
-      txt(svg, TBX + TBW + 12, cy - 5, d.name, 'dl').setAttribute('font-size', '11.5');
-      txt(svg, TBX + TBW + 12, cy + 10, d.sub, 'ax');
-      // the error itself, split into its two contributions
+      txt(svg, TBX + TBW + 10, cy - 5, d.name, 'dl').setAttribute('font-size', '11.5');
+      txt(svg, TBX + TBW + 10, cy + 10, d.sub, 'ax');
       [['geo', 1], ['pn', 2]].forEach(function (k) {
         var v = d[k[0]], w = Math.max(v / BMAX * BW, 2.5), r = Math.min(4, w / 2),
           yy = cy - BH / 2 + (k[1] === 1 ? 0 : BH / 2 + 2),
           hh = k[1] === 1 ? BH / 2 - 1 : BH / 2 - 3;
-        mk('path', { d: 'M' + BX + ',' + yy + ' H' + (BX + w - r) + ' Q' + (BX + w) + ',' +
-          yy + ' ' + (BX + w) + ',' + (yy + r) + ' V' + (yy + hh - r) + ' Q' + (BX + w) +
-          ',' + (yy + hh) + ' ' + (BX + w - r) + ',' + (yy + hh) + ' H' + BX + ' Z',
-          fill: 'var(--series-' + k[1] + ')',
-          'fill-opacity': d.est && k[1] === 1 ? 0.45 : 1,
-          stroke: d.est && k[1] === 1 ? 'var(--series-1)' : 'none',
-          'stroke-width': d.est && k[1] === 1 ? 1.5 : 0,
-          'stroke-dasharray': d.est && k[1] === 1 ? '5 3' : 'none' }, svg);
+        mk('path', { d: 'M' + BX + ',' + yy + ' H' + (BX + w - r) + ' Q' + (BX + w) +
+          ',' + yy + ' ' + (BX + w) + ',' + (yy + r) + ' V' + (yy + hh - r) + ' Q' +
+          (BX + w) + ',' + (yy + hh) + ' ' + (BX + w - r) + ',' + (yy + hh) + ' H' +
+          BX + ' Z', fill: 'var(--series-' + k[1] + ')' }, svg);
       });
       var bw = Math.max(d.geo / BMAX * BW, 2.5);
       var vl = txt(svg, BX + bw + 8, cy - 3, d.geo.toFixed(3) + ' rad', 'dl');
       vl.setAttribute('fill', 'var(--series-1)');
       hover(vl, '<b>' + d.name + '</b><br><span class="k">' + d.note + '</span><br>' +
-        'field spread ' + d.geo.toFixed(3) + ' rad<br>phase noise ' + d.pn.toFixed(4) + ' rad');
+        'intensity ' + d.geo.toFixed(3) + ' rad<br>phase noise ' + d.pn.toFixed(4) + ' rad');
       txt(svg, BX + bw + 8, cy + 11, d.note, 'ax');
       txt(svg, COLS[0].x, cy + 4, d.pi, 'dl', 'middle');
-      txt(svg, COLS[1].x, cy + 4, d.pw, 'dl', 'middle');
+      txt(svg, COLS[1].x, cy + 4, d.sp, 'dl', 'middle');
       var f = d.fit.split('|');
       mk('circle', { cx: COLS[2].x - 16, cy: cy, r: 8, fill: ST[f[0]],
         'fill-opacity': 0.2, stroke: ST[f[0]], 'stroke-width': 1.4 }, svg);
@@ -553,307 +559,331 @@ options compare, and the horn arrangement this review recommends.</p>
     });
     mk('line', { x1: BX, y1: TOP - 8, x2: BX, y2: BOT, stroke: 'var(--border-strong)',
       'stroke-width': 1 }, svg);
-    txt(svg, TBX, BOT + 42, 'Sketches are plan view, looking down; L and R mark which side of '
-      + 'the travel. Phase noise is Method A (−109 dBc/Hz) throughout.', 'ax');
+    txt(svg, TBX, BOT + 42, 'Sketches are side view. Option A is quoted from the notes’ own '
+      + 'RMS; B and C are the worst atom in this model, which is the harsher test.', 'ax');
   })();
 
-  /* ================= 3. two horns, in both views ================= */
+  /* ================= 3. the arrangement, and how it is driven ========= */
   (function () {
     var svg = S('f-array');
-    var CY = 90, GOOD = 'var(--good)';
 
-    /* ---- panel 1: looking along the travel, where left is left ---- */
-    (function () {
-      var CX = 162, R = 36, HL = 58, MOUTH = 44, OFF = 70;
-      txt(svg, 20, 20, 'Looking along the travel', 'dl').setAttribute('font-size', '12');
-      txt(svg, 20, 34, 'the transport runs into the page', 'ax');
-      hornAt(svg, CX - OFF, CY, 0, HL, MOUTH, 13, GOOD);
-      hornAt(svg, CX + OFF, CY, 180, HL, MOUTH, 13, GOOD);
-      cellEnd(svg, CX, CY, R);
-      [[-1], [1]].forEach(function (e) {
-        arrow(svg, CX + e[0] * (OFF - 3), CY, CX + e[0] * (R + 7), CY, GOOD, '5 4', 1.3);
-      });
-      arrow(svg, CX, CY - R - 6, CX, 50, 'var(--series-3)', null, 1.6);
-      txt(svg, CX + 7, 56, 'B₀', 'dl').setAttribute('fill', 'var(--series-3)');
-      txt(svg, CX - OFF - HL / 2, 140, 'LEFT', 'dl', 'middle').setAttribute('fill', GOOD);
-      txt(svg, CX + OFF + HL / 2, 140, 'RIGHT', 'dl', 'middle').setAttribute('fill', GOOD);
-      txt(svg, CX, 140, 'travel ⊗', 'ax', 'middle');
-      txt(svg, CX, 164, 'nothing above, nothing below —', 'ax', 'middle');
-      txt(svg, CX, 176, 'the array is exactly two horns', 'ax', 'middle');
-    })();
-
-    mk('line', { x1: 318, y1: 12, x2: 318, y2: 190, stroke: 'var(--border)',
+    // left: the geometry itself
+    txt(svg, 20, 20, 'Where they sit', 'dl').setAttribute('font-size', '12');
+    txt(svg, 20, 34, 'side view, to scale', 'ax');
+    sideScene(svg, { cx: 168, cy: 132, w: 104, station: 12, height: 8,
+      len: 44, mouth: 28, col: 'var(--good)', tag: true, b0: true });
+    [['station ±12 cm', 202], ['height 8 cm', 214], ['slant 14.4 cm', 226],
+     ['3 dB beam 29°', 238]].forEach(function (e) {
+      txt(svg, 20, e[1], e[0], 'ax');
+    });
+    mk('line', { x1: 318, y1: 12, x2: 318, y2: 250, stroke: 'var(--border)',
       'stroke-width': 1 }, svg);
 
-    /* ---- panel 2: looking down, where the 18° lives ---- */
-    (function () {
-      var X0 = 352, CW = 206, CX0 = 392, TGT = CX0 + CW / 2, D = 126;
-      var T = 18 * Math.PI / 180;
-      var MX = TGT + D * Math.cos(T), DY = D * Math.sin(T);
-      txt(svg, X0, 20, 'Looking down from above', 'dl').setAttribute('font-size', '12');
-      txt(svg, X0, 34, 'the same two horns — now the 18° is visible', 'ax');
-      // the cell axis, extended, so the angle has something to be measured from
-      mk('line', { x1: CX0 - 6, y1: CY, x2: MX + 30, y2: CY, stroke: 'var(--grid)',
-        'stroke-width': 1, 'stroke-dasharray': '2 4' }, svg);
-      var c = cell(svg, CX0, CY, CW, 44, 7, null);
-      [[-1, 'LEFT'], [1, 'RIGHT']].forEach(function (e) {
-        var my = CY + e[0] * DY;
-        mk('line', { x1: MX, y1: my, x2: TGT, y2: CY, stroke: GOOD,
-          'stroke-width': 1.4, 'stroke-dasharray': '5 4' }, svg);
-        hornAt(svg, MX, my, e[0] < 0 ? 180 - 18 : 180 + 18, 54, 34, 13, GOOD);
-        txt(svg, MX + 70, my + 4, e[1], 'dl', 'middle').setAttribute('fill', GOOD);
-        // the 18 deg is read at the horn, against a line parallel to the cell axis
-        mk('line', { x1: MX, y1: my, x2: MX - 46, y2: my, stroke: 'var(--text-tertiary)',
-          'stroke-width': 1, 'stroke-dasharray': '2 3' }, svg);
-        txt(svg, MX - 25, my - e[0] * 13, '18°', 'dl', 'middle')
-          .setAttribute('fill', 'var(--text-secondary)');
-        // both horns the same distance from the same atom
-        mk('line', { x1: MX, y1: my, x2: c.x0, y2: CY, stroke: 'var(--series-1)',
-          'stroke-width': 1, 'stroke-dasharray': '2 3' }, svg);
-      });
-      txt(svg, X0, 168, 'dotted: equal r from both horns, to every atom', 'ax')
-        .setAttribute('fill', 'var(--series-1)');
-      txt(svg, TGT, 142, '← 11 cm of transport →', 'ax', 'middle');
-    })();
+    // right: the three drive laws as Omega(x)
+    var PX = 390, PW = 420, PY = 54, PH = 150;
+    var lo = 0, hi = 13.5;
+    function px(xc) { return PX + (xc + 5.5) / 11 * PW; }
+    function py(v) { return PY + PH - (v - lo) / (hi - lo) * PH; }
+    txt(svg, 352, 20, 'How they are driven — Ω/2π across the travel',
+      'dl').setAttribute('font-size', '12');
+    txt(svg, 352, 34, 'same two horns, same power, three drive schemes', 'ax');
+    [0, 3, 6, 9, 12].forEach(function (v) {
+      mk('line', { x1: PX, y1: py(v), x2: PX + PW, y2: py(v), stroke: 'var(--grid)',
+        'stroke-width': 1 }, svg);
+      txt(svg, PX - 8, py(v) + 4, String(v), 'ax', 'end');
+    });
+    txt(svg, PX - 8, PY - 10, 'kHz', 'ax', 'end');
+    [-5.5, 0, 5.5].forEach(function (xc) {
+      txt(svg, px(xc), PY + PH + 18, (xc > 0 ? '+' : '') + xc, 'ax', 'middle');
+    });
+    txt(svg, PX + PW / 2, PY + PH + 34, 'position along the travel (cm)', 'ax', 'middle');
+    function curve(arr, col, dash, wid) {
+      var d = arr.map(function (v, i) {
+        return (i ? 'L' : 'M') + px(CX_CM[i]).toFixed(1) + ',' + py(v).toFixed(1);
+      }).join(' ');
+      return mk('path', { d: d, fill: 'none', stroke: col, 'stroke-width': wid || 2,
+        'stroke-dasharray': dash || 'none', 'stroke-linejoin': 'round' }, svg);
+    }
+    curve(C_COH, 'var(--critical)', null, 1.6);
+    curve(C_ONE, 'var(--text-tertiary)', '5 4', 1.6);
+    curve(C_SEQ, 'var(--good)', null, 2.6);
+    // mean line for the sequential case, to show how flat it is
+    mk('line', { x1: PX, y1: py(6.53), x2: PX + PW, y2: py(6.53),
+      stroke: 'var(--good)', 'stroke-width': 1, 'stroke-dasharray': '2 3',
+      'stroke-opacity': 0.6 }, svg);
+    var LEG = [
+      ['one horn alone', 'var(--text-tertiary)', '14.3% spread', 1],
+      ['both at once, one source', 'var(--critical)', '48.3% — fringes', 0],
+      ['one at a time, the switch', 'var(--good)', '7.9% — this one', 0]
+    ];
+    // one line under the axis: inside the plot it lands on the fringes, and
+    // below the axis label it runs into the table
+    LEG.forEach(function (e, i) {
+      var lx = PX + i * 142, y = PY + PH + 50;
+      mk('line', { x1: lx, y1: y - 4, x2: lx + 18, y2: y - 4, stroke: e[1],
+        'stroke-width': e[3] ? 1.6 : 2.4, 'stroke-dasharray': e[3] ? '5 4' : 'none' }, svg);
+      txt(svg, lx + 24, y, e[0], 'ax').setAttribute('fill', 'var(--text-secondary)');
+      txt(svg, lx + 24, y + 12, e[2], 'ax').setAttribute('fill', e[1]);
+    });
 
-    /* ---- the comparison, every constraint at once ---- */
+    // the comparison table
     var rows = [
-      { k: 'Field at the atoms', v: ['warn|11.80 kHz', 'pass|12.61 kHz'] },
-      { k: 'Spread across the travel', v: ['fail|20.9%', 'pass|14.8%'] },
-      { k: 'π time', v: ['pass|42 µs', 'pass|40 µs'] },
+      { k: 'Mean field at the atoms', v: ['warn|11.80 kHz', 'pass|6.53 kHz'] },
+      { k: 'Spread across the travel', v: ['fail|20.9%', 'pass|7.9%'] },
+      { k: 'π time at 1.1 W accepted', v: ['pass|42 µs', 'warn|77 µs'] },
       { k: 'Fits L<11 / W<4 / H<3.5 in', v: ['fail|no — 11.25 × 4.40', 'pass|yes — 5.2 × 2.5'] },
-      { k: 'Power per horn', v: ['warn|~1.1 W, one chain', 'pass|~1.0 W, 3 dB less total'] },
-      { k: 'Part exists and fits', v: ['fail|no', 'pass|yes'] }
+      { k: 'Two horns interfere?', v: ['pass|n/a, one horn', 'pass|no — fired separately'] },
+      { k: 'A part exists and fits', v: ['fail|no', 'pass|yes'] }
     ];
     var COL = { pass: 'var(--good)', fail: 'var(--critical)', warn: 'var(--warning)' };
     var MK2 = { pass: '✓', fail: '✕', warn: '!' };
-    var CX = [430, 672], TOP = 226;
-    mk('line', { x1: 20, y1: TOP - 30, x2: 840, y2: TOP - 30, stroke: 'var(--border)',
+    var CX2 = [430, 672], TOP = 300;
+    mk('line', { x1: 20, y1: TOP - 28, x2: 840, y2: TOP - 28, stroke: 'var(--border)',
       'stroke-width': 1 }, svg);
-    txt(svg, CX[0] - 80, TOP - 10, 'One 20 dBi, down the axis', 'dl')
+    txt(svg, CX2[0] - 80, TOP - 10, 'A  one 20 dBi, down the travel', 'dl')
       .setAttribute('fill', 'var(--critical)');
-    txt(svg, CX[1] - 80, TOP - 10, 'Two 15 dBi, left + right at 18°', 'dl')
-      .setAttribute('fill', GOOD);
+    txt(svg, CX2[1] - 80, TOP - 10, 'B  two 15 dBi above, one at a time', 'dl')
+      .setAttribute('fill', 'var(--good)');
     rows.forEach(function (r, i) {
-      var y = TOP + 12 + i * 20;
-      if (i < rows.length - 1) {
-        mk('line', { x1: 20, y1: y + 10, x2: 840, y2: y + 10, stroke: 'var(--border)',
-          'stroke-width': 1 }, svg);
-      }
-      txt(svg, 20, y + 4, r.k, 'axl');
+      var y = TOP + 8 + i * 15;
+      txt(svg, 20, y + 4, r.k, 'axl').setAttribute('font-size', '10.5');
       r.v.forEach(function (cl, j) {
-        var p = cl.split('|'), st = p[0], g = mk('g', {}, svg);
-        mk('circle', { cx: CX[j] - 72, cy: y, r: 7.5, fill: COL[st], 'fill-opacity': 0.2,
-          stroke: COL[st], 'stroke-width': 1.4 }, g);
-        txt(g, CX[j] - 72, y + 4, MK2[st], 'dl', 'middle').setAttribute('fill', COL[st]);
-        txt(g, CX[j] - 59, y + 4, p[1], 'dl').setAttribute('fill', COL[st]);
+        var pp = cl.split('|'), st = pp[0], g = mk('g', {}, svg);
+        mk('circle', { cx: CX2[j] - 72, cy: y, r: 6.5, fill: COL[st],
+          'fill-opacity': 0.2, stroke: COL[st], 'stroke-width': 1.3 }, g);
+        txt(g, CX2[j] - 72, y + 3.5, MK2[st], 'dl', 'middle')
+          .setAttribute('fill', COL[st]);
+        txt(g, CX2[j] - 61, y + 4, pp[1], 'dl').setAttribute('fill', COL[st]);
       });
     });
   })();
 
-  /* ================= 4. the error budget, on a log axis ================= */
+  /* ================= 4. the error budget ================= */
   (function () {
     var svg = S('f-budget');
-    var BX = 268, BW = 538, L0 = -4, L1 = 0.301, TOP = 64, PITCH = 48;
+    var BX = 276, BW = 528, L0 = -3.2, L1 = 0.1, TOP = 64, PITCH = 50;
     function px(v) { return BX + (Math.log(v) / Math.LN10 - L0) / (L1 - L0) * BW; }
     var rows = [
-      { k: 'Rabi intensity error', s: 'field spread across the 11 cm travel',
-        bare: 0.4650, corr: 0.0688, col: 'var(--series-1)',
-        cl: 'first order cancelled by a composite pulse → O(ε²)' },
-      { k: 'Drive phase error', s: 'synthesizer phase noise, Method A, 1 kHz–1 MHz',
-        bare: 0.00502, corr: 0.00869, col: 'var(--series-2)', up: true,
-        cl: 'costs nothing on a bare π pulse; enters as relative phase between segments' },
-      { k: 'B₀ detuning error', s: '1 mG drift at 1 G, second-order Zeeman',
-        bare: 0.000136, corr: null, col: 'var(--series-3)',
-        cl: 'the clock transition is first-order field insensitive' },
-      { k: 'Polarization projection', s: 'only if B₀ lies along the transport',
-        bare: 0.9142, corr: null, col: 'var(--critical)', sep: true,
-        cl: 'no pulse sequence removes this — it is set by the coils' }
+      { k: 'Rabi intensity error', s: 'worst atom, 7.9% RMS spread across the travel',
+        col: 'var(--series-1)',
+        pts: [[0.5933, 'bare π, 77 µs'], [0.1503, 'SCROFULOUS, 230 µs'],
+              [0.0402, 'BB1, 383 µs']] },
+      { k: 'Drive phase error', s: 'phase noise, Method A, 1 kHz–1 MHz, flat fill',
+        col: 'var(--series-2)', tight: true,
+        note: 'rises as √(segments): ×1.7 for SCROFULOUS, ×2.2 for BB1',
+        pts: [[0.0050, 'bare π'], [0.0087, 'in 3 segments'], [0.0112, 'in 5 segments']] },
+      { k: 'B₀ detuning error', s: 'coil drift at 5 G — 4.27 kHz/G, Ω/2π = 6.5 kHz',
+        col: 'var(--series-3)',
+        pts: [[0.00131, '1 mG'], [0.0131, '10 mG'], [0.1309, '100 mG']] }
     ];
-    var BOT = TOP + rows.length * PITCH - 10;
-    [1e-4, 1e-3, 1e-2, 1e-1, 1].forEach(function (t) {
+    var BOT = TOP + rows.length * PITCH - 12;
+    [1e-3, 1e-2, 1e-1, 1].forEach(function (t) {
       var x = px(t);
-      mk('line', { x1: x, y1: TOP - 20, x2: x, y2: BOT + 4, stroke: 'var(--grid)',
+      mk('line', { x1: x, y1: TOP - 22, x2: x, y2: BOT + 4, stroke: 'var(--grid)',
         'stroke-width': 1 }, svg);
       txt(svg, x, BOT + 22, t >= 1 ? '1' : String(t), 'ax', 'middle');
     });
-    txt(svg, BX, 30, 'equivalent rotation-angle error on a π pulse (rad, log scale)', 'ax');
-
-    // the line where the gate reaches 99.9%
+    txt(svg, BX, 30, 'rotation-angle error on a π pulse (rad, log scale)', 'ax');
     var thr = 0.0633, tx = px(thr);
-    mk('line', { x1: tx, y1: TOP - 20, x2: tx, y2: BOT + 4, stroke: 'var(--text-secondary)',
-      'stroke-width': 1.3, 'stroke-dasharray': '4 3' }, svg);
-    txt(svg, tx + 5, TOP - 26, '99.9% fidelity', 'ax').setAttribute('fill',
-      'var(--text-secondary)');
+    mk('line', { x1: tx, y1: TOP - 22, x2: tx, y2: BOT + 4,
+      stroke: 'var(--text-secondary)', 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }, svg);
+    txt(svg, tx + 5, TOP - 40, '99.9% fidelity', 'ax')
+      .setAttribute('fill', 'var(--text-secondary)');
 
     rows.forEach(function (d, i) {
       var y = TOP + i * PITCH;
-      if (d.sep) {
-        mk('line', { x1: 20, y1: y - 13, x2: 840, y2: y - 13, stroke: 'var(--border)',
-          'stroke-width': 1 }, svg);
-      }
       txt(svg, 20, y - 2, d.k, 'dl').setAttribute('font-size', '11.5');
       txt(svg, 20, y + 12, d.s, 'ax');
-      var x1 = px(d.bare);
-      if (d.corr) {
-        var x2 = px(d.corr);
-        arrow(svg, x1 + (x2 > x1 ? 9 : -9), y, x2 + (x2 > x1 ? -11 : 11), y, d.col, null, 1.6);
-      }
-      // hollow = bare pulse, filled = corrected
-      var g1 = mk('circle', { cx: x1, cy: y, r: 7, fill: 'var(--surface-1)',
-        stroke: d.col, 'stroke-width': 2.2 }, svg);
-      hover(g1, '<b>' + d.k + '</b><br><span class="k">bare π pulse</span><br>' +
-        d.bare.toFixed(5) + ' rad<br>' + d.s);
-      if (d.corr) {
-        var g2 = mk('circle', { cx: px(d.corr), cy: y, r: 7, fill: d.col }, svg);
-        hover(g2, '<b>' + d.k + '</b><br><span class="k">under I/Q control</span><br>' +
-          d.corr.toFixed(5) + ' rad<br>' + d.cl);
-        // each value beside its own dot, on the side away from the other
-        var xc = px(d.corr), right = xc > x1;
-        txt(svg, xc + (right ? 13 : -13), y + 4, d.corr.toFixed(4) + ' rad', 'dl',
-          right ? 'start' : 'end').setAttribute('fill', d.col);
-        txt(svg, x1 + (right ? -13 : 13), y + 4, d.bare.toFixed(4), 'ax',
-          right ? 'end' : 'start');
-      } else {
-        txt(svg, x1 + 13, y + 4, d.bare < 0.001 ? d.bare.toExponential(1) + ' rad'
-          : d.bare.toFixed(4) + ' rad', 'dl').setAttribute('fill', d.col);
-      }
-      txt(svg, 20, y + 24, d.cl, 'ax').setAttribute('fill', 'var(--text-tertiary)');
-    });
-    txt(svg, 20, BOT + 46, 'Hollow = bare π pulse. Filled = the same channel under I/Q '
-      + 'control. Phase noise is integrated with L(f) filled flat across the band, which '
-      + 'overestimates it;', 'ax');
-    txt(svg, 20, BOT + 60, 'the detuning row assumes a 1 mG drift and scales linearly in '
-      + 'both B₀ and the drift. Numbers from scripts/gate_errors.py.', 'ax');
-  })();
-
-  /* ================= 5. what the correction costs ================= */
-  (function () {
-    var svg = S('f-cost');
-    var BX = 220, BW = 440, TMAX = 220, TOP = 56, PITCH = 52, BH = 26;
-    function px(t) { return BX + t / TMAX * BW; }
-    var rows = [
-      { k: 'Bare π pulse', s: 'one segment, no correction', t0: 0, t1: 40,
-        seg: 1, err: 0.465, verdict: 'fail|7.4× over the line', col: 'var(--series-2)' },
-      { k: 'SCROFULOUS, 3 segments', s: 'amplitude error cancelled to first order',
-        t0: 0, t1: 198, lo: 119, seg: 3, err: 0.0688,
-        verdict: 'pass|lands on 99.9%', col: 'var(--series-1)' },
-      { k: 'Time-optimal shaping', s: 'same suppression, shorter — not yet computed',
-        t0: 0, t1: 112, seg: 0, err: null, verdict: 'open|needs the π time first',
-        col: 'var(--text-tertiary)', est: true, qm: true }
-    ];
-    var ST = { pass: 'var(--good)', fail: 'var(--critical)', open: 'var(--warning)' };
-    var MARK = { pass: '✓', fail: '✕', open: '?' };
-    var BOT = TOP + rows.length * PITCH - PITCH + BH + 8;
-    [0, 50, 100, 150, 200].forEach(function (t) {
-      var x = px(t);
-      if (t > 0) mk('line', { x1: x, y1: TOP - 10, x2: x, y2: BOT, stroke: 'var(--grid)',
-        'stroke-width': 1 }, svg);
-      txt(svg, x, BOT + 17, String(t), 'ax', 'middle');
-    });
-    txt(svg, BX + BW / 2, BOT + 32, 'pulse length (µs)', 'ax', 'middle');
-    txt(svg, BX, 30, 'how long the pulse has to be', 'ax');
-    txt(svg, 700, 30, 'error it leaves', 'ax');
-
-    rows.forEach(function (d, i) {
-      var y = TOP + i * PITCH;
-      txt(svg, 20, y + 10, d.k, 'dl').setAttribute('font-size', '11.5');
-      txt(svg, 20, y + 24, d.s, 'ax');
-      var x0 = px(d.t0), x1 = px(d.t1), solid = px(d.lo || d.t1);
-      // the 3-5x range: solid to its lower end, dashed outline across the range
-      mk('rect', { x: x0, y: y, width: solid - x0, height: BH, rx: 4, fill: d.col,
-        'fill-opacity': d.est ? 0.16 : 0.85,
-        stroke: d.est ? d.col : 'none', 'stroke-width': d.est ? 1.5 : 0,
-        'stroke-dasharray': d.est ? '5 3' : 'none' }, svg);
-      if (d.lo) {
-        mk('rect', { x: solid, y: y, width: x1 - solid, height: BH, rx: 4,
-          fill: d.col, 'fill-opacity': 0.22, stroke: d.col, 'stroke-width': 1.4,
-          'stroke-dasharray': '5 3' }, svg);
-      }
-      if (d.seg > 1) {                  // show it really is segments
-        for (var k = 1; k < d.seg; k++) {
-          var xs = x0 + (solid - x0) * k / d.seg;
-          mk('line', { x1: xs, y1: y + 2, x2: xs, y2: y + BH - 2,
-            stroke: 'var(--surface-1)', 'stroke-width': 2 }, svg);
+      // connect the three states of this channel
+      mk('line', { x1: px(d.pts[0][0]), y1: y, x2: px(d.pts[2][0]), y2: y,
+        stroke: d.col, 'stroke-width': 1.4, 'stroke-opacity': 0.45 }, svg);
+      d.pts.forEach(function (pt, j) {
+        var c = mk('circle', { cx: px(pt[0]), cy: y, r: 7,
+          fill: j === 0 ? 'var(--surface-1)' : d.col, stroke: d.col,
+          'stroke-width': j === 0 ? 2.2 : 0,
+          'fill-opacity': j === 1 ? 0.55 : 1 }, svg);
+        hover(c, '<b>' + d.k + '</b><br><span class="k">' + pt[1] + '</span><br>' +
+          pt[0].toFixed(4) + ' rad');
+        // on a log axis a tight row's three dots are a few px apart, so
+        // labelling each one just overprints; that row gets one note instead
+        if (!d.tight) {
+          txt(svg, px(pt[0]), y - 13, pt[1], 'ax', 'middle')
+            .setAttribute('font-size', '9');
+          if (j !== 1) {
+            txt(svg, px(pt[0]) + (j === 0 ? 12 : -12), y + 22,
+              pt[0] < 0.01 ? pt[0].toExponential(1) : pt[0].toFixed(4),
+              'ax', j === 0 ? 'start' : 'end').setAttribute('fill', d.col);
+          }
         }
+      });
+      if (d.tight) {
+        txt(svg, px(d.pts[2][0]) + 14, y + 4, d.pts[0][0].toFixed(4) + ' → '
+          + d.pts[2][0].toFixed(4) + ' rad', 'dl').setAttribute('fill', d.col);
+        txt(svg, px(d.pts[2][0]) + 14, y + 18, d.note, 'ax');
       }
-      if (d.qm) txt(svg, (x0 + x1) / 2, y + 18, '?', 'dl', 'middle')
-        .setAttribute('fill', 'var(--text-secondary)');
-      txt(svg, x1 + 8, y + 17, d.qm ? 'shorter — by how much is the question'
-        : (d.lo ? d.lo + '–' + d.t1 + ' µs' : d.t1 + ' µs'), 'dl')
-        .setAttribute('fill', d.col);
-      var v = d.verdict.split('|');
-      mk('circle', { cx: 706, cy: y + 13, r: 8, fill: ST[v[0]], 'fill-opacity': 0.2,
-        stroke: ST[v[0]], 'stroke-width': 1.4 }, svg);
-      txt(svg, 706, y + 17, MARK[v[0]], 'dl', 'middle').setAttribute('fill', ST[v[0]]);
-      txt(svg, 720, y + 11, d.err === null ? '—' : d.err.toFixed(4) + ' rad', 'dl')
-        .setAttribute('fill', ST[v[0]]);
-      txt(svg, 720, y + 24, v[1], 'ax');
     });
-    txt(svg, 20, BOT + 52, 'The transport time and the coherence time are the two ceilings '
-      + 'this has to fit under, and neither is written down anywhere in the notes. That is '
-      + 'what makes', 'ax');
-    txt(svg, 20, BOT + 66, 'the required π time the one number still blocking the design: it '
-      + 'sets the amplifier, and it decides whether option C is affordable at all.', 'ax');
+    txt(svg, 20, BOT + 48, 'Hollow = bare π pulse, half-filled = SCROFULOUS (3 segments), '
+      + 'filled = BB1 (5 segments). The detuning row is drift only:', 'ax');
+    txt(svg, 20, BOT + 62, 'THE DRIVE IS ASSUMED EXACTLY ON RESONANCE. A static calibration '
+      + 'error, a missing 10.69 kHz Zeeman correction or a trap light shift would each add', 'ax')
+      .setAttribute('fill', 'var(--critical)');
+    txt(svg, 20, BOT + 76, 'directly to this row and none is modelled. Numbers from '
+      + 'scripts/composite_pulse.py and horn-array/scripts/side_view.py.', 'ax');
   })();
 
-  /* ================= A. the coil configuration ================= */
+  /* ================= 5. the composite pulse ================= */
   (function () {
-    var svg = S('f-coil');
-    var GOOD = 'var(--good)', BAD = 'var(--critical)', B0C = 'var(--series-3)';
+    var svg = S('f-comp');
 
-    /* left: B_0 vertical, horns beside the cell -- seen end-on */
-    (function () {
-      var CX = 196, CY = 104, R = 34, OFF = 68, HL = 54;
-      txt(svg, 20, 22, 'B₀ vertical, horns beside the cell', 'dl')
-        .setAttribute('fill', GOOD);
-      txt(svg, 20, 36, 'looking along the travel', 'ax');
-      hornAt(svg, CX - OFF, CY, 0, HL, 40, 12, GOOD);
-      cellEnd(svg, CX, CY, R);
-      arrow(svg, CX - OFF + 2, CY, CX - R - 8, CY, 'var(--text-secondary)', '5 4', 1.3);
-      txt(svg, CX - OFF / 2 - 12, CY - 8, 'k', 'dl').setAttribute('fill',
-        'var(--text-secondary)');
-      arrow(svg, CX, CY - R - 4, CX, 58, B0C, null, 1.7);
-      txt(svg, CX + 8, 64, 'B₀', 'dl').setAttribute('fill', B0C);
-      // B_mw is transverse to k, so its vertical component lies along B_0
-      arrow(svg, CX + R + 22, CY + 26, CX + R + 22, CY - 26, GOOD, null, 1.7);
-      txt(svg, CX + R + 30, CY - 22, 'Bmw along B₀', 'dl').setAttribute('fill', GOOD);
-      txt(svg, 20, 172, 'k stays ⊥ B₀ at every atom, so Bmw lies along B₀', 'axl');
-      txt(svg, 20, 190, 'projection  =  1.000  everywhere', 'dl')
-        .setAttribute('fill', GOOD);
-      txt(svg, 20, 210, 'It contributes nothing to the spread — and it is', 'ax');
-      txt(svg, 20, 222, 'the only configuration for which that is true.', 'ax');
-    })();
-
-    mk('line', { x1: 430, y1: 12, x2: 430, y2: 232, stroke: 'var(--border)',
+    /* --- left: the sequence itself --- */
+    txt(svg, 20, 20, 'SCROFULOUS, drawn', 'dl').setAttribute('font-size', '12');
+    txt(svg, 20, 34, 'three π pulses; only the drive phase changes', 'ax');
+    var SX = 26, SW = 78, SY = 54, SH = 34;
+    [['π', '60°', 0.85], ['π', '300°', 0.45], ['π', '60°', 0.85]].forEach(function (e, i) {
+      var x = SX + i * (SW + 8);
+      mk('rect', { x: x, y: SY, width: SW, height: SH, rx: 5,
+        fill: 'var(--series-1)', 'fill-opacity': e[2] }, svg);
+      txt(svg, x + SW / 2, SY + 22, e[0], 'dl', 'middle')
+        .setAttribute('fill', 'var(--surface-1)');
+      txt(svg, x + SW / 2, SY + SH + 16, 'phase ' + e[1], 'ax', 'middle');
+    });
+    txt(svg, SX, SY + SH + 40, 'Three π rotations are one π rotation (3π ≡ π).',
+      'ax');
+    txt(svg, SX, SY + SH + 54, 'Tipping the middle one’s phase keeps that true', 'ax');
+    txt(svg, SX, SY + SH + 68, 'while making the three over/under-rotation', 'ax');
+    txt(svg, SX, SY + SH + 82, 'sensitivities cancel to first order.', 'ax');
+    txt(svg, SX, SY + SH + 106, 'Costs 3× the length. BB1 does the same to', 'ax');
+    txt(svg, SX, SY + SH + 120, 'second order in five segments, for 5×.', 'ax');
+    mk('line', { x1: 318, y1: 12, x2: 318, y2: 290, stroke: 'var(--border)',
       'stroke-width': 1 }, svg);
 
-    /* right: B_0 along the transport, horn on the axis -- seen in plan */
-    (function () {
-      var X0 = 462, CX0 = 560, CW = 180, CY = 104;
-      txt(svg, X0, 22, 'B₀ along the transport, horn on the axis', 'dl')
-        .setAttribute('fill', BAD);
-      txt(svg, X0, 36, 'looking down from above', 'ax');
-      cell(svg, CX0, CY, CW, 40, 7, null);
-      hornAt(svg, CX0 - 16, CY, 0, 54, 40, 12, BAD);
-      arrow(svg, CX0 - 14, CY, CX0 + 24, CY, 'var(--text-secondary)', '5 4', 1.3);
-      txt(svg, CX0 + 4, CY - 9, 'k', 'dl').setAttribute('fill', 'var(--text-secondary)');
-      arrow(svg, CX0 + 40, CY + 44, CX0 + CW - 10, CY + 44, B0C, null, 1.7);
-      txt(svg, CX0 + CW - 6, CY + 48, 'B₀', 'dl').setAttribute('fill', B0C);
-      // B_mw transverse to k, hence perpendicular to B_0
-      arrow(svg, CX0 + 72, CY - 6, CX0 + 72, CY - 44, BAD, null, 1.7);
-      txt(svg, CX0 + 78, CY - 40, 'B', 'dl').setAttribute('fill', BAD);
-      txt(svg, CX0 + 84, CY - 36, 'mw', 'ax').setAttribute('fill', BAD);
-      txt(svg, CX0 + 78, CY - 26, '⊥ B₀', 'ax').setAttribute('fill', BAD);
-      txt(svg, X0, 172, 'k along B₀, so Bmw is ⊥ B₀ — nothing drives the atom', 'axl');
-      txt(svg, X0, 190, 'projection  =  0.000  on the axis', 'dl').setAttribute('fill', BAD);
-      txt(svg, X0, 210, 'Angle the horn and it climbs to sin θ, but then it', 'ax');
-      txt(svg, X0, 222, 'varies 29.1% across the travel — the largest term', 'ax');
-      txt(svg, X0, 234, 'in figure 4, and no pulse sequence touches it.', 'ax');
-    })();
+    /* --- right: the simulated scaling --- */
+    var PX = 372, PW = 400, PY = 58, PH = 190;
+    var EX0 = -2, EX1 = -0.4;                 // log10 eps
+    var EY0 = -11, EY1 = 0;                   // log10 infidelity
+    function ex(e) { return PX + (Math.log(e) / Math.LN10 - EX0) / (EX1 - EX0) * PW; }
+    function ey(f) { return PY + PH - (Math.log(f) / Math.LN10 - EY0) / (EY1 - EY0) * PH; }
+    txt(svg, 334, 20, 'What the simulation gives', 'dl').setAttribute('font-size', '12');
+    txt(svg, 334, 34, 'gate infidelity vs fractional amplitude error, explicit propagators', 'ax');
+    [-10, -8, -6, -4, -2, 0].forEach(function (p) {
+      mk('line', { x1: PX, y1: ey(Math.pow(10, p)), x2: PX + PW, y2: ey(Math.pow(10, p)),
+        stroke: 'var(--grid)', 'stroke-width': 1 }, svg);
+      txt(svg, PX - 7, ey(Math.pow(10, p)) + 4, '1e' + p, 'ax', 'end');
+    });
+    [0.01, 0.02, 0.05, 0.1, 0.2, 0.3].forEach(function (e) {
+      txt(svg, ex(e), PY + PH + 17, String(e), 'ax', 'middle');
+    });
+    txt(svg, PX + PW / 2, PY + PH + 33, 'fractional amplitude error ε', 'ax', 'middle');
+    // eps^n reference lines through the measured points
+    var SIM = {
+      'bare π': { c: 'var(--series-2)', n: 2, at: [0.01, 2.467e-4] },
+      'SCROFULOUS': { c: 'var(--series-1)', n: 4, at: [0.01, 4.566e-8] },
+      'BB1': { c: 'var(--series-3)', n: 6, at: [0.01, 9.387e-12] }
+    };
+    Object.keys(SIM).forEach(function (k, i) {
+      var S0 = SIM[k], e0 = S0.at[0], f0 = S0.at[1];
+      var d = [];
+      for (var e = 0.01; e <= 0.305; e *= 1.08) {
+        d.push((d.length ? 'L' : 'M') + ex(e).toFixed(1) + ',' +
+          ey(f0 * Math.pow(e / e0, S0.n)).toFixed(1));
+      }
+      mk('path', { d: d.join(' '), fill: 'none', stroke: S0.c, 'stroke-width': 2.2 }, svg);
+      txt(svg, ex(e0) + 6, ey(f0) - 7, k + '   ε^' + S0.n, 'dl')
+        .setAttribute('fill', S0.c);
+    });
+    // the array's own eps band
+    var e1 = 0.0795, e2 = 0.1889;
+    mk('rect', { x: ex(e1), y: PY, width: ex(e2) - ex(e1), height: PH,
+      fill: 'var(--text-tertiary)', 'fill-opacity': 0.1 }, svg);
+    txt(svg, (ex(e1) + ex(e2)) / 2, PY - 8, 'this array: RMS 7.9% → worst 18.9%',
+      'ax', 'middle');
+    mk('line', { x1: 20, y1: PY + PH + 46, x2: 840, y2: PY + PH + 46,
+      stroke: 'var(--border)', 'stroke-width': 1 }, svg);
+    txt(svg, 20, PY + PH + 66, 'Slopes fitted between ε = 0.01 and 0.02, not quoted from the '
+      + 'papers: bare ε^2.00, SCROFULOUS ε^4.00, BB1 ε^6.00 on the gate measure.', 'ax');
+    txt(svg, 20, PY + PH + 80, 'On the POPULATION measure SCROFULOUS reads ε^6.00 instead — a π '
+      + 'pulse driven from a pole is blind to part of the residual, so a single gate', 'ax');
+    txt(svg, 20, PY + PH + 94, 'characterised by counting atoms looks two orders better than the '
+      + 'same pulse sitting inside a longer sequence. Both are reported.', 'ax');
   })();
 
-  /* ================= B. drive chains (appendix) ================= */
+  /* ================= B. the coil configuration ================= */
+  (function () {
+    var svg = S('f-coil');
+    var GOOD = 'var(--good)', B0C = 'var(--series-3)';
+
+    /* left: why the projection is exactly 1 */
+    txt(svg, 20, 20, 'Why polarization stops being a question', 'dl')
+      .setAttribute('font-size', '12');
+    txt(svg, 20, 34, 'side view; B₀ points out of the page', 'ax');
+    var cx = 180, cy = 134, w = 96, sc = w / 11;
+    mk('rect', { x: cx - w / 2 - 8, y: cy - 8, width: w + 16, height: 16, rx: 8,
+      fill: 'var(--glass)', stroke: 'var(--glass-edge)', 'stroke-width': 1.3 }, svg);
+    for (var k = 0; k < 7; k++) {
+      mk('circle', { cx: cx - w / 2 + k * w / 6, cy: cy, r: 2.2,
+        fill: 'var(--text-primary)' }, svg);
+    }
+    [1, -1].forEach(function (sg) {
+      var hx = cx + sg * 12 * sc, hy = cy - 8 * sc;
+      mk('line', { x1: hx, y1: hy, x2: cx, y2: cy, stroke: 'var(--text-secondary)',
+        'stroke-width': 1.2, 'stroke-dasharray': '5 4' }, svg);
+      hornAt(svg, hx, hy, Math.atan2(cy - hy, cx - hx) * 180 / Math.PI, 44, 28, 11, GOOD);
+      txt(svg, hx + sg * 30, hy - 20, 'k', 'dl', 'middle')
+        .setAttribute('fill', 'var(--text-secondary)');
+    });
+    // B_0 and B_mw, both out of the page, drawn as circled dots
+    [[cx, cy + 40, 'B₀', B0C], [cx + 62, cy + 40, 'Bmw', GOOD]].forEach(function (e) {
+      mk('circle', { cx: e[0], cy: e[1], r: 9, fill: 'var(--surface-1)',
+        stroke: e[3], 'stroke-width': 1.8 }, svg);
+      mk('circle', { cx: e[0], cy: e[1], r: 2.4, fill: e[3] }, svg);
+      txt(svg, e[0], e[1] + 24, e[2], 'dl', 'middle').setAttribute('fill', e[3]);
+    });
+    txt(svg, cx - 26, cy + 38, 'both out of', 'ax', 'end');
+    txt(svg, cx - 26, cy + 50, 'the page', 'ax', 'end');
+    [['Every horn and every atom lie in this plane, so every k', 214],
+     ['does too. B₀ is perpendicular to the plane, and a horn’s', 226],
+     ['B field is perpendicular to its own k — so rolling each', 238],
+     ['horn until that field points out of the page puts it', 250],
+     ['exactly along B₀, for every atom, at every angle.', 262]].forEach(function (e) {
+      txt(svg, 20, e[1], e[0], 'ax');
+    });
+    txt(svg, 20, 286, 'projection  =  1.0000  everywhere, by construction', 'dl')
+      .setAttribute('fill', GOOD);
+    txt(svg, 20, 304, 'Mounting: WR-90 broad wall vertical in this view.', 'ax');
+    mk('line', { x1: 398, y1: 12, x2: 398, y2: 300, stroke: 'var(--border)',
+      'stroke-width': 1 }, svg);
+
+    /* right: what the 5 G itself decides */
+    txt(svg, 428, 20, 'What the 5 G itself decides', 'dl').setAttribute('font-size', '12');
+    txt(svg, 428, 34, 'three consequences, two of them wanted', 'ax');
+    var ROWS = [
+      ['Drive frequency', '9.192631770 GHz + 10.69 kHz', 'ok',
+       'second-order Zeeman, 427.45 Hz/G² × 25 G². That is 1.6× the Rabi',
+       'frequency: it belongs in the synthesizer, not in a later surprise.'],
+      ['Drift sensitivity', '4.27 kHz per gauss', 'warn',
+       '5× the slope at 1 G. 10 mG → 0.013 rad; 100 mG → 0.131 rad, which',
+       'is the whole composite-pulse gain. Coils need ~1 part in 10³.'],
+      ['Spectral isolation', 'm_F = ±1 lines 3.50 MHz away', 'ok',
+       '536× the Rabi frequency, so leakage goes as (Ω/2Δ)² = 8.7e−7.',
+       'At 0.5 G it would be 8.7e−4 — this is why the bias is large.']
+    ];
+    var COL = { ok: GOOD, warn: 'var(--warning)' };
+    var MARK = { ok: '✓', warn: '!' };
+    ROWS.forEach(function (r, i) {
+      var y = 68 + i * 78;
+      mk('circle', { cx: 438, cy: y + 4, r: 8, fill: COL[r[2]], 'fill-opacity': 0.2,
+        stroke: COL[r[2]], 'stroke-width': 1.4 }, svg);
+      txt(svg, 438, y + 8, MARK[r[2]], 'dl', 'middle').setAttribute('fill', COL[r[2]]);
+      txt(svg, 454, y + 8, r[0], 'dl').setAttribute('font-size', '11.5');
+      txt(svg, 596, y + 8, r[1], 'dl').setAttribute('fill', COL[r[2]]);
+      txt(svg, 454, y + 26, r[3], 'ax');
+      txt(svg, 454, y + 40, r[4], 'ax');
+      if (i < 2) mk('line', { x1: 428, y1: y + 54, x2: 840, y2: y + 54,
+        stroke: 'var(--border)', 'stroke-width': 1 }, svg);
+    });
+  })();
+
+  /* ================= A. drive chains (appendix) ================= */
   (function () {
     var svg = S('f-chain'), W = 90, GAP = 16, X = 20, H = 42;
     function centreOf(i) { return X + i * (W + GAP) + W / 2; }

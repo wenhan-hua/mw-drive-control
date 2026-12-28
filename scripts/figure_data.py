@@ -6,12 +6,14 @@ Nothing here is new physics; it restates geometry_check.py / error_budget.py in
 the exact form the figures consume (normalised field curves, Rayleigh bars,
 footprint rectangles). Run it if a figure looks wrong.
 
-The first four blocks predate the 2026-12-26 restructure: the near-field and
-envelope figures were cut from the summary, but the numbers are still cited from
+The first blocks predate the restructure: the near-field and envelope figures
+were cut from the summary, but the numbers are still cited from
 docs/horn-geometry.md, so they are kept here rather than deleted. The blocks
-labelled "Fig 2" onwards match the figures the summary now carries. Figures 4
-and 5 -- the error budget and what the correction costs -- come from
-gate_errors.py instead.
+labelled "Fig 2" onwards match the figures the summary now carries. Figures 3-5
+-- the array geometry, the error budget and the composite pulse -- are computed
+in horn-array/scripts/side_view.py and scripts/composite_pulse.py; this file
+restates their headline numbers so a figure can be checked without re-running
+them.
 """
 import math
 
@@ -78,31 +80,45 @@ print("  A pulse timed for the mean leaves the ends short and long by these")
 print("  factors; the flip probability of a rotation by angle T is sin^2(T/2).")
 
 print("\nFig 2 -- the three options, each as a pi-rotation angle error")
-print(f"  {'option':>44}{'spread':>9}{'rad':>9}")
-for lbl, eps in (("A  1 x 20 dBi on the cell axis (the notes)", 0.209),
-                 ("B  2 x 15 dBi, left + right at 18 deg", 0.148)):
-    print(f"  {lbl:>44}{eps*100:>8.1f}%{eps*math.pi:>9.3f}")
-EPS_B = 0.148
-print(f"  {'C  B plus composite pulses, O(eps^2) estimate':>44}"
-      f"{'':>9}{EPS_B**2*math.pi:>9.3f}")
-print(f"  {'phase noise, Method A (all three options)':>44}{'':>9}{0.0050:>9.4f}")
-print(f"  {'phase noise, Method B, for comparison':>44}{'':>9}{0.0259:>9.4f}")
-print("  Option C cancels the first-order amplitude error, so the leading")
-print("  residual goes as eps^2 -- an estimate, not a simulated result.")
-print("  Uncosted, and absent from the figure's bars: if B_0 lies along the")
-print(f"  transport the polarization projection adds {0.291*math.pi:.3f} rad, larger than")
-print("  any bar shown.  See horn-array/outputs/sweep.txt, sections 5 and 6.")
-print("  Spread figures: horn-array/outputs/sweep.txt, sections 7 and 8.")
+print("  Bars are the error at the WORST atom, not the RMS, so that the three")
+print("  are comparable with the composite-pulse rows below.")
+print(f"  {'option':>46}{'spread':>9}{'rad':>9}")
+for lbl, spread, rad in (
+        ("A  1 x 20 dBi down the travel axis (the notes)", 0.209, 0.657),
+        ("B  2 x 15 dBi above, fired one at a time", 0.079, 0.593),
+        ("C  the same two, SCROFULOUS composite pulse", 0.079, 0.150)):
+    print(f"  {lbl:>46}{spread*100:>8.1f}%{rad:>9.3f}")
+print(f"  {'phase noise, Method A (all three options)':>46}{'':>9}{0.0050:>9.4f}")
+print(f"  {'phase noise, Method B, for comparison':>46}{'':>9}{0.0259:>9.4f}")
+print(f"  {'B_0 detuning, 100 mG of coil drift at 5 G':>46}{'':>9}{0.1309:>9.4f}")
+print("  A and B are eps*pi at the worst atom (eps = -0.209 and -0.189); C is")
+print("  2*arcsin(sqrt(gate infidelity)) from the simulation, which returns")
+print("  exactly eps*pi for a bare pulse, so the three are on one scale.")
+print("  Polarization is NOT a bar: every horn and every atom lies in the")
+print("  side-view plane and B_0 is perpendicular to it, so rolling each horn")
+print("  puts B_mw exactly along B_0 at every atom -- projection 1.0000, no")
+print("  position dependence, no budget term.  It is a mounting instruction.")
+print("  Spreads: horn-array/outputs/side-view.txt, section 3.")
+print("  Composite-pulse rows: outputs/composite-pulse.txt, sections 3 and 4.")
 print("  Phase noise: error_budget.py in this project.")
 
-print("\nFig 3 -- one 20 dBi horn against two 15 dBi horns, left and right, 16 cm")
-print(f"  {'configuration':>34}{'mean':>10}{'RMS':>8}{'pi time':>10}{'fits':>9}")
-for name, mean_khz, r, fits in (
-        ("1 x 20 dBi, theta = 0", 11.80, 0.209, "no: L+W"),
-        ("2 x 15 dBi, either side at 18 deg", 12.61, 0.148, "yes")):
-    print(f"  {name:>34}{mean_khz:>9.2f}k{r*100:>7.1f}%"
-          f"{1e3/(2*mean_khz):>9.0f}us{fits:>9}")
-print("  Horns on one x-station add in amplitude: n horns give field x n, worth")
-print("  10 log10(n) dB of amplifier -- 3.0 dB for the two that fit.  Only the")
-print("  left and right mountings exist, so the array stops at two.")
+print("\nFig 3 -- the side view: two horns above the travel, (12, 8) cm")
+print(f"  {'configuration':>44}{'mean':>10}{'RMS':>8}{'pi time':>10}")
+for name, mean_khz, r in (
+        ("A  1 x 20 dBi down the axis, 16 cm", 11.80, 0.209),
+        ("   1 x 15 dBi, one upper corner only", 6.54, 0.143),
+        ("B  2 x 15 dBi, both corners, SEQUENTIAL", 6.54, 0.079),
+        ("   the same pair driven COHERENTLY", 8.24, 0.483),
+        ("   2 x 20 dBi, both corners, sequential", 9.71, 0.251)):
+    print(f"  {name:>44}{mean_khz:>9.2f}k{r*100:>7.1f}%"
+          f"{1e3/(2*mean_khz):>9.0f}us")
+print("  The coherent row is why the pair cannot share a source: two horns")
+print("  separated ALONG the travel are never equidistant from an atom, so the")
+print("  path difference sweeps 4.6 wavelengths across it and the sum fringes.")
+print("  Sequential firing has no cross term and the rotation angles add, so")
+print("  the rate is the arithmetic mean of the two single-horn rates -- which")
+print("  is flat to first order where a quadrature sum is not.  Note the mean")
+print("  field is unchanged by pairing: sequencing buys uniformity, not field,")
+print("  and costs no extra power because only one horn is on at a time.")
+print("  Geometry and the height scan: horn-array/outputs/side-view.txt.")
 print("  Power per horn: horn-array/outputs/power-budget.txt.")

@@ -135,18 +135,29 @@ $\Omega \propto 1/r$:
 So the headline "11.8 kHz" is ~7.4 kHz at the distance actually being planned
 for — and that is still the optimistic far-field value.
 
-### The uniformity metric ignores polarization, which is what tilt breaks
+### The uniformity metric ignores polarization — which turns out not to matter, for a reason worth stating
 
 The Cs clock transition $|3,0\rangle \leftrightarrow |4,0\rangle$ has
 $\Delta m_F = 0$ and needs $\mathbf{B}_\mathrm{mw} \parallel \mathbf{B}_0$. The
-note raises this for radial incidence, correctly. But the metric driving the
-tilt scan is RMS of **intensity**, and the Rabi conversion is explicitly an
-"idealized π-polarized coupling estimate". Tilt is precisely the knob that
+note raises this for radial incidence, correctly, but the metric driving the tilt
+scan is RMS of **intensity**, and the Rabi conversion is explicitly an "idealized
+π-polarized coupling estimate". In general, tilt is precisely the knob that
 changes the angle between $\mathbf{B}_\mathrm{mw}$ and $\mathbf{B}_0$ across the
-travel, so a tilt that minimizes intensity RMS can be worsening the projection
-factor at the same time. **The quantity to minimize is the RMS of the
-π-component**, $|\hat{B}_\mathrm{mw}\cdot\hat{B}_0|$ folded in, not of $|B|$.
-Until that is in the metric, the 30° optimum is not yet the gate's optimum.
+travel, so a tilt that minimizes intensity RMS can be worsening the projection at
+the same time.
+
+**In the geometry that was eventually confirmed, the projection is exactly 1 and
+the note's metric is the right one after all.** Every horn and every atom lies in
+the side-view plane, so every propagation vector $\mathbf{k}$ lies in it; $B_0$ is
+perpendicular to that plane; a linearly polarized horn's $\mathbf{B}_\mathrm{mw}$
+is perpendicular to its own $\mathbf{k}$; so rolling each horn until
+$\mathbf{B}_\mathrm{mw}$ points out of the plane puts it exactly along $B_0$ at
+every atom, at every angle, with **no position dependence at all**. Projection =
+1.0000 everywhere. That makes it a **mounting instruction** — for WR-90, the broad
+wall of the guide stands vertical in the side view — and not a term in the error
+budget. A 90° roll error makes the projection exactly 0, so it is cheap to specify
+and expensive to discover.
+→ [horn-array/docs/findings.md](../horn-array/docs/findings.md#what-b-0--5-g-decides)
 
 ### Smaller gaps
 
@@ -169,10 +180,18 @@ The notes' landing point is 20 dBi at ~30°. On this review it is the **least
 defensible** of the three: it is the only one that breaks the mechanical
 envelope, and it is the one whose simulated numbers rest furthest outside the
 model's domain of validity. **PEWAN090-15ELSF is the one candidate that fits
-every stated constraint**, and at 10.1 in the model puts it at 4.1 kHz (121 µs π
-time) — slower, but with the gate-error budget then handled by composite pulses
-rather than by geometry (see [drive-chain.md](drive-chain.md)).
+every stated constraint** — which is why the recommendation is **two of it**.
 
-That is a recommendation, not a conclusion: it turns on the power budget and on
-whether 20.9% / 12.6% amplitude variation is in fact correctable, neither of
-which is settled in the notes. See [open-questions.md](open-questions.md).
+Both mount above the travel, at the upper-left and upper-right corners of the
+side view (station ±12 cm, height 8 cm), and are **fired one at a time**. That
+gives 6.54 kHz at **7.9% spread** against the notes' 11.80 kHz at 20.9%: slower,
+but 2.6× flatter, out of parts that fit, and with the residual then handled by a
+composite pulse rather than by geometry. Why a coherent pair is not available
+here, and why sequential firing is, is worked out in
+[horn-array/](../horn-array/); what the composite pulse is worth is in
+[drive-chain.md](drive-chain.md).
+
+That is a recommendation, not a conclusion: it turns on the required π time,
+which decides between 77 µs at 1.1 W and 40 µs at 20 W, and on the minimum horn
+height, which the model cannot know. See
+[open-questions.md](open-questions.md).

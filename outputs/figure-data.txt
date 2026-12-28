@@ -36,25 +36,40 @@ Where the 20.9% comes from -- backs the prose section of that name.
   factors; the flip probability of a rotation by angle T is sin^2(T/2).
 
 Fig 2 -- the three options, each as a pi-rotation angle error
-                                        option   spread      rad
-    A  1 x 20 dBi on the cell axis (the notes)    20.9%    0.657
-         B  2 x 15 dBi, left + right at 18 deg    14.8%    0.465
-  C  B plus composite pulses, O(eps^2) estimate             0.069
-     phase noise, Method A (all three options)            0.0050
-         phase noise, Method B, for comparison            0.0259
-  Option C cancels the first-order amplitude error, so the leading
-  residual goes as eps^2 -- an estimate, not a simulated result.
-  Uncosted, and absent from the figure's bars: if B_0 lies along the
-  transport the polarization projection adds 0.914 rad, larger than
-  any bar shown.  See horn-array/outputs/sweep.txt, sections 5 and 6.
-  Spread figures: horn-array/outputs/sweep.txt, sections 7 and 8.
+  Bars are the error at the WORST atom, not the RMS, so that the three
+  are comparable with the composite-pulse rows below.
+                                          option   spread      rad
+  A  1 x 20 dBi down the travel axis (the notes)    20.9%    0.657
+        B  2 x 15 dBi above, fired one at a time     7.9%    0.593
+     C  the same two, SCROFULOUS composite pulse     7.9%    0.150
+       phase noise, Method A (all three options)            0.0050
+           phase noise, Method B, for comparison            0.0259
+       B_0 detuning, 100 mG of coil drift at 5 G            0.1309
+  A and B are eps*pi at the worst atom (eps = -0.209 and -0.189); C is
+  2*arcsin(sqrt(gate infidelity)) from the simulation, which returns
+  exactly eps*pi for a bare pulse, so the three are on one scale.
+  Polarization is NOT a bar: every horn and every atom lies in the
+  side-view plane and B_0 is perpendicular to it, so rolling each horn
+  puts B_mw exactly along B_0 at every atom -- projection 1.0000, no
+  position dependence, no budget term.  It is a mounting instruction.
+  Spreads: horn-array/outputs/side-view.txt, section 3.
+  Composite-pulse rows: outputs/composite-pulse.txt, sections 3 and 4.
   Phase noise: error_budget.py in this project.
 
-Fig 3 -- one 20 dBi horn against two 15 dBi horns, left and right, 16 cm
-                       configuration      mean     RMS   pi time     fits
-               1 x 20 dBi, theta = 0    11.80k   20.9%       42us  no: L+W
-   2 x 15 dBi, either side at 18 deg    12.61k   14.8%       40us      yes
-  Horns on one x-station add in amplitude: n horns give field x n, worth
-  10 log10(n) dB of amplifier -- 3.0 dB for the two that fit.  Only the
-  left and right mountings exist, so the array stops at two.
+Fig 3 -- the side view: two horns above the travel, (12, 8) cm
+                                 configuration      mean     RMS   pi time
+            A  1 x 20 dBi down the axis, 16 cm    11.80k   20.9%       42us
+             1 x 15 dBi, one upper corner only     6.54k   14.3%       76us
+       B  2 x 15 dBi, both corners, SEQUENTIAL     6.54k    7.9%       76us
+               the same pair driven COHERENTLY     8.24k   48.3%       61us
+          2 x 20 dBi, both corners, sequential     9.71k   25.1%       51us
+  The coherent row is why the pair cannot share a source: two horns
+  separated ALONG the travel are never equidistant from an atom, so the
+  path difference sweeps 4.6 wavelengths across it and the sum fringes.
+  Sequential firing has no cross term and the rotation angles add, so
+  the rate is the arithmetic mean of the two single-horn rates -- which
+  is flat to first order where a quadrature sum is not.  Note the mean
+  field is unchanged by pairing: sequencing buys uniformity, not field,
+  and costs no extra power because only one horn is on at a time.
+  Geometry and the height scan: horn-array/outputs/side-view.txt.
   Power per horn: horn-array/outputs/power-budget.txt.

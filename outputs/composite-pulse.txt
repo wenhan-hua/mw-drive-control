@@ -1,0 +1,153 @@
+============================================================================
+1.  EACH SEQUENCE IS A PI PULSE -- CHECKED, NOT ASSUMED
+============================================================================
+At eps = 0 and no detuning, every sequence must flip |0> to |1>.
+
+sequence        segments    length     P(flip)    phase of <1|U|0>
+----------------------------------------------------------------------------
+bare pi                1      1.0x 1.000000000            -90.0 deg
+SCROFULOUS             3      3.0x 1.000000000            -90.0 deg
+BB1                    5      5.0x 1.000000000            -90.0 deg
+----------------------------------------------------------------------------
+All three flip with unit probability.  They differ only in what happens
+when the drive amplitude is wrong, which is the next section.
+
+============================================================================
+2.  WHAT ORDER OF AMPLITUDE ERROR EACH ONE CANCELS
+============================================================================
+Infidelity against a fractional amplitude error eps, on resonance.
+
+Two measures, because they do not agree and the difference matters:
+  state  = 1 - P(flip) starting from |0>, which is what a single gate
+           characterised by population readout would show
+  gate   = 1 - F^2 on the whole propagator, which is what matters when
+           the pi pulse sits inside a longer sequence
+
+                          bare pi               SCROFULOUS                      BB1
+     eps        state        gate        state        gate        state        gate
+-----------------------------------------------------------------------------------
+   0.300    2.061e-01   2.061e-01    8.755e-03   3.405e-02    4.318e-03   5.947e-03
+   0.200    9.549e-02   9.549e-02    8.708e-04   7.057e-03    3.802e-04   5.648e-04
+   0.148    5.308e-02   5.308e-02    1.495e-04   2.150e-03    6.220e-05   9.539e-05
+   0.100    2.447e-02   2.447e-02    1.466e-05   4.528e-04    5.894e-06   9.245e-06
+   0.050    6.156e-03   6.156e-03    2.333e-07   2.848e-05    9.180e-08   1.461e-07
+   0.020    9.866e-04   9.866e-04    9.604e-10   7.303e-07    3.756e-10   6.005e-10
+   0.010    2.467e-04   2.467e-04    1.502e-11   4.566e-08    5.868e-12   9.387e-12
+-----------------------------------------------------------------------------------
+
+Measured power laws, from the slope between eps = 0.01 and 0.02 --
+fitted, not quoted from the papers:
+sequence         length     state infid      gate infid
+--------------------------------------------------------
+bare pi            1.0x        eps^2.00        eps^2.00
+SCROFULOUS         3.0x        eps^6.00        eps^4.00
+BB1                5.0x        eps^6.00        eps^6.00
+--------------------------------------------------------
+
+This is the point the citation alone would have hidden.  Both composite
+sequences cancel the first-order amplitude error in the PROPAGATOR, so the
+gate infidelity improves by two orders in eps (eps^2 -> eps^4).  But a pi
+pulse driven from a pole is blind to part of what is left -- the residual is
+mostly an axis/phase error, not a tipping error -- so the POPULATION
+infidelity improves by four orders (eps^2 -> eps^6).
+
+Which number to use depends on the experiment.  Measuring a single pi pulse by
+counting atoms, the state column is right.  Running the pi pulse inside a
+Ramsey sequence or a longer gate, the gate column is right, and the gain is
+smaller.  Both are reported from here on.
+
+============================================================================
+3.  WHAT SCROFULOUS IS DOING, GEOMETRICALLY
+============================================================================
+Three pi pulses in a row would be one pi pulse if they shared a phase
+(3 pi = pi, modulo 2 pi).  Tipping the middle one's phase to 300 deg while the
+outer two sit at 60 deg keeps the net rotation a pi -- that is the check in
+section 1 -- but makes the FIRST-ORDER sensitivities of the three segments
+point in directions that cancel.  Over- or under-rotation in segment 1 is
+undone by segment 2 and re-undone by segment 3.
+
+The residual as an equivalent rotation-angle error, so it drops
+straight into the error budget:
+     eps       bare pi   SCROFULOUS        BB1            (gate measure)
+------------------------------------------------------------------------
+   0.209    0.6566 rad       0.0671     0.0445   |  0.6566  0.1834  0.0541
+   0.148    0.4650 rad       0.0245     0.0158   |  0.4650  0.0928  0.0195
+   0.100    0.3142 rad       0.0077     0.0049   |  0.3142  0.0426  0.0061
+   0.079    0.2482 rad       0.0038     0.0024   |  0.2482  0.0266  0.0030
+------------------------------------------------------------------------
+(equivalent angle = 2 arcsin sqrt(infidelity), so a bare pulse returns
+ exactly eps*pi and the three columns are directly comparable)
+
+============================================================================
+4.  FED WITH THE REAL FIELD PROFILE FROM THE HORN GEOMETRY
+============================================================================
+eps is not one number -- every atom has its own, set by where it sits
+in the travel.  Taking the recommended arrangement (2 x 15 dBi at the upper
+corners, station 12 cm, height 8 cm, driven sequentially) and calibrating the
+pulse to the MEAN rate across the array:
+
+   atoms sampled           201 across 11 cm
+   mean rate               6.530 kHz
+   eps range               -0.1889 to +0.0813
+   eps RMS                 0.0795
+
+sequence        length   mean state  worst state   worst gate   worst as angle
+----------------------------------------------------------------------------
+bare pi           1.0x    1.540e-02    8.546e-02    8.546e-02        0.5933 rad
+SCROFULOUS        3.0x    3.213e-05    6.241e-04    5.633e-03        0.1503 rad
+BB1               5.0x    1.357e-05    2.694e-04    4.032e-04        0.0402 rad
+----------------------------------------------------------------------------
+   bare pi pulse at this geometry   77 us
+   SCROFULOUS                   230 us
+   BB1                          383 us
+
+Reading: the worst atom goes from 8.55e-02 to 6.24e-04 on the
+state measure (137x) and from 8.55e-02 to 5.63e-03 on the gate
+measure (15x), for 3x the pulse length.  Whether that is
+affordable is a question about the transport time and the coherence
+time, and neither is written down anywhere in the source notes.
+
+============================================================================
+5.  WHAT IT DOES NOT FIX
+============================================================================
+An amplitude-compensating sequence is not a general-purpose shield.
+Against a DETUNING -- the drive off resonance, d = Delta/Omega -- it helps
+very little, and a longer sequence spends longer being wrong:
+
+  d = Delta/Omega         bare pi      SCROFULOUS             BB1
+----------------------------------------------------------------------------
+             0.30       8.695e-02       2.543e-01       6.566e-02
+             0.10       9.962e-03       3.844e-02       9.535e-03
+             0.03       8.997e-04       3.587e-03       8.960e-04
+             0.01       1.000e-04       3.998e-04       9.995e-05
+----------------------------------------------------------------------------
+Read the table: against pure detuning SCROFULOUS is about 4x WORSE
+than a bare pulse at every d, because it spends three times as long being off
+resonance, and BB1 is no better than bare.  Amplitude compensation does not
+buy detuning robustness -- it trades length for it.  Detuning needs either its
+own sequence (CORPSE) or simply being on resonance, which is why the 10.69 kHz
+second-order Zeeman shift at 5 G belongs in the drive frequency from the
+start.  No composite pulse will absorb it.
+
+Both channels at once, at the geometry's own eps RMS:
+                       d = 0     d = 0.01     d = 0.03     d = 0.10
+-------------------------------------------------------------------
+bare pi           1.551e-02    1.562e-02    1.643e-02    2.572e-02
+SCROFULOUS        3.733e-06    3.467e-04    3.082e-03    3.319e-02
+BB1               1.486e-06    4.221e-05    3.674e-04    3.999e-03
+-------------------------------------------------------------------
+
+============================================================================
+ASSUMPTIONS
+============================================================================
+ * The amplitude error is STATIC across the pulse.  True here: it comes
+   from the atom's position, which does not change during a 77 us gate
+   -- but it does change during the transport, so the gate must happen
+   while the array is parked, not while it is moving.  Nothing in the
+   source notes says which.
+ * Segment phases and amplitudes are exact.  In reality the I/Q mixer has
+   finite sideband suppression and the AWG finite resolution; both put
+   a floor under these numbers that is not modelled.
+ * Switching between segments is instantaneous.
+ * No decoherence during the pulse.  A 5x-longer BB1 sequence is only
+   better if the coherence time allows it, which is unmeasured.

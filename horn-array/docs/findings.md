@@ -1,7 +1,8 @@
 # Findings, in the order they were reached
 
-Every table here is reproduced by `scripts/sweep.py`; section numbers match the
-sections it prints into `outputs/sweep.txt`.
+Sections 0–2 are reproduced by `scripts/sweep.py` into `outputs/sweep.txt`;
+sections 3–8 by `scripts/side_view.py` into `outputs/side-view.txt`, whose
+section numbers they follow.
 
 ## 0. Why this project exists
 
@@ -33,51 +34,11 @@ over the travel, and the only variation left is `1/r` with `r = R + x`. The
 20.9% is a property of the **standoff**, and moving to 10.1 in cuts it to 12.6%
 by itself.
 
-## 2. The ring rule
+## 2. The horn that is big enough to be a problem cannot be angled
 
-Place a horn by its station along the cell axis and its offset from it:
+RMS of |B|, one horn, boresight on the centre of travel, 16 cm:
 
-```
-s = R cos θ        p = R sin θ        r(x) = √((x − s)² + p²)
-```
-
-`r(x)` depends on the horn through `(s, p)` only. Two horns on the same
-x-station therefore see the same `r(x)` at every atom, and one synthesizer
-driving both adds constructively everywhere along the travel.
-
-| arrangement | x-stations | one source? |
-|---|---|---|
-| 1 horn | 12.26 cm | yes |
-| 2, above + below the cell | 12.26 cm | yes |
-| 3 or 4, spaced around the axis | 12.26 cm | yes |
-| 2 + 2 at opposite ends | −12.26, +12.26 cm | **no** |
-| 2 at different angles | 10.28, 13.86 cm | **no** |
-
-## 3. Breaking the ring rule is not a small penalty
-
-2 + 2 at opposite ends, 15 dBi, 16 cm, one synthesizer:
-
-| θ | coherent RMS | interior extrema | incoherent RMS |
-|---|---|---|---|
-| 15° | 41.5% | 13 | 2.6% |
-| 30° | 45.4% | 11 | 3.9% |
-| 45° | 43.7% | 9 | 10.3% |
-| 60° | 56.1% | 7 | 15.0% |
-
-At 30° the path difference between the two ends sweeps ±9.4 cm across the
-travel — 5.7 wavelengths — so the two groups run through full constructive and
-destructive cycles along the way.
-
-**The incoherent column is not available.** Decorrelating two groups needs a
-frequency offset much larger than the Rabi frequency; at 9.1926 GHz driving a
-transition with Ω/2π ~ 10 kHz, that means driving it off resonance. Read the
-coherent column.
-
-## 4. On |B| alone, the angle optimum depends on gain
-
-RMS of |B|, one x-station, boresight on the centre of travel, 16 cm:
-
-| θ | 10 dBi | 15 dBi | 20 dBi |
+| θ from the travel axis | 10 dBi | 15 dBi | 20 dBi |
 |---|---|---|---|
 | 15° | 19.4% | 18.2% | 15.7% |
 | 30° | 15.8% | 13.8% | 18.6% |
@@ -86,120 +47,195 @@ RMS of |B|, one x-station, boresight on the centre of travel, 16 cm:
 | 90° | 7.3% | 18.8% | 48.7% |
 
 The 10 dBi horn improves monotonically towards broadside — its 51° beam covers
-11 cm of travel from the side comfortably, and turning it sideways removes the
-`1/r` spread. The 20 dBi horn gets rapidly worse past ~20°: a 16° beam cannot
-cover an 11 cm travel from anywhere but nearly end-on. **The horn that is big
-enough to be a problem mechanically is also the one that cannot be angled.**
+11 cm of travel comfortably from the side, and turning it sideways removes the
+`1/r` spread. The 20 dBi horn gets rapidly worse past ~20°: a 16.5° beam cannot
+cover an 11 cm travel from anywhere but nearly end-on. **The horn that breaks
+the envelope is also the one that cannot be moved off the axis**, which is what
+removes it from contention for good.
 
-## 5. The projection is the term the notes left out
+> Sections 3 onward supersede an earlier version of this document that assumed
+> the horns flanked the travel **transversely**, left and right in the
+> horizontal plane. They do not: they mount **above**. Everything that followed
+> from equidistance — the ring rule, amplitude addition, "3 dB of amplifier for
+> free" — does not hold in the real geometry, and is replaced below. The
+> transverse scan is kept in `outputs/sweep.txt` for its angle and beamwidth
+> numbers, which are geometry-independent.
 
-`B_mw` is transverse to the propagation direction, so the component along `B₀`
-that drives Δm_F = 0 is fixed by geometry before any field simulation runs. At
-the centre of travel, the best a horn can reach:
+## 3. The real geometry, and why it kills the coherent pair
 
-| θ | B₀ along transport (any position) | B₀ vertical, horn above | B₀ vertical, horn beside |
-|---|---|---|---|
-| 0° | **0.000** | 1.000 | 1.000 |
-| 15° | 0.259 | 0.966 | 1.000 |
-| 30° | 0.500 | 0.866 | 1.000 |
-| 45° | 0.707 | 0.707 | 1.000 |
-| 60° | 0.866 | 0.500 | 1.000 |
-| 90° | 1.000 | 0.000 | 1.000 |
+Look at the apparatus **from the side**: the transport runs left-to-right,
+11 cm long, and the horns mount **above** it, at the upper-left and upper-right
+corners. B₀ points out of that plane at 5 gauss.
 
-Two things follow.
+Two horns separated *along* the travel are never equidistant from any atom, so
+their path difference sweeps across the array. At 16 cm slant standoff:
 
-**It can be zero.** A horn looking down the cell axis with B₀ along that axis
-does not drive the transition at all. Both notes place the horn on or near the
-axis, so either B₀ is not along the transport, or the configuration as drawn
-does not work. The notes do not say which.
+| station | height | from vertical | path difference | fringes across | fringe period in x |
+|---:|---:|---:|---:|---:|---:|
+| 15.0 cm | 5.5 cm | 69.9° | 20.50 cm | 6.28 | 1.74 cm |
+| 13.9 cm | 8.0 cm | 60.1° | 18.77 cm | 5.76 | 1.88 cm |
+| 11.3 cm | 11.3 cm | 45.0° | 15.09 cm | 4.63 | 2.31 cm |
+| 8.0 cm | 13.9 cm | 29.9° | 10.51 cm | 3.22 | 3.27 cm |
+| 4.1 cm | 15.5 cm | 14.8° | 5.34 cm | 1.64 | 6.38 cm |
+| 0.0 cm | 16.0 cm | 0.0° | 0 | 0 | ∞ |
 
-**It varies along the travel**, because the roll can be set only once. Scoring
-the coupled field instead of |B|, 15 dBi at 16 cm:
+Staying inside *half* a fringe across all 11 cm needs the horns within
+**arcsin(λ / 4 × 11 cm) = 4.25° of vertical**, i.e. both in the same place. **A
+coherent pair is not available at any usable separation**, and the
+amplitude-addition argument does not apply to this geometry at all.
 
-| θ | field magnitude only | B₀ axial | B₀ vertical, beside |
-|---|---|---|---|
-| 15° | 18.2% | 38.0% | 18.2% |
-| 30° | 13.8% | 29.1% | 13.8% |
-| 45° | 13.2% | 22.2% | 13.2% |
-| 60° | 15.7% | 19.8% | 15.7% |
-| 90° | 18.8% | 20.2% | 18.8% |
+## 4. Three combination laws; only one is buildable
 
-With B₀ axial the projection roughly **doubles** the non-uniformity — it is the
-dominant term, and it is not in the notes' metric. With B₀ vertical and the
-horns beside the cell, `k` stays perpendicular to `B₀` everywhere along the
-travel, the projection is exactly 1 at every atom, and the notes' `|B|` metric
-turns out to be the right one after all.
+2 × 15 dBi at station ±11.3 cm, height 11.3 cm:
 
-## 6. Ask the question the other way round
+| how they are driven | mean | RMS | min / max |
+|---|---:|---:|---:|
+| coherent — one source, split | 7.62 kHz | 43.7% | 0.62 / 12.75 kHz |
+| cw-separate — two sources, offset | 8.10 kHz | 10.3% | 6.22 / 9.01 kHz |
+| **sequential — one horn at a time** | 5.71 kHz | **10.4%** | 4.39 / 6.37 kHz |
 
-Minimising RMS on its own has a degenerate answer: aim the beam far enough off
-the atoms and they all sit in the same weak tail, which is perfectly uniform and
-useless. (The first version of this scan did exactly that, and reported
-"optimal" configurations at a sixth of the field.)
+- **Coherent** is unusable: the fringes *are* the spread.
+- **CW-separate** needs the two sources offset by much more than 1/T = 25 kHz to
+  average the cross term away. 25 kHz is twice the Rabi frequency, so the offset
+  that kills the fringes also takes the drive off resonance. Two nominally
+  identical sources are worse still: their relative phase drifts between shots,
+  so the fringe pattern moves and the error stops being calibratable.
+- **Sequential** works and needs nothing new — the switch is already in the
+  chain. Only one horn radiates at a time, so there is no cross term, and the
+  **rotation angles add**: the effective rate is the arithmetic mean of the two
+  single-horn rates.
 
-The real trade is **the most field reachable subject to an uniformity ceiling**.
-One horn, 16 cm, B₀ vertical, scanned over θ ∈ 15–60° and aim ∈ ±15 cm:
+## 5. Why a mean of two profiles is flat and a quadrature sum is not
 
-| ceiling | horn | θ | aim | RMS | mean | π time |
-|---|---|---|---|---|---|---|
-| 20% | 20 dBi | 15.0° | +1 cm | 18.7% | 11.10 kHz | 45 µs |
-| 15% | 15 dBi | 18.0° | −2 cm | 14.8% | 6.31 kHz | 79 µs |
-| 15% | 20 dBi | 15.0° | −1 cm | 13.1% | 10.88 kHz | 46 µs |
-| 10% | 15 dBi | 24.0° | −3 cm | 10.0% | 6.00 kHz | 83 µs |
-| 5% | 15 dBi | 21.5° | −14 cm | 5.0% | 5.13 kHz | 98 µs |
-| 5% | 20 dBi | — | — | not reachable in the window | | |
+The near end of the travel is close to the top-right horn and far from the
+top-left one; the far end is the reverse. Write the two rates as `Ω(1 + u)` and
+`Ω(1 − u)`: the **mean is `Ω` exactly, for any u**, while the quadrature sum is
+`Ω√2·√(1 + u²)` and keeps the second order. Across the travel, 2 × 15 dBi at
+(11.3, 11.3) cm:
 
-Aiming the boresight a few cm short of centre is worth real uniformity for
-little field — the pattern rolloff on the near side partly cancels the `1/r`
-rise. Past about −5 cm it starts costing field fast.
+| x (cm) | top-right | top-left | mean | quad sum |
+|---:|---:|---:|---:|---:|
+| −5.5 | 4.09 | 4.69 | 4.39 | 6.22 |
+| −3.3 | 5.05 | 6.28 | 5.66 | 8.05 |
+| −1.1 | 6.00 | 6.59 | 6.30 | 8.91 |
+| 0.0 | 6.37 | 6.37 | 6.37 | 9.01 |
+| +1.1 | 6.59 | 6.00 | 6.30 | 8.91 |
+| +3.3 | 6.28 | 5.05 | 5.66 | 8.05 |
+| +5.5 | 4.69 | 4.09 | 4.39 | 6.22 |
+
+| | mean | RMS |
+|---|---:|---:|
+| one horn alone | 5.71 kHz | 13.3% |
+| the sequential pair | 5.71 kHz | **10.4%** |
+
+Note what did **not** change: the mean field. **Sequencing buys uniformity, not
+field.** Field comes from power, and the pair costs the same power as one horn
+because only one is on at a time.
+
+## 6. Where to put them, given a minimum height
+
+Clearance above the travel is a mechanical question this model cannot answer, so
+height is the input. For each height the station is scanned 2–24 cm and the
+common aim point ±6 cm, maximising mean field subject to a 10% spread ceiling.
+15 dBi, sequential pair:
+
+| height | station | aim | slant R | mean | RMS | π time |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 cm | 8.0 | +2.5 | 8.9 cm | 9.86 kHz | 9.2% | 51 µs |
+| 6 cm | 9.0 | +2.0 | 10.8 cm | 8.14 kHz | 9.9% | 61 µs |
+| 8 cm | 9.5 | +2.0 | 12.4 cm | 7.01 kHz | 9.6% | 71 µs |
+| 10 cm | 9.5 | +2.0 | 13.8 cm | 6.24 kHz | 10.0% | 80 µs |
+| 12 cm | 9.5 | +2.0 | 15.3 cm | 5.64 kHz | 9.7% | 89 µs |
+| 16 cm | 9.0 | +1.5 | 18.4 cm | 4.84 kHz | 9.8% | 103 µs |
+| 20 cm | 7.0 | +0.5 | 21.2 cm | 4.30 kHz | 9.9% | 116 µs |
+
+**The scan is monotonic — lower is strictly better** — so there is no optimum to
+find: the mount height is whatever the mechanics allow, and station and aim
+follow from it. An earlier draft reported "18°" as an optimum; it was not one
+then either (it was where a 15% ceiling happened to land), and in this geometry
+the angle is not the free parameter at all.
 
 ## 7. The answer
 
-Each horn at the same power as the note's baseline, held to a 15% RMS ceiling,
-B₀ vertical, 16 cm:
+| configuration | mean | RMS | π time | fits |
+|---|---:|---:|---:|---|
+| **A** 1 × 20 dBi, down the travel axis, 16 cm (the notes) | 11.80 kHz | 20.9% | 42 µs | ❌ L+W |
+| 1 × 15 dBi, directly above the centre, 16 cm up | 5.17 kHz | 18.8% | 97 µs | ✅ |
+| 1 × 15 dBi, one upper corner only, (12, 8) cm | 6.54 kHz | 14.3% | 77 µs | ✅ |
+| **B** 2 × 15 dBi, both upper corners, **sequential** | **6.54 kHz** | **7.9%** | **77 µs** | ✅ |
+| the same pair driven coherently | 8.24 kHz | 48.3% | 61 µs | ✅ |
+| 2 × 20 dBi, both upper corners, sequential | 9.71 kHz | 25.1% | 51 µs | ❌ |
 
-Only two mountings exist — left and right of the travel, in the horizontal
-plane — so the array stops at two horns.
+**Two `PEWAN090-15ELSF` at station ±12 cm, height 8 cm, fired one at a time.**
+5.2 × 2.5 × 1.8 in each against limits of 11 × 4 × 3.5, so the envelope problem
+dissolves rather than being argued with.
 
-| configuration | θ | mean | RMS | π time | vs 11.8 kHz | fits |
-|---|---|---|---|---|---|---|
-| 1 × 15 dBi, one side | 18° | 6.31 kHz | 14.8% | 79 µs | 0.53× | ✅ |
-| **2 × 15 dBi, left + right** | **18°** | **12.61 kHz** | **14.8%** | **40 µs** | **1.07×** | ✅ |
-| 1 × 10 dBi, one side | 29.5° | 3.57 kHz | 14.9% | 140 µs | 0.30× | ✅ |
-| 2 × 10 dBi, left + right | 29.5° | 7.15 kHz | 14.9% | 70 µs | 0.61× | ✅ |
-| 1 × 20 dBi, one side | 15° | 10.88 kHz | 13.1% | 46 µs | 0.92× | ❌ L+W |
+It is **not faster** than the notes' configuration — 77 µs against 42 µs. The
+honest statement of the trade is: this geometry has parts that exist and 2.6×
+less field spread, and it costs a factor of 1.8 in π time. A 20 dBi pair at the
+same mount is worse than a *single* 15 dBi horn (25.1% against 14.3%), because a
+16.5° beam is too narrow for an 11 cm travel — narrower is not better once the
+mount is fixed.
 
-What the constraint costs: were above and below available too, a four-horn ring
-would reach 24.50 kHz at 13.7% — 1.94× the field. It is not available, so it is
-recorded here and not designed around.
+### What B₀ = 5 G decides
 
-Two 15 dBi horns, one either side of the cell, reach more field than the single
-20 dBi horn with a third less spread, out of parts 5.2 × 2.5 × 1.8 in against
-limits of 11 × 4 × 3.5. The envelope problem dissolves rather than being argued
-with.
+**Polarization, which used to be an error term, is now a mounting instruction.**
+Every horn and every atom lies in the side-view plane, so every **k** lies in
+it; B₀ is perpendicular to it; a linearly polarized horn's B_mw is perpendicular
+to its own **k**; so rolling each horn until B_mw points out of the page puts it
+exactly along B₀ at every atom, at every angle, with no position dependence.
+**Projection = 1.0000 everywhere, by construction** — it contributes nothing to
+the spread and is not a budget term. For WR-90: the **broad wall stands
+vertical** in the side view. A 90° roll error makes the projection exactly 0.
 
-Both available positions lie in the plane perpendicular to a vertical B₀, so
-both couple fully and uniformly, and the second horn is worth a clean factor of
-two in field — a quarter of the power each for the same result.
+| consequence | number | why it matters |
+|---|---|---|
+| second-order Zeeman | +10.69 kHz | drive at **9.192642456 GHz**; the offset is 1.6× Ω |
+| dν/dB at 5 G | 4.274 kHz/G | 100 mG of drift = 0.131 rad; supply needs ~1 part in 10³ |
+| m_F = ±1 separation | 3.50 MHz = 536 Ω | leakage (Ω/2Δ)² = 8.7e−7; at 0.5 G it would be 8.7e−5 |
+
+The last row is the answer to "why not use a smaller field and reduce the Zeeman
+sensitivity": **5 G is doing real work on spectral isolation**, not just naming a
+quantization axis.
+
+### Power
+
+| accepted / horn | amp output | with 3 dB | Ω/2π | π time |
+|---:|---:|---:|---:|---:|
+| 0.27 W | 0.63 W | 1.26 W | 3.25 kHz | 154 µs |
+| **1.09 W** | **2.56 W** | **5.10 W** | **6.54 kHz** | **77 µs** |
+| 4.36 W | 10.22 W | 20.39 W | 13.07 kHz | 38 µs |
+| 9.81 W | 23.00 W | 45.88 W | 19.61 kHz | 26 µs |
+
+Only one horn radiates at a time, so the amplifier sees one horn's load and the
+pair costs no more power than a single horn. Getting back to ~40 µs needs about
+4.4 W accepted — **20 W with headroom, which the 10 W Qubig does not cover**.
+Either the π time target relaxes to ~75 µs at 1.1 W, or the amplifier gets
+bigger. **This is the trade that needs a decision, and it needs the required π
+time to make it.**
 
 ## 8. What this does not settle
 
-1. **The required π time.** No note states it, so the target field (12.61 kHz,
-   40 µs) is assumed rather than required — it is matched to what the notes'
-   own 20 dBi configuration would have given, to keep the comparison honest.
-   `power_budget.py` turns any target into watts, so this is parameterised
-   rather than blocked; but which row of it to buy is still a decision nobody
-   has recorded.
-2. **Which way B₀ points.** Section 5. A bench measurement, not a model.
-3. **The near field.** Every candidate sits inside its own Rayleigh distance at
-   16 cm — the 20 dBi horn by 7× — so the `1/r` amplitude law is an
-   extrapolation. It is kept because the source note makes the same one, so the
-   comparison is like-for-like; it is not kept because it is right. Two horns
-   at 10 dBi are much closer to valid here than one at 20 dBi, which is an
-   argument for the array that this model cannot itself quantify.
-4. **Mechanical access.** "Beside the cell" and "above the cell" are positions
+1. **The required π time.** No note states it, so the power budget is
+   parameterised rather than answered. It is also the input that decides whether
+   a 3× longer composite sequence is affordable at all.
+2. **The minimum horn height.** The height scan is monotonic, so the model's
+   answer is "as low as the mechanics allow" — and how low that is, it cannot
+   know.
+3. **Resonance.** Every number here assumes the drive is exactly on resonance.
+   The detuning table above is coil *drift* alone; a static calibration offset, a
+   missing second-order Zeeman correction (10.69 kHz!), a synthesizer frequency
+   error or an AC Stark shift from the trap would each add directly. This is the
+   single biggest unverified assumption in the whole budget.
+4. **The near field.** Every candidate sits inside its own Rayleigh distance —
+   the 20 dBi horn by 7× — so the `1/r` amplitude law is an extrapolation. It is
+   kept because the source note makes the same one, so the comparison is
+   like-for-like; it is not kept because it is right.
+5. **Mechanical access.** "Above the travel, at the upper corners" is a position
    on a drawing here. Whether the ports exist, and what they cost in optical
-   access, is not in either note.
-5. **Mutual coupling and reflections.** Horns 20–25 cm apart pointed at a common
-   volume will see each other, and a glass cell between them reflects. Not
-   modelled.
+   access, is in neither note.
+6. **Reflections and sequencing.** The glass cell, chamber walls and coils are
+   not modelled, and sequential driving assumes the switch settles fast against
+   the pulse and that both horns deliver the same power. An imbalance between
+   them re-introduces exactly the first-order term the arithmetic mean was
+   cancelling.

@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 """Scan horn count, angle, roll and gain, and print what each configuration buys.
 
+SUPERSEDED, in part, by side_view.py.  This file assumes the two horns can flank
+the travel TRANSVERSELY -- left and right in the horizontal plane -- where a
+shared x-station makes them equidistant from every atom and a single source can
+drive them in phase.  That mounting is not available: the horns must sit ABOVE
+the travel, at the two upper corners of the side view, separated along it.  So
+the ring rule and the amplitude-addition result below do not apply to the real
+geometry; side_view.py replaces them.  What is still good here, because it does
+not depend on where the second horn goes, is the single-horn material: the
+reproduction of the notes' 20.9%, the gain/angle scan, and the finding that a
+20 dBi beam is too narrow to be angled across an 11 cm travel.
+
 Everything here follows from array_model.py; this file only asks it questions.
 Run it and read outputs/sweep.txt -- every number quoted in the summary is in
 there, next to the configuration that produced it.

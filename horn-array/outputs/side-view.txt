@@ -1,0 +1,227 @@
+==============================================================================
+1.  HOW THE TWO HORNS COMBINE -- AND WHY ONLY ONE ANSWER IS BUILDABLE
+==============================================================================
+Both horns sit above the travel, separated along it, so their path
+difference sweeps across the array.  At 16 cm slant standoff:
+
+   station   height   from vert   path diff   fringes  period in x
+    a (cm)   h (cm)       (deg)        (cm)    across         (cm)
+------------------------------------------------------------------------------
+      15.0      5.5        69.9       20.50      6.28         1.74
+      13.9      8.0        60.1       18.77      5.76         1.88
+      11.3     11.3        45.0       15.09      4.63         2.31
+       8.0     13.9        29.9       10.51      3.22         3.27
+       4.1     15.5        14.8        5.34      1.64         6.38
+       0.0     16.0         0.0        0.00      0.00          inf
+------------------------------------------------------------------------------
+Staying inside half a fringe across all 11 cm needs the horns within
+arcsin(lambda / 4 x travel) = 4.25 deg of vertical, i.e. both
+in the same place.  A coherent pair is therefore not available at any
+usable separation, and the amplitude-addition argument -- two horns in
+phase giving 2x the field for 1x the power -- does not apply to this
+geometry at all.
+
+The three combination laws, 2 x 15 dBi at (11.3, 11.3) cm
+how driven                             mean kHz      RMS      min / max kHz
+------------------------------------------------------------------------------
+coherent  (one source, split)              7.62    43.7%       0.62 /  12.75
+cw-separate  (two sources, offset)         8.10    10.3%       6.22 /   9.01
+sequential  (one horn at a time)           5.71    10.4%       4.39 /   6.37
+------------------------------------------------------------------------------
+
+ * COHERENT is unusable: the fringes are the spread.
+ * CW-SEPARATE needs the two sources offset by much more than 1/T = 25 kHz to
+   average the cross term away.  25 kHz is twice the Rabi frequency, so the
+   offset that kills the fringes also takes the drive off resonance.  Not an
+   option either.  Two nominally identical sources are worse still: their
+   relative phase drifts between shots, so the fringe pattern moves and the
+   error stops being calibratable.
+ * SEQUENTIAL works and needs nothing new -- the switch is already in the
+   chain.  Only one horn radiates at a time, so there is no cross term, and
+   the ROTATION ANGLES add: the effective rate is the arithmetic mean of the
+   two single-horn rates.  That is also why its spread is the lowest of the
+   three, which is section 2.
+
+==============================================================================
+2.  WHY A MEAN OF TWO PROFILES IS FLAT AND A QUADRATURE SUM IS NOT
+==============================================================================
+The near end of the travel is close to the top-right horn and far from
+the top-left one.  The far end is the reverse.  Write the two rates as
+O_1 = O(1 + u) and O_2 = O(1 - u): the mean is O exactly, for any u, while the
+quadrature sum is O*sqrt(2)*sqrt(1 + u^2) and keeps the second order.  Across
+the travel, 2 x 15 dBi at (11.3, 11.3) cm:
+
+  x (cm)   top-right   top-left     mean   quad sum
+---------------------------------------------------
+    -5.5        4.09       4.69     4.39       6.22
+    -4.4        4.56       5.63     5.10       7.25
+    -3.3        5.05       6.28     5.66       8.05
+    -2.2        5.54       6.59     6.06       8.61
+    -1.1        6.00       6.59     6.30       8.91
+    -0.0        6.37       6.37     6.37       9.01
+     1.1        6.59       6.00     6.30       8.91
+     2.2        6.59       5.54     6.06       8.61
+     3.3        6.28       5.05     5.66       8.05
+     4.4        5.63       4.56     5.10       7.25
+     5.5        4.69       4.09     4.39       6.22
+---------------------------------------------------
+one horn alone   mean  5.71 kHz   RMS  13.3%
+the pair         mean  5.71 kHz   RMS  10.4%   -- 1.3x better on spread
+
+Note what did NOT change: the mean field is the same.  Sequencing buys
+uniformity, not field.  Field comes from power, and the pair costs the
+same power as one horn because only one is on at a time.
+
+==============================================================================
+3.  WHERE TO PUT THEM, GIVEN A MINIMUM HEIGHT
+==============================================================================
+How far the horns must clear the travel is a mechanical question this
+model cannot answer, so height is the input, not the output.  For each height
+the station along the travel is scanned 2-24 cm and the common aim point
++-6 cm, maximising the mean field subject to a 10% spread ceiling.
+
+10 dBi, sequential pair, 10% spread ceiling
+   height   station     aim   slant R   mean kHz     RMS   pi time
+------------------------------------------------------------------------------
+      4 cm       6.0     2.0       7.2       7.26    9.9%       69 us
+      6 cm       6.0     2.0       8.5       5.93    8.9%       84 us
+      8 cm       5.5     2.0       9.7       5.08    9.3%       98 us
+     10 cm       5.0     1.5      11.2       4.49    9.7%      111 us
+     12 cm       3.5     1.0      12.5       4.06   10.0%      123 us
+     16 cm       2.0     0.0      16.1       3.28    7.1%      152 us
+     20 cm       2.0     0.0      20.1       2.70    4.7%      185 us
+------------------------------------------------------------------------------
+
+15 dBi, sequential pair, 10% spread ceiling
+   height   station     aim   slant R   mean kHz     RMS   pi time
+------------------------------------------------------------------------------
+      4 cm       8.0     2.5       8.9       9.86    9.2%       51 us
+      6 cm       9.0     2.0      10.8       8.14    9.9%       61 us
+      8 cm       9.5     2.0      12.4       7.01    9.6%       71 us
+     10 cm       9.5     2.0      13.8       6.24   10.0%       80 us
+     12 cm       9.5     2.0      15.3       5.64    9.7%       89 us
+     16 cm       9.0     1.5      18.4       4.84    9.8%      103 us
+     20 cm       7.0     0.5      21.2       4.30    9.9%      116 us
+------------------------------------------------------------------------------
+
+20 dBi, sequential pair, 10% spread ceiling
+   height   station     aim   slant R   mean kHz     RMS   pi time
+------------------------------------------------------------------------------
+      4 cm      10.5     2.5      11.2      13.27    9.9%       38 us
+      6 cm      13.0     2.0      14.3      10.89    9.4%       46 us
+      8 cm      15.0     1.5      17.0       9.38    9.8%       53 us
+     10 cm      15.5     2.0      18.4       8.35    9.5%       60 us
+     12 cm      17.0     1.5      20.8       7.61    9.9%       66 us
+     16 cm      18.0     1.5      24.1       6.56    9.9%       76 us
+     20 cm      19.0     1.0      27.6       5.83    9.9%       86 us
+------------------------------------------------------------------------------
+
+Against the references
+configuration                                        mean kHz     RMS   pi time
+------------------------------------------------------------------------------
+A  the notes: 1 x 20 dBi, down the travel axis, 16 cm      11.80   20.9%       42 us
+   1 x 15 dBi, directly above the centre, 16 cm up       5.17   18.8%       97 us
+   1 x 15 dBi, one upper corner only, (12, 8) cm         6.54   14.3%       77 us
+B  2 x 15 dBi, upper corners (12, 8) cm, SEQUENTIAL       6.54    7.9%       77 us
+   the same pair driven COHERENTLY instead               8.24   48.3%       61 us
+   2 x 20 dBi, upper corners (12, 8) cm, sequential       9.71   25.1%       51 us
+------------------------------------------------------------------------------
+
+==============================================================================
+4.  WHAT B_0 = 5 G, PERPENDICULAR TO THE SIDE VIEW, DECIDES
+==============================================================================
+a) Polarization -- it stops being a question.
+   Every horn and every atom lie in one plane, the side view, so every
+   propagation vector k lies in that plane.  B_0 is perpendicular to it.
+   A linearly polarized horn radiates its microwave B field
+   perpendicular to k, so rolling each horn until that B field points
+   out of the side-view plane puts B_mw exactly along B_0 -- for every
+   atom, at every angle, with no position dependence at all.
+   Projection = 1.0000 everywhere, by construction.
+
+   MOUNTING INSTRUCTION: the horn's E-plane lies IN the side view.  For
+   WR-90 that means the broad wall of the guide stands vertical in this
+   picture and the narrow wall lies horizontal.
+   Because it is exactly 1 and position independent, polarization
+   contributes nothing to the spread and is NOT a term in the budget.
+
+b) Drive frequency -- the clock line is not where it is written down.
+   Second-order Zeeman shift  427.45 Hz/G^2 x (5 G)^2 = +10.69 kHz
+   So the synthesizer sits at  9.192642456 GHz,
+   not at the bare 9.192631770 GHz.  That offset is 1.64x the Rabi
+   frequency: leaving it out is most of a Rabi period, not a detail.
+
+c) Sensitivity to coil drift.  d(nu)/dB = 4.274 kHz/G at 5 G,
+   five times the slope at 1 G.
+       drift     detuning   delta/Omega      angle err
+------------------------------------------------------
+        1 mG      4.27 Hz      6.55e-04     1.31e-03 rad
+       10 mG     42.74 Hz      6.55e-03     1.31e-02 rad
+      100 mG    427.45 Hz      6.55e-02     1.31e-01 rad
+     1000 mG   4274.50 Hz      6.55e-01     1.31e+00 rad
+------------------------------------------------------
+   1 mG is ordinary mains pickup and is negligible against everything
+   else.  But read the table further down than that:
+     10 mG  -> 0.0131 rad, which is already 2.6x the phase-noise term
+     100 mG -> 0.1309 rad, which is the same size as the residual a
+               composite pulse leaves -- so it would undo the correction
+   At 5 G the clock line is 5x more sensitive than it would be at 1 G,
+   and the Rabi rate here is half what the notes assumed, so the ratio
+   delta/Omega is 10x worse than the earlier estimate.  The coil supply
+   has to hold roughly 1 part in 10^3, not 1 part in 100.  That is a
+   real specification and nothing in the notes states it.
+
+d) Spectral isolation -- the real reason to run a bias this large.
+   The m_F = +-1 lines move at 700 kHz/G, so at 5 G they sit
+   3.50 MHz away, 536x the Rabi frequency.  Off-resonant leakage
+   goes as (Omega / 2 delta)^2 = 8.7e-07, which is nothing.
+   At 0.5 G it would be 350 kHz away and the leakage 8.7e-05,
+   the same order as the composite-pulse residual.  5 G is doing real
+   work here, not just naming a quantization axis.
+
+==============================================================================
+5.  POWER, AT THE RECOMMENDED GEOMETRY
+==============================================================================
+2 x 15 dBi at (12, 8) cm, sequential.  At 1.09 W accepted per horn the
+pair gives 6.54 kHz.  Omega goes as sqrt(P), so:
+
+  accepted / horn   amp output   with 3 dB   Omega/2pi    pi time
+-----------------------------------------------------------------
+          0.27 W       0.63 W      1.26 W       3.25 kHz     154 us
+          1.09 W       2.56 W      5.10 W       6.54 kHz      77 us
+          4.36 W      10.22 W     20.39 W      13.07 kHz      38 us
+          9.81 W      23.00 W     45.88 W      19.61 kHz      26 us
+-----------------------------------------------------------------
+
+Only one horn radiates at a time, so the amplifier sees one horn's load and
+the peak requirement is a single horn's -- the pair costs no more power than
+one horn.  What it costs is nothing; what it buys is half the spread.
+
+Reading the table: the geometry is slower than the notes' 42 us because the
+horns are further off the atoms' line and there is no coherent array gain.
+Getting back to ~40 us needs about 4.4 W accepted, 10 W at the amplifier
+output, 20 W with headroom -- which the 10 W Qubig does NOT cover, and the
+2 W QPA2610 is nowhere near.  Either the pi time target relaxes to ~75 us at
+1.1 W, or the amplifier gets bigger.  THIS IS THE TRADE THAT NEEDS A DECISION,
+and it needs the required pi time to make it.
+
+==============================================================================
+6.  ASSUMPTIONS -- NONE OF THESE ARE MEASURED
+==============================================================================
+ * THE DRIVE IS EXACTLY ON RESONANCE.  Every detuning number in 4c is the
+   error from coil drift ALONE.  A static calibration offset, a missing
+   second-order Zeeman correction (10.69 kHz!), a synthesizer frequency
+   error or an AC Stark shift from the trap would each add directly, and
+   none of them is in this model.  This is the single biggest unverified
+   assumption in the whole budget.
+ * The far-field pattern is a Gaussian main lobe from the quoted gain.
+   Every candidate here sits inside its own Rayleigh distance, so this is
+   an extrapolation, not a valid field solution.
+ * The absolute field scale is calibrated to the source note's own 11.80 kHz
+   for one 20 dBi horn at 16 cm.  Spreads do not depend on it; fields do.
+ * The glass cell, the chamber walls and the coils are not in the model.  A
+   horn pointed into metal and glass has reflections this ignores.
+ * Sequential driving assumes the switch settles fast against the 40 us
+   pulse and that both horns are calibrated to the same delivered power.
+
+grid 2001 points over 11 cm, lambda 3.2612 cm, calibration 0.1811 kHz/unit

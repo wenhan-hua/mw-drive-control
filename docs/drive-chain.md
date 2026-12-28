@@ -9,7 +9,10 @@ The two OP items on the same page (AOM, EOM) are reviewed at the end.
 The horn study says the field varies by ~21% RMS across the 11 cm travel and
 that gain cannot fix it ([horn-geometry.md](horn-geometry.md)). A fractional
 Rabi error ε is a rotation-angle error of επ on a π pulse, so 20.9% RMS is
-**0.66 rad** of rotation error — a gate that simply does not close.
+**0.66 rad** of rotation error — a gate that simply does not close. The best
+geometry available ([horn-array/](../horn-array/)) gets the spread down to 7.9%
+RMS, which is still **0.59 rad at the worst atom**: better, and nowhere near
+enough.
 
 There are only three ways out, and the notes name all three: flatten the B field
 (shim coils), flatten the microwave field (geometry), or **correct the residual
@@ -25,9 +28,45 @@ I = A\cos\phi,\;\; Q = A\sin\phi$$
 gives amplitude, phase, detuning (as dφ/dt) and pulse shape from the same two
 channels. **So "I/Q modulation (?)" in the notes resolves to: yes, required** —
 not as a convenience, but because it is the only part of the chain that can
-absorb the 0.66 rad the geometry cannot remove. This is the single most
+absorb what the geometry cannot remove. This is the single most
 important link between the two notes and it is worth stating plainly: *the horn
 study is what makes I/Q non-optional.*
+
+### What the composite pulse is actually worth — simulated, not cited
+
+Simulated with explicit SU(2) propagators
+([`scripts/composite_pulse.py`](../scripts/composite_pulse.py)). A segment of
+nominal angle θ at drive phase φ, with fractional amplitude error ε and reduced
+detuning d = Δ/Ω, rotates by θ·N about ((1+ε)cos φ, (1+ε)sin φ, d)/N with
+N = √((1+ε)² + d²); a sequence is the ordered product. **SCROFULOUS is three π
+pulses at phases 60° / 300° / 60°** — three π pulses at a shared phase would be
+one π pulse (3π ≡ π), and tipping the middle one keeps the net rotation a π while
+making the three segments' first-order sensitivities cancel. That it really is a
+π is checked, not assumed: at ε = 0, all three sequences flip |0⟩ → |1⟩ with
+P = 1.000000000.
+
+Fed with the real field profile from the recommended geometry — 201 atoms over
+11 cm, ε from −0.189 to +0.081, RMS 0.0795:
+
+| sequence | length | worst atom, state | worst atom, gate | as an angle |
+|---|---:|---:|---:|---:|
+| bare π | 77 µs | 8.55e−2 | 8.55e−2 | 0.5933 rad |
+| **SCROFULOUS** | 230 µs | 6.24e−4 | 5.63e−3 | 0.1503 rad |
+| BB1 | 383 µs | 2.69e−4 | 4.03e−4 | 0.0402 rad |
+
+Measured scaling of **gate** infidelity (1 − F² on the propagator), fitted rather
+than quoted: **ε²·⁰⁰ → ε⁴·⁰⁰ → ε⁶·⁰⁰**. On the **population** measure
+(1 − P(flip), what atom counting shows) SCROFULOUS reads ε⁶·⁰⁰ instead, two
+orders better, because a π pulse driven from a pole is blind to part of the
+residual — which is the point a citation alone would have hidden. Use the state
+column for a single π pulse measured by counting; use the gate column when the
+pulse sits inside a Ramsey sequence or a longer gate.
+
+**The price is length**, and it has to fit under two ceilings neither note
+states: the transport time and the coherence time. **Time-optimal modulation is
+how that length is paid down** while the suppression is kept — and it is the one
+thing here that cannot yet be computed, because it needs the required π time and
+a measured coherence time first.
 
 ## Method A vs Method B
 
@@ -48,7 +87,7 @@ The scaling in appendix 3 is right: −114 dBc/Hz at 1 GHz, +20log₁₀(4.596) 
 9.2 GHz. Method A is ~14 dB better. Two refinements:
 
 - The comparison is slightly off-offset — the SG386 number is at 20 kHz, the LMX2594 numbers at 10 kHz and 100 kHz. Since the LMX2594 plot is nearly flat across that decade (−108.9 → −111.4), ~−109 dBc/Hz is the fair 20 kHz figure, so the 14 dB gap stands.
-- **20 kHz is the right offset to be looking at**, which the notes do not say but should: with π times of 68–120 µs the gate bandwidth is 1/T ≈ 8–15 kHz, so noise at a few tens of kHz is what lands inside the gate.
+- **20 kHz is the right offset to be looking at**, which the notes do not say but should: with π times of 77 µs bare and 230 µs under a composite sequence, the gate bandwidth is 1/T ≈ **4–13 kHz**, so noise at a few tens of kHz is what lands inside the gate.
 
 Converting both to an RMS phase error over 1 kHz – 1 MHz
 ([outputs/error-budget.txt](../outputs/error-budget.txt), flat-L(f) fill, which
@@ -56,15 +95,32 @@ overestimates):
 
 | Error source | rotation-angle error | relative |
 |---|---|---|
-| **Rabi RMS 20.9%** (20 dBi at 16 cm) | **0.657 rad** | **131×** |
-| **Rabi RMS 12.6%** (0° tilt at 10.1 in) | **0.396 rad** | **79×** |
+| **Rabi RMS 20.9%** (the notes: 20 dBi at 16 cm) | **0.657 rad** | **131×** |
+| **Rabi spread 7.9%, worst atom** (two 15 dBi, sequential) | **0.593 rad** | **119×** |
+| the same, after a SCROFULOUS π | 0.150 rad | 30× |
 | phase noise, Method A | 0.0050 rad (0.29°) | 1× |
 | phase noise, Method B | 0.0259 rad (1.49°) | 5.2× |
+| B₀ detuning, 100 mG of coil drift at 5 G | 0.131 rad | 26× |
 
-**Both options' phase noise is 1–2 orders of magnitude below the field
+**Both options' phase noise is two orders of magnitude below the field
 non-uniformity.** Method B's 14 dB penalty is real and still irrelevant next to
 the dominant term. The notes frame the choice as a phase-noise contest and then
-pick on phase noise; on this budget phase noise does not separate them.
+pick on phase noise; on this budget phase noise does not separate them. Note
+also that a **static** phase offset costs nothing at all on a bare π pulse — a π
+rotation about any equatorial axis still flips the qubit — so phase error only
+becomes a population error inside a composite sequence, where it grows as
+√(segments): 0.0050 → 0.0087 → 0.0112 rad for bare → SCROFULOUS → BB1. It goes
+*up* as the intensity term comes down, and is still 17× below it.
+
+> ⚠️ **Assumed throughout, and doing more work than any other assumption here:
+> the drive is exactly on resonance.** The detuning row is coil *drift* only. A
+> static calibration error, a missing second-order Zeeman correction (+10.69 kHz
+> at 5 G — **1.6× the Rabi frequency**), a synthesizer frequency error or an AC
+> Stark shift from the trap would each add directly, and none is in the model.
+> **No composite pulse absorbs a static detuning**: against one, SCROFULOUS is
+> about 4× *worse* than a bare pulse, because it spends three times as long being
+> off resonance. See [composite_pulse.py](../scripts/composite_pulse.py) and
+> [outputs/composite-pulse.txt](../outputs/composite-pulse.txt).
 
 ### What does separate them
 
@@ -86,14 +142,27 @@ Caltech used 10 W (Qubig "QDA"). That part number is not on Qubig's site; QDB or
 QDX are the likely series, and a quote request has gone out. QPA1013D is
 unavailable (DigiKey die only). A 12 W alternative exists.
 
-The amplifier cannot actually be chosen yet, because **no required Rabi
-frequency has been stated and no power budget exists**. Note the gap in the
-notes' own numbers: the repump drive uses a **2 W** QPA2610, while the gate plan
-assumes **10 W** — a 5× power difference is 2.2× in Rabi frequency, which is the
-difference between a 68 µs and a 150 µs π pulse. The decision needs: target π
-time → required Ω → required B field at the atoms → required flux → P_acc, then
-back out cable loss, connector loss and horn mismatch. That calculation does not
-exist in either note, and nothing can be ordered until it does.
+The power budget now exists (`horn-array/scripts/power_budget.py`), and it
+narrows the choice without closing it. At the recommended geometry — two 15 dBi
+horns above the travel, fired one at a time, so the amplifier only ever sees one
+horn's load:
+
+| accepted / horn | amp output, +3.7 dB | with 3 dB headroom | Ω/2π | π time |
+|---:|---:|---:|---:|---:|
+| **1.09 W** | **2.56 W** | **5.10 W** | **6.54 kHz** | **77 µs** |
+| 4.36 W | 10.22 W | 20.39 W | 13.07 kHz | 38 µs |
+
+**The 10 W part covers 77 µs twice over and does not cover 40 µs at all.** Ω goes
+as √P, so every halving of the π time costs 4× the power. Note the gap in the
+notes' own numbers that this resolves: the repump drive uses a **2 W** QPA2610
+while the gate plan assumes **10 W**, and 5× in power is 2.2× in Rabi — 2 W is
+not enough for either row above.
+
+What is still missing is not the budget but its **input**: no *required* π time
+has been stated anywhere, so 5.1 W is what this geometry at 1.1 W implies rather
+than what the experiment demands. And the target has to be met *after* a
+composite sequence has tripled the pulse length — 77 µs bare becomes 230 µs under
+SCROFULOUS.
 
 ### Chain items not yet in the notes
 
@@ -103,6 +172,7 @@ adding before ordering:
 - **An SMA→WR-90 transition** (mentioned in the horn options, not in the chain) and its loss.
 - **Isolator or circulator** between PA and horn — a horn pointed into a metal-and-glass chamber at 25 cm reflects, and a 10 W PA does not want that back.
 - **A directional coupler + power monitor** after the PA, so delivered power is a measured quantity rather than an assumed one. Given that $P_\mathrm{acc}$ is the unstated parameter in the whole field calculation, this is how it stops being unstated.
+- **An SPDT switch** that alternates the two horns. Sequential firing is what makes the two-horn arrangement worth building, and it needs the switch to settle fast against a 77 µs pulse and both arms calibrated to the same delivered power — an imbalance re-introduces exactly the first-order error the arrangement cancels.
 - **Where the AWG, the synth and the experiment sequencer share a clock.** "Sharing the same clock" is in option 1's title but no distribution scheme is given; I/Q phase coherence across a composite pulse depends on it.
 
 ## The two OP items on the same page

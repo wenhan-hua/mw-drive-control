@@ -2,194 +2,282 @@
 
 Transverse MW gate on the transported Cs array, reviewed from `06.09-23.26 | OP plan recap + drive` and `06.26.26 | EM intensity simulation on various MW horn config`.
 
-**Cs clock** |3,0⟩ ↔ |4,0⟩ at 9.192631770 GHz  ·  **λ** 3.26 cm  ·  **travel** 11 cm  ·  **horns** WR-90
+**Cs clock** |3,0⟩ ↔ |4,0⟩ at 9.192631770 GHz  ·  **λ** 3.26 cm  ·  **travel** 11 cm  ·  **B₀** 5 G, perpendicular to the side view  ·  **horns** WR-90
 
 ---
 
 ## 1. Where it stands
 
-![The chain from reference through synthesizer, I/Q mixer, amplifier and splitter to two 15 dBi horns, one either side of the travel, radiating onto the Cs array](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-01-big-picture.png)
+![The chain from reference through synthesizer, I/Q mixer, amplifier and a switch to two 15 dBi horns mounted above the travel at its upper corners, radiating down onto the Cs array, with B-zero out of the page at 5 gauss](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-01-big-picture.png)
 
-The horn question is **answered**: two 15 dBi horns, one to the left and one to the right of the travel, 18° in, at 16 cm. The drive chain is settled too — LMX2594 direct, HASCO I/Q mixer, 10 W amplifier.
+**Settled:** two 15 dBi horns at the upper corners of the side view, station ±12 cm, height 8 cm, **fired one at a time**. Chain: LMX2594 direct → HASCO I/Q mixer → amplifier → switch. Synthesizer programmed to **9.192642456 GHz**, not the bare transition.
 
-**One number is still missing, and everything still open hangs off it: the required π time.** It sets the amplifier, and it decides whether composite pulses are affordable.
+**Open, and everything else hangs off it: how fast does the gate have to be?** At 1.1 W accepted the π pulse is 77 µs. Getting to 40 µs needs ~20 W at the amplifier. That is the decision this review cannot make.
 
 ---
 
 ## 2. The three options, drawn and on one scale
 
-![Three options with their geometry sketched: one 20 dBi horn facing down the travel leaves 0.657 rad and does not fit; two 15 dBi horns left and right leave 0.465 rad and fit; the same two with a composite pulse leave about 0.069 rad at three to five times the length](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-02-three-options.png)
+![Three options with their geometry drawn in side view: the notes' single 20 dBi horn facing down the travel leaves 0.657 rad and has no part that fits; two 15 dBi horns at the upper corners fired one at a time leave 0.593 rad at 7.9 percent spread; the same two with a SCROFULOUS composite pulse leave 0.150 rad at three times the length](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-02-three-options.png)
 
-| | what changes | error left on a π pulse | π time | fits? |
-|---|---|---|---|---|
-| **A** one 20 dBi, facing down the travel | *the notes' choice* | 0.657 rad | 42 µs | ❌ no |
-| **B** two 15 dBi, left + right at 18° | *where the horns go* | **0.465 rad** | 40 µs | ✅ yes |
-| **C** the same two, composite pulse | *how the pulse is shaped* | **~0.069 rad** | 119–198 µs | ✅ yes |
+| | what changes | error at the worst atom | π time | spread | fits? |
+|---|---|---|---|---|---|
+| **A** one 20 dBi, facing down the travel | *the notes' choice* | 0.657 rad | 42 µs | 20.9% | ❌ no |
+| **B** two 15 dBi above, one at a time | *where the horns go* | 0.593 rad | 77 µs | **7.9%** | ✅ yes |
+| **C** the same two, SCROFULOUS pulse | *how the pulse is shaped* | **0.150 rad** | 230 µs | 7.9% | ✅ yes |
 
-A and B differ in **where the horns go**. B and C differ in **how the pulse is shaped** — same hardware, longer pulse. Phase noise is the same hairline in all three, so it does not choose between them.
+A and B differ in **where the horns go**; B and C differ in **how the pulse is shaped** — same hardware.
 
-**→ B now. C only if the gate needs better than 0.465 rad — which the required π time decides.**
+**B is not faster than A, and on the worst atom it is barely better.** What B fixes is that **A has no part that fits the envelope**, and that B halves the spread which C then has to clean up. The error bars are quoted at the worst atom in the array rather than the RMS, because that is what the gate has to survive.
 
-### Where the "20.9%" comes from
+### Where the "20.9%" comes from, and why B's is 7.9%
 
-The horn sits a fixed distance away, so the nearest atom is 10.5 cm from it and the furthest 21.5 cm. The drive gets weaker with distance, so the near atoms are driven about twice as hard as the far ones. A π pulse has one length, so it can only be correct for one of them — 20.9% is the RMS of that mismatch across the array, and 0.657 rad is the same thing expressed as leftover rotation angle.
+The horn sits a fixed distance away, so the nearest atom is closer to it than the furthest. The drive gets weaker with distance, so the near atoms are driven harder. A π pulse has one length, so it can only be correct for one of them — the percentage is the RMS of that mismatch across the array, and the rad figure is the same thing as leftover rotation angle.
 
-It depends on the **standoff**, not on the horn: 10, 15 and 20 dBi all give 20.9% at 16 cm. Which is why buying a bigger horn does not change it, and moving the horns does.
+20.9% is what **one** horn gives at 16 cm, and it depends on the standoff, not the gain: 10, 15 and 20 dBi all give 20.9% there. 7.9% is what **two** horns give when they are fired one at a time, because each one's profile falls off toward the end of the travel that is far from it, and averaging two opposite slopes flattens the result.
 
 ---
 
-## 3. The horn — two, one to the *left* and one to the *right*
+## 3. Two horns above the travel — and how they are driven
 
-![The two-horn arrangement from two directions: end-on, where the horns are plainly left and right of the travel with nothing above or below; and in plan, where the 18 degrees is visible and both horns are equidistant from every atom](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-03-two-horns.png)
+![Side view of two horns above the travel at station 12 cm and height 8 cm, with the Rabi profile across the travel plotted three ways: one horn alone at 14.3 percent spread, the pair driven coherently at 48.3 percent with interference fringes, and the pair fired one at a time at 7.9 percent](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-03-two-horns-above-the.png)
 
-Two mountings exist — **left and right of the travel, in the horizontal plane**. Nothing above, nothing below, so the array is exactly two horns.
+Both horns are **above** the travel, separated **along** it. That means they are **never the same distance from a given atom**, and that single fact decides more than where they sit.
 
-Both stand the **same distance from every atom**, so one synthesizer drives them in phase and their fields add in **amplitude**, not power: two horns give 2× the field where one horn at twice the power gives 1.41×. That is 3 dB of amplifier, free.
-
-| | 1 × 20 dBi, down the axis | 2 × 15 dBi, left + right at 18° |
+| | 1 × 20 dBi, down the travel | 2 × 15 dBi above, one at a time |
 |---|---|---|
-| Field at the atoms | 11.80 kHz | ✅ **12.61 kHz** |
-| Spread across the travel | ❌ 20.9% | ✅ **14.8%** |
-| π time | 42 µs | 40 µs |
+| Mean field at the atoms | 11.80 kHz | 6.53 kHz |
+| Spread across the travel | ❌ 20.9% | ✅ **7.9%** |
+| π time at 1.1 W accepted | 42 µs | ⚠️ 77 µs |
 | Size, in | ❌ 11.25 × 4.40 × 3.30 | ✅ **5.2 × 2.5 × 1.8** |
-| Can be angled at all | ❌ no — 16° beam runs off an 11 cm travel | ✅ yes — 29° beam |
-| Part exists and fits | ❌ no | ✅ **yes** |
+| Two horns interfere? | n/a | ✅ no — fired separately |
+| A part exists and fits | ❌ **no** | ✅ **yes** |
 
-### How the 18° was chosen
+### Why they cannot be driven from one source
 
-**First attempt, and why it was wrong.** Minimising the spread on its own gives a useless answer: aim the beam far enough off the atoms and they all sit in the same weak tail, which is perfectly uniform and a sixth of the field. The first scan did exactly that and reported "optimal" configurations nobody could use.
+Horn distance to an atom is `r(x) = √((x−a)² + h²)` — station along the travel, height above it, nothing else. The two horns have `a = ±12 cm`, so the path difference **sweeps 5.3 wavelengths across the array**. Driven from one source the two fields arrive with a position-dependent relative phase and the sum ripples:
 
-**Posed properly** — *the most field reachable at or under a spread ceiling* — scanning angle 15–60° and aim point ±15 cm, for one 15 dBi horn at 16 cm:
+| station | height | from vertical | path difference | fringes across | period in x |
+|---|---|---|---|---|---|
+| 15.0 cm | 5.5 cm | 69.9° | 20.50 cm | 6.28 | 1.74 cm |
+| 13.9 cm | 8.0 cm | 60.1° | 18.77 cm | 5.76 | 1.88 cm |
+| 11.3 cm | 11.3 cm | 45.0° | 15.09 cm | 4.63 | 2.31 cm |
+| 8.0 cm | 13.9 cm | 29.9° | 10.51 cm | 3.22 | 3.27 cm |
+| 0 cm | 16.0 cm | 0° | 0 | 0 | ∞ |
 
-| spread ceiling | angle | aim | field |
+Staying inside half a fringe across all 11 cm needs the horns within **4.25° of vertical** — i.e. both in the same place. **So a coherent pair does not exist at any usable separation.** The "two horns in phase give 2× the field for 1× the power" argument belongs to a different geometry and does not apply here.
+
+Three ways to drive the pair, 2 × 15 dBi at (11.3, 11.3) cm:
+
+| how driven | mean | spread | min / max |
 |---|---|---|---|
-| 20% | 15.0° | +1 cm | 6.49 kHz |
-| **15%** | **18.0°** | **−2 cm** | **6.31 kHz** |
-| 10% | 24.0° | −3 cm | 6.00 kHz |
-| 5% | 21.5° | −14 cm | 5.13 kHz |
+| **coherent** — one source, split | 7.62 kHz | ❌ 43.7% | 0.62 / 12.75 kHz |
+| **CW separate** — two sources, offset | 8.10 kHz | 10.3% | 6.22 / 9.01 kHz |
+| **sequential** — one horn at a time | 5.71 kHz | ✅ 10.4% | 4.39 / 6.37 kHz |
 
-So 18° is not an optimum — it is **where a 15% ceiling lands**. Tightening to 10% costs only 5% of the field and is probably worth taking; 5% costs 19% and needs the beam aimed 14 cm off centre, where this model stops being trustworthy. A 20 dBi horn cannot reach 5% anywhere in the window.
+- **Coherent** is unusable: the fringes *are* the spread.
+- **CW separate** needs the sources offset by much more than 1/T = 25 kHz to average the cross term away — and 25 kHz is twice the Rabi frequency, so the offset that kills the fringes also takes the drive off resonance. Two nominally identical sources are worse: their relative phase drifts between shots, so the fringe pattern moves and the error stops being calibratable.
+- **Sequential** works and needs nothing new — the switch is already in the chain. Only one horn radiates at a time, so there is no cross term, and the **rotation angles add**: the effective rate is the arithmetic mean of the two single-horn rates.
 
-**Both horns must sit in the same transverse plane.** Distance to an atom depends only on position along the cell axis and offset from it, so horns at one station share it exactly. Put them at *opposite ends* instead and the path difference sweeps 5.7 wavelengths across the travel — the spread goes to **45%**, and they cannot be decorrelated without driving the qubit off resonance.
+### Why a mean of two profiles is flat and a quadrature sum is not
 
-Scripts: `horn-array/scripts/sweep.py` → `horn-array/outputs/sweep.txt`, sections 7–8.
+Write the two rates as `Ω₁ = Ω(1+u)` and `Ω₂ = Ω(1−u)`. The arithmetic mean is `Ω` exactly, for any u. The quadrature sum is `Ω√2·√(1+u²)` and keeps the second order. That is the whole reason sequential beats both other schemes on uniformity. Across the travel, 2 × 15 dBi at (11.3, 11.3) cm:
 
-### How much power each horn needs, and why more is better
+| x (cm) | upper right | upper left | mean | quad sum |
+|---|---|---|---|---|
+| −5.5 | 4.09 | 4.69 | **4.39** | 6.22 |
+| −2.2 | 5.54 | 6.59 | **6.06** | 8.61 |
+| 0.0 | 6.37 | 6.37 | **6.37** | 9.01 |
+| +2.2 | 6.59 | 5.54 | **6.06** | 8.61 |
+| +5.5 | 4.69 | 4.09 | **4.39** | 6.22 |
 
-Worked backwards from the field, since neither note states the power. Assumes B₀ vertical with the horns beside the cell, where coupling is full and uniform.
+One horn alone: 5.71 kHz at 13.3%. The pair: 5.71 kHz at 10.4%. **The mean field does not change** — sequencing buys uniformity, not field. Field comes from power.
 
-| | accepted at the horn | at the amplifier (+3.7 dB losses) | with 3 dB headroom |
-|---|---|---|---|
-| 1 × 15 dBi alone | 3.94 W | 9.2 W | 18.5 W |
-| **2 × 15 dBi, each** | **0.99 W** | **2.3 W** | **4.6 W** |
+### Where to put them, given a minimum height
 
-**→ ~4.6 W per channel.** That rules out the **2 W QPA2610** and points at the **10 W Qubig QDA/QDB/QDX**, which the lab already runs. Two horns means either two chains or one amplifier and a splitter — the splitter costs 3 dB and the array gives 3 dB back, so it is a wash in power and a saving in parts.
+How far the horns must clear the travel is mechanical, so height is the **input**. For each height, the station is scanned 2–24 cm and the aim point ±6 cm, maximising the mean field subject to a 10% spread ceiling. 15 dBi:
 
-**Why not just buy the minimum.** Ω goes as √P, so every halving of the π time costs 4× the power:
+| height | station | aim | slant R | mean | spread | π time |
+|---|---|---|---|---|---|---|
+| 4 cm | 8.0 cm | +2.5 | 8.9 cm | 9.86 kHz | 9.2% | 51 µs |
+| 6 cm | 9.0 cm | +2.0 | 10.8 cm | 8.14 kHz | 9.9% | 61 µs |
+| **8 cm** | **9.5 cm** | **+2.0** | **12.4 cm** | **7.01 kHz** | **9.6%** | **71 µs** |
+| 12 cm | 9.5 cm | +2.0 | 15.3 cm | 5.64 kHz | 9.7% | 89 µs |
+| 20 cm | 7.0 cm | +0.5 | 21.2 cm | 4.30 kHz | 9.9% | 116 µs |
 
-| power / horn | Ω/2π | π time |
-|---|---|---|
-| 0.25 W | 6.30 kHz | 79 µs |
-| 0.99 W | 12.61 kHz | 40 µs |
-| 3.94 W | 25.22 kHz | 20 µs |
+**Lower is strictly better** — more field at the same spread — so the design is set by whatever clearance the chamber actually needs, not by an optimum. **Tell me the minimum height and this table gives the answer.** 20 dBi is worse here, not better: its 16° beam is narrow against an 11 cm travel, so 2 × 20 dBi at (12, 8) gives 9.71 kHz at **25.1%** spread.
 
-The gate has to finish inside the transport time *and* the coherence time, and a composite sequence multiplies whatever the bare π time is by 3–5. So the amplifier is not sized by "what reaches 12.61 kHz" — it is sized by "what still works once the pulse is 5× longer". **That is the argument for 10 W over 2 W.**
+### How much power, and why more is better
 
-*Sanity check: the note's own 20 dBi / 16 cm / 11.80 kHz figure implies **1.09 W** accepted, which a 2 W amplifier would just cover. That is almost certainly what the simulation assumed — but it never says so.* Script: `horn-array/scripts/power_budget.py`.
+Only one horn radiates at a time, so the amplifier sees one horn's load: **the pair costs no more power than a single horn.** At the recommended (12, 8) cm, Ω ∝ √P:
+
+| accepted / horn | amp output (+3.7 dB) | with 3 dB headroom | Ω/2π | π time |
+|---|---|---|---|---|
+| 0.27 W | 0.63 W | 1.26 W | 3.25 kHz | 154 µs |
+| **1.09 W** | **2.56 W** | **5.10 W** | **6.54 kHz** | **77 µs** |
+| 4.36 W | 10.22 W | 20.39 W | 13.07 kHz | 38 µs |
+| 9.81 W | 23.00 W | 45.88 W | 19.61 kHz | 26 µs |
+
+This geometry is **slower than the notes' 42 µs** — the horns are further off the atoms' line and there is no coherent array gain. Getting back to ~40 µs needs **20 W with headroom**, which the **10 W Qubig does not cover** and the 2 W QPA2610 is nowhere near. So either the π time target relaxes to ~75 µs at 1.1 W, or the amplifier gets bigger. **This is the trade that needs a decision, and it needs the required π time to make it.**
 
 ### Parts list
 
 | | part | qty | note |
 |---|---|---|---|
-| Synthesizer | TI **LMX2594** (LMX2592EVM board) | 1 | reaches 9.1926 GHz directly |
+| Synthesizer | TI **LMX2594** (LMX2592EVM board) | 1 | program to **9.192642456 GHz** |
 | I/Q mixer | HASCO **HMQ3531** | 1 | ~$1.5k, in stock, 8–18 GHz, LO +10…+16 dBm |
-| AWG | existing — I and Q, arbitrary A(t), φ(t) | — | for composite pulses |
-| Amplifier | **Qubig QDA / QDB / QDX**, 10 W | 1–2 | 4.6 W needed per channel; **not** the 2 W QPA2610 |
-| Splitter | 2-way, 9.2 GHz | 1 | if driving both horns from one amplifier |
+| AWG | existing — I and Q, arbitrary A(t), φ(t) | — | the composite sequence needs phase steps |
+| Amplifier | 10 W **Qubig QDA/QDB/QDX**, or larger | 1 | 5 W with headroom at 77 µs; **20 W** at 40 µs |
+| **Switch** | SPDT, 9.2 GHz, fast against 77 µs | **1** | **this is what makes the pair work** |
 | **Horn** | **Pasternack PEWAN090-15ELSF**, 15 dBi | **2** | 5.2 × 2.5 × 1.8 in |
 | Transition | SMA → WR-90 | 2 | **missing from both notes** |
 | Isolator | 9.2 GHz, between PA and horn | 2 | **missing from both notes** |
 | Coupler + monitor | directional coupler + power head | 1 | **missing from both notes** |
-| Filter, switch, attenuator | per the chain diagram | 1 ea | |
+| Coil supply | stable to ~1 part in 10³ at 5 G | — | **never specified** — see appendix B |
 | Clock distribution | AWG + synth + sequencer on one reference | — | **scheme never stated** |
 
-Alternatives if 15 dBi is dropped: 10 dBi **PE9856B/SF-10** (2 × gives 7.15 kHz, 70 µs — too slow) or 20 dBi **PEWAN090-20ELSF** (does not fit). **QPA1013D** is unavailable.
+**Not** the 2 W QPA2610. **QPA1013D** is unavailable. 10 dBi `PE9856B/SF-10` is an alternative at lower field; 20 dBi `PEWAN090-20ELSF` neither fits nor helps.
 
 ---
 
-## 4. Error budget — phase error against Rabi intensity error
+## 4. Error budget — intensity against phase against detuning
 
-![Error channels on a logarithmic scale: Rabi intensity error 0.465 rad falling to 0.069 under composite pulses; drive phase error 0.005 rad rising to 0.009 inside a three-segment sequence; B-zero detuning 0.00014 rad; and 0.914 rad if B-zero lies along the transport](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-04-error-budget.png)
+![Error channels on a logarithmic scale: Rabi intensity 0.593 rad falling to 0.150 under SCROFULOUS and 0.040 under BB1; drive phase 0.005 rad rising to 0.011 inside a five-segment sequence; B-zero detuning 0.0013 rad at 1 milligauss rising to 0.13 at 100 milligauss](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-04-error-budget.png)
 
-Every channel converted to the same unit — the rotation-angle error it leaves on a π pulse. Hollow marks are a bare pulse, filled marks the same channel under I/Q control. **0.0633 rad is the line where the gate reaches 99.9% fidelity.**
+Every channel as the rotation-angle error left on a π pulse at the worst atom. 0.0633 rad is 99.9% fidelity.
 
-| channel | bare π pulse | under I/Q control |
-|---|---|---|
-| **Rabi intensity** — field spread across the travel | ❌ **0.4650 rad** | ✅ **0.0688 rad** |
-| **Drive phase** — synthesizer phase noise, Method A | 0.0050 rad | 0.0087 rad |
-| **B₀ detuning** — 1 mG drift at 1 G, 2nd-order Zeeman | 0.00014 rad | cancelled by any echo |
-| *Polarization projection — only if B₀ is axial* | ❌ *0.9142 rad* | ❌ *0.9142 rad* |
+| channel | bare π pulse | SCROFULOUS | BB1 |
+|---|---|---|---|
+| **Rabi intensity** — worst atom, 7.9% RMS spread | ❌ **0.5933 rad** | **0.1503 rad** | ✅ **0.0402 rad** |
+| **Drive phase** — phase noise, Method A | 0.0050 rad | 0.0087 rad | 0.0112 rad |
+| **B₀ detuning** — 1 / 10 / 100 mG of coil drift at 5 G | 0.0013 / 0.013 / **0.131 rad** | — | — |
+| pulse length | 77 µs | 230 µs | 383 µs |
 
-**→ The gate is amplitude-limited in every regime.** The intensity error is 93× the phase error on a bare pulse and still 8× it after correction, so phase noise never becomes the discriminator — **the notes rank the two drive options on the one axis that does not decide between them.**
+**The gate is intensity-limited, and only intensity is worth correcting.** Phase noise is 100× below it and stays there — so the notes rank the two drive options on the one axis that does not decide between them. Note the phase row goes **up**, not down: a static phase offset costs *nothing* on a bare π pulse (a π rotation about any equatorial axis still flips the qubit), and only becomes a population error inside a composite sequence, growing as √(number of segments).
 
-Two things only visible once the channels sit side by side:
+> ⚠️ **ASSUMED: the drive is exactly on resonance.** The detuning row above is coil drift **only**. A static calibration error, a missing 10.69 kHz second-order Zeeman correction, a synthesizer frequency error or an AC Stark shift from the trap would each add **directly** to that row, and none of them is modelled. **This is the single biggest unverified assumption in the document.** At 5 G the channel is no longer negligible either — 100 mG of drift is 0.131 rad, the same size as what SCROFULOUS leaves, so it would undo the correction.
 
-- **A static phase offset costs nothing on a bare π pulse.** A π rotation about *any* equatorial axis still takes |0⟩ to |1⟩, so phase error appears only in the output phase. It turns into a population error exactly where relative phases matter — inside a composite sequence — which is why the phase row goes **up**, not down, as the intensity row comes down. It is still 8× below after that.
-- **Dynamical decoupling buys nothing on the magnetic channel.** The clock transition is first-order field insensitive, so 1 mG of drift is 0.85 Hz of detuning — **3400× below the intensity term** before any correction at all. Even 10 mG at 3 G stays 100× below it.
+---
 
-Script: `scripts/gate_errors.py` → `outputs/gate-errors.txt`.
+## 5. The composite pulse — how it works, and what it is worth
 
-### What time-optimal I/Q modulation is for
+![The SCROFULOUS sequence drawn as three pi pulses at drive phases 60, 300 and 60 degrees, with a simulated log-log plot of gate infidelity against fractional amplitude error showing a bare pulse scaling as epsilon squared, SCROFULOUS as epsilon to the fourth, and BB1 as epsilon to the sixth](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-05-composite-pulse.png)
 
-![The trade: a bare 40 microsecond pulse leaves 0.465 rad; a three-segment composite sequence of 119 to 198 microseconds leaves 0.069 rad; time-optimal shaping aims for the same suppression in less time, not yet computed](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-05-time-optimal-i-q.png)
+The intensity error is **systematic and static**: each atom's error is set by where it sits and does not change during the pulse. That is exactly the error class composite pulses were built for — and the only reason I/Q modulation is mandatory rather than convenient.
 
-The correction is not free. A SCROFULOUS-type sequence cancels the amplitude error to first order by splitting the pulse into segments, leaving O(ε²) — 0.465 rad becomes 0.069, which lands on 99.9%. The cost is **3–5× the pulse length: 119–198 µs against a 40 µs bare pulse.**
+**SCROFULOUS** is three π pulses at drive phases **60° / 300° / 60°**. Three π rotations are one π rotation (3π ≡ π), so tipping the middle one's phase keeps the net gate right while making the three over/under-rotation sensitivities cancel to first order. **BB1** does the same to second order in five segments.
 
-That length has to fit under two ceilings, **neither of which is written down anywhere**: the transport time and the coherence time. **Time-optimal modulation is how the length is paid down** while the suppression is kept — and it is the one thing here that cannot yet be computed, because it needs the required π time and a measured coherence time first.
+### How it was simulated, and what came out
 
-The dephasing term that *could* justify decoupling is not magnetic — it is whatever the transport itself does to the qubit: trap light shift along the travel, motional heating, the ramp. No note quantifies it, and nothing here can. It has to be measured.
+Propagators built explicitly — a resonant segment of nominal angle θ at drive phase φ, with fractional amplitude error ε and detuning d = Δ/Ω, rotates by `θ·N` about `((1+ε)cos φ, (1+ε)sin φ, d)/N` where `N = √((1+ε)² + d²)`. Each sequence is that formula composed, then checked at ε = 0: all three flip with P = 1.000000000, so they really are π pulses.
 
-### The coil configuration, and why it is a gate question
+Gate infidelity against ε:
 
-![Two coil configurations: with B-zero vertical and the horns beside the cell the microwave field lies along B-zero at every atom and the projection is exactly 1; with B-zero along the transport and a horn on the axis the field is perpendicular to B-zero and the projection is exactly 0](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-06-coil-configuration.png)
+| ε | bare π | SCROFULOUS | BB1 |
+|---|---|---|---|
+| 0.30 | 2.06e−1 | 3.41e−2 | 5.95e−3 |
+| 0.20 | 9.55e−2 | 7.06e−3 | 5.65e−4 |
+| 0.10 | 2.45e−2 | 4.53e−4 | 9.25e−6 |
+| 0.05 | 6.16e−3 | 2.85e−5 | 1.46e−7 |
+| 0.02 | 9.87e−4 | 7.30e−7 | 6.01e−10 |
+| 0.01 | 2.47e−4 | 4.57e−8 | 9.39e−12 |
 
-The clock transition is driven only by the component of B<sub>mw</sub> along B₀ (Δm_F = 0), and B<sub>mw</sub> is transverse to the propagation direction. So where the coils put B₀ decides how much of the field the atoms actually see — and **the notes' uniformity metric is the RMS of |B|, which does not contain this at all.**
+Slopes **fitted** between ε = 0.01 and 0.02, not quoted from the papers: **bare ε^2.00, SCROFULOUS ε^4.00, BB1 ε^6.00.**
 
-| B₀ | horn | projection |
-|---|---|---|
-| **vertical** | **beside the cell** | ✅ **1.000 at every atom, at every angle** |
-| vertical | above the cell | cos θ |
-| along the transport | on the cell axis | ❌ **0.000 — couples not at all** |
-| along the transport | angled at θ | sin θ, varying ❌ **29.1%** across the travel |
+**One thing the citation alone would have hidden.** On the *population* measure — 1 − P(flip) from |0⟩, which is what atom counting shows — SCROFULOUS reads **ε^6.00**, two orders better than its gate figure. A π pulse driven from a pole is blind to part of what is left, because the residual is mostly an axis/phase error rather than a tipping error. **Which number is right depends on the experiment:** counting atoms after a single π pulse, use the population column; putting the π pulse inside a Ramsey or a longer gate, use the gate column, and the gain is smaller. Everything above is the conservative one.
 
-**B₀ vertical is the configuration this recommendation assumes, and it is the lucky one:** with the horns beside the cell, k stays perpendicular to B₀ at every atom, so the projection is exactly 1 everywhere and adds no non-uniformity at all. If B₀ instead lies along the transport, the projection becomes the **largest single term in the budget** — bigger than everything else combined — and no pulse sequence removes it.
+### Fed with the real field profile
 
-Both notes place the horn on or near the axis, which implies a vertical B₀, but neither says so. **Five minutes at the bench settles which it is.**
+ε is not one number — every atom has its own. Taking the recommended arrangement and calibrating the pulse to the **mean** rate across 201 sampled atoms: mean 6.530 kHz, ε from **−0.189 to +0.081**, RMS 0.0795.
 
-### Generating the source — the drive chain
+| sequence | length | mean (state) | worst atom (state) | worst atom (gate) | as angle |
+|---|---|---|---|---|---|
+| bare π | 77 µs | 1.54e−2 | 8.55e−2 | 8.55e−2 | 0.5933 rad |
+| SCROFULOUS | 230 µs | 3.21e−5 | 6.24e−4 | 5.63e−3 | 0.1503 rad |
+| BB1 | 383 µs | 1.36e−5 | 2.69e−4 | 4.03e−4 | 0.0402 rad |
 
-![Block diagrams of Method A, LMX2594 direct, and Method B, SG386 plus an external doubler](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-07-generating-the-source.png)
+The worst atom improves **137×** on the state measure and **15×** on the gate measure, for 3× the length.
 
-Method A generates at the transition frequency. Method B generates at half and doubles, because the SG386 tops out at 6.1 GHz bare, 8.1 GHz with its own doubler.
+### What it does NOT fix
 
-**I/Q is not optional** — it is the only block that can absorb the 0.465 rad, and that needs arbitrary A(t) and φ(t) within a pulse.
+Against pure detuning, SCROFULOUS is about **4× worse** than a bare pulse at every d — it spends three times as long being off resonance — and BB1 is no better than bare:
 
-**Method A wins** on everything that separates them: reaches 9.1926 GHz directly, about 1/5 the cost, in stock, and already proven in the lab as the repump EOM drive. Phase noise does not come into it — −109 vs −94.7 dBc/Hz is 0.005 vs 0.026 rad, both hairlines against 0.465.
+| d = Δ/Ω | bare π | SCROFULOUS | BB1 |
+|---|---|---|---|
+| 0.10 | 9.96e−3 | 3.84e−2 | 9.54e−3 |
+| 0.03 | 9.00e−4 | 3.59e−3 | 8.96e−4 |
+| 0.01 | 1.00e−4 | 4.00e−4 | 9.99e−5 |
 
-Blocks still missing from the chain before anything can be ordered: the SMA→WR-90 transition and its loss, an isolator between PA and horn, a directional coupler and power monitor (which is how P<sub>acc</sub> stops being the unstated parameter in the whole field calculation), and a stated clock-distribution scheme for AWG, synth and sequencer.
+**Amplitude compensation does not buy detuning robustness — it trades length for it.** Which is why the 10.69 kHz Zeeman shift has to be in the drive frequency from the start. No composite pulse will absorb it.
+
+> **Also assumed:** the amplitude error is static across the pulse. True while the array is parked — but *not* while it is moving, so the gate must happen between transport steps, and **nothing in the source notes says which.** Segment phases are exact (real I/Q mixers have finite sideband suppression), switching is instantaneous, and there is no decoherence during the pulse — a 383 µs BB1 sequence is only better if the coherence time allows it, and that is unmeasured.
+
+---
+
+## Appendix A — generating the source, the two drive chains
+
+![Block diagrams of Method A, LMX2594 direct, and Method B, SG386 plus an external doubler](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-06-generating-the-source.png)
+
+First the source, then the field it makes. Method A generates at the transition frequency; Method B generates at half and doubles, because the SG386 tops out at 6.1 GHz bare, 8.1 GHz with its own doubler.
+
+**I/Q is not optional** — it is the only block that can produce the phase steps section 5 needs.
+
+**Method A wins** on everything that separates them: reaches the frequency directly, ~1/5 the cost, in stock, already proven in the lab as the repump EOM drive. Phase noise does not come into it — −109 vs −94.7 dBc/Hz is 0.005 vs 0.026 rad, both hairlines against 0.59.
+
+Still missing from the chain before anything can be ordered: the SMA→WR-90 transition and its loss, an isolator between PA and horn, a directional coupler and power monitor (which is how P_acc stops being the unstated parameter in the whole field calculation), and a stated clock-distribution scheme.
+
+⚠️ **The repump EOM sideband at "9.2 GHz" *is* the qubit frequency**, 9.192631770 GHz. A multi-watt line at exactly the gate frequency, in the same chamber, is a coherent-crosstalk path addressed nowhere in the notes.
+
+---
+
+## Appendix B — the coil configuration, and what 5 G decides
+
+![B-zero points out of the side-view plane, so every propagation vector lies in that plane and rolling each horn puts its microwave field exactly along B-zero; plus what 5 gauss decides: a 10.69 kHz drive offset, 4.27 kHz per gauss of drift sensitivity, and the m_F equals plus or minus one lines 3.5 MHz away](https://raw.githubusercontent.com/wenhan-hua/mw-drive-control/main/figures/fig-07-coil-configuration.png)
+
+### Polarization stops being a question
+
+The clock transition is driven only by the component of B<sub>mw</sub> along B₀. Here that resolves itself:
+
+1. Every horn and every atom lie in **one plane** — the side view — so every propagation direction **k** lies in that plane.
+2. **B₀ is perpendicular to that plane.**
+3. A linearly polarized horn radiates its microwave B field **perpendicular to its own k**.
+4. So rolling each horn until that field points **out of the page** puts B<sub>mw</sub> **exactly along B₀** — for every atom, at every angle, with no position dependence.
+
+**Projection = 1.0000 everywhere, by construction.** It contributes nothing to the spread and is therefore **not a term in the error budget** — it is a mounting instruction instead: for WR-90, **the broad wall of the guide stands vertical in the side view.**
+
+### The three other consequences of 5 G
+
+**a) Drive frequency.** Second-order Zeeman shift = 427.45 Hz/G² × 25 G² = **+10.69 kHz**. The synthesizer sits at **9.192642456 GHz**, not at the bare transition. That offset is **1.6× the Rabi frequency** — leaving it out is most of a Rabi period, not a detail, and no composite pulse absorbs it.
+
+**b) Drift sensitivity.** dν/dB = **4.27 kHz/G** at 5 G, five times the slope at 1 G.
+
+| drift | detuning | Δ/Ω | angle error |
+|---|---|---|---|
+| 1 mG | 4.27 Hz | 6.6e−4 | 0.0013 rad |
+| 10 mG | 42.7 Hz | 6.6e−3 | 0.0131 rad |
+| 100 mG | 427 Hz | 6.6e−2 | **0.1309 rad** |
+| 1 G | 4.27 kHz | 0.66 | 1.31 rad |
+
+1 mG is ordinary mains pickup and negligible. But **10 mG is already 2.6× the phase-noise term, and 100 mG is the whole composite-pulse gain.** At 5 G the line is 5× more sensitive than at 1 G and the Rabi rate here is half what the notes assumed, so Δ/Ω is 10× worse than a naive estimate. **The coil supply has to hold roughly 1 part in 10³ — a real specification, stated nowhere.**
+
+**c) Spectral isolation — the reason to run a bias this large.** The m_F = ±1 lines move at 700 kHz/G, so at 5 G they sit **3.50 MHz away**: 536× the Rabi frequency. Off-resonant leakage goes as (Ω/2Δ)² = **8.7e−7**, which is nothing. At 0.5 G it would be 8.7e−4 — the same order as the composite-pulse residual. **5 G is doing real work, not just naming a quantization axis.**
+
+### What the model does not contain
+
+The far-field pattern is a Gaussian main lobe from the quoted gain, and **every candidate sits inside its own Rayleigh distance** — so this is an extrapolation, not a valid field solution. The glass cell, the chamber walls and the coils are not in the model at all; a horn pointed into metal and glass has reflections this ignores. The absolute field scale is calibrated to the source note's own 11.80 kHz for one 20 dBi horn at 16 cm — spreads do not depend on it, fields do.
 
 ---
 
 ## What to settle next
 
-1. **State the required π time.** The power budget, the amplifier choice and whether option C is affordable all follow from it, and nothing else is blocking.
-2. **Confirm B₀ is vertical.** The one assumption the whole recommendation rests on — worth ~0.9 rad if it is wrong.
-3. **Measure the coherence time across the transport.** The other ceiling on pulse length, and the only thing that can say whether decoupling is needed at all.
-4. **Fix the standoff: 16 cm or 10.1 in?** The simulation assumes 16 cm; the 07/02/26 section assumes ~10.1 in from the shim-coil constraint and reads its answer off that column.
-5. **Simulate the composite sequence** before believing option C's 0.069 rad — it is an O(ε²) scaling estimate, not a result.
-6. **Re-do the field model in the near field, or bound the error.** Every candidate sits inside its own Rayleigh distance here — the 20 dBi horn by 7×. Two smaller horns are much closer to valid, which is a further argument for B.
-7. ⚠️ **Check the EOM / qubit frequency coincidence.** The repump EOM sideband at "9.2 GHz" *is* 9.192631770 GHz, the qubit frequency — a coherent-crosstalk path addressed nowhere in the notes.
+1. **State the required π time.** 77 µs at 1.1 W or 40 µs at 20 W — this one number decides the amplifier and whether a composite sequence is affordable. Nothing else is blocking.
+2. **State the minimum height the horns must clear.** The scan is monotonic in it: lower is strictly better, so this is the only free parameter left in the geometry.
+3. **Measure the coherence time across the transport**, and say whether the gate fires while the array is parked or while it is moving. A 230–383 µs composite sequence only makes sense against a known number, and the "static ε" assumption only holds when parked.
+4. **Specify the coil supply stability.** ~1 part in 10³ at 5 G, from the table above.
+5. **Put 9.192642456 GHz in the drive spec**, not 9.192631770 GHz.
+6. **Re-do the field model in the near field, or bound the error.** Every candidate is inside its own Rayleigh distance.
+7. ⚠️ **Check the EOM / qubit frequency coincidence** (appendix A).
 
 ---
 
-*[github.com/wenhan-hua/mw-drive-control](https://github.com/wenhan-hua/mw-drive-control) — figures, the scripts every number comes from, and condensed transcripts of both source notes. Horn geometry and power: `horn-array/`; the error budget: `scripts/gate_errors.py`.*
+*[github.com/wenhan-hua/mw-drive-control](https://github.com/wenhan-hua/mw-drive-control) — figures, the scripts every number comes from, and condensed transcripts of both source notes. Geometry and drive schemes: `horn-array/scripts/side_view.py`. Composite pulses: `scripts/composite_pulse.py`.*
